@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Weapon_Collect
   m_EditorClassIdentifier: Assembly-CSharp::Game.Weapons.WeaponConfig
   _displayName: Collect
-  _icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  _icon: {fileID: 21300000, guid: 7b4fb2e8bdd514942b68b7692e97717f, type: 3}
   _usesAmmo: 0
   _maxAmmo: 10
   _reloadDuration: 1.5

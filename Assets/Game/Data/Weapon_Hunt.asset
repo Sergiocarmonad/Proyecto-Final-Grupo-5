@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Weapon_Hunt
   m_EditorClassIdentifier: Assembly-CSharp::Game.Weapons.WeaponConfig
   _displayName: Hunt
-  _icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  _icon: {fileID: 21300000, guid: a87a4921cb1855f4ab46001cd227348e, type: 3}
   _usesAmmo: 1
   _maxAmmo: 5
   _reloadDuration: 3
