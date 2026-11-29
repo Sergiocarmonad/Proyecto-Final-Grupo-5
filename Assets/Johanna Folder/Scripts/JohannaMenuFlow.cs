@@ -40,6 +40,9 @@ public class JohannaMenuFlow : MonoBehaviour
     [SerializeField] private RawImage _blurImage;
     [SerializeField] private int _blurSteps = 4;
 
+    [Header("Audio")]
+    [SerializeField] private AudioManager audioManager;
+
     // no se borran
     private static bool _startPlaying;
     private static int _totalTrash;
@@ -156,6 +159,7 @@ public class JohannaMenuFlow : MonoBehaviour
     private void ShowTitle()
     {
         Show(_titleScreen);
+        audioManager.StartMenuAudio();
     }
 
     private void ShowHowToPlay()
@@ -198,6 +202,7 @@ public class JohannaMenuFlow : MonoBehaviour
         _playing = true;
         _paused = false;
         _levelFlowController.StartLevel();
+        audioManager.StartGameplayAudio();
     }
 
     private void Pause()
