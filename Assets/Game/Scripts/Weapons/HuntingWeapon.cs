@@ -56,5 +56,11 @@ namespace Game.Weapons
 
             return Physics.Raycast(aimRay, out hit, range, hitMask, QueryTriggerInteraction.Collide);
         }
+
+        // Called from WeaponBase script.
+        protected override void OutOfAmmoSound()
+        {
+            AkUnitySoundEngine.PostEvent("Empty_Ammo", gameObject);
+        }
     }
 }

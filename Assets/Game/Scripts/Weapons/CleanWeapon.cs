@@ -35,5 +35,15 @@ namespace Game.Weapons
                 _didCleanOnLastUse = _screenInk.CleanInk(_inkCleanAmountPerUse);
             }
         }
+
+        private float nextEmptyAmmoTime = 0f;
+        // Called from WeaponBase.
+        protected override void OutOfAmmoSound()
+        {
+            if (Time.time < nextEmptyAmmoTime)
+                return;
+            nextEmptyAmmoTime = Time.time + 0.5f;
+            AkUnitySoundEngine.PostEvent("Empty_Ammo", gameObject);
+        }
     }
 }
