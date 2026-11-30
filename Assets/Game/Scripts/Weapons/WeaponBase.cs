@@ -78,6 +78,11 @@ namespace Game.Weapons
             AmmoChanged?.Invoke(_currentAmmo, MaxAmmo);
         }
 
+        //Method to handle sounds for each weapon type.
+        protected virtual void OutOfAmmoSound()
+        {
+        }
+
         /// <summary>
         /// Attempts to fire or activate the weapon along the provided aiming ray.
         /// </summary>
@@ -90,6 +95,7 @@ namespace Game.Weapons
 
             if (UsesAmmo && _currentAmmo <= 0)
             {
+                OutOfAmmoSound();
                 EmptyTriggered?.Invoke();
                 return false;
             }

@@ -24,6 +24,8 @@ namespace Game.Reef
         public float CurrentHealth { get; private set; }
         public float NormalizedHealth => MaxHealth > 0f ? CurrentHealth / MaxHealth : 0f;
         public bool IsDepleted => CurrentHealth <= 0f;
+        public bool IsContinuousDamagePaused { get; private set; }
+        public bool IsDamageBlocked { get; private set; }
 
         private void Awake()
         {
@@ -41,7 +43,25 @@ namespace Game.Reef
             float resolvedMax = maxHealth > 0f ? maxHealth : _defaultMaxHealth;
             MaxHealth = Mathf.Max(0f, resolvedMax);
             CurrentHealth = MaxHealth;
+            IsContinuousDamagePaused = false;
+            IsDamageBlocked = false;
             HealthChanged?.Invoke(CurrentHealth, MaxHealth);
+        }
+
+        /// <summary>
+        /// Pauses or resumes continuous damage ticks from obligations without affecting one-time penalties.
+        /// </summary>
+        public void SetContinuousDamagePaused(bool paused)
+        {
+            IsContinuousDamagePaused = paused;
+        }
+
+        /// <summary>
+        /// Blocks or unblocks all incoming damage (continuous ticks and one-time penalties).
+        /// </summary>
+        public void SetDamageBlocked(bool blocked)
+        {
+            IsDamageBlocked = blocked;
         }
 
         /// <summary>
@@ -49,7 +69,7 @@ namespace Game.Reef
         /// </summary>
         public void ApplyDamage(float amount)
         {
-            if (!(amount > 0f) || IsDepleted)
+            if (IsDamageBlocked || !(amount > 0f) || IsDepleted)
             {
                 return;
             }

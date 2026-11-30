@@ -1,0 +1,333 @@
+using System.Collections;
+using Game.Core;
+using Game.Flow;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+// pantallas del juego
+public class JohannaMenuFlow : MonoBehaviour
+{
+    [Header("Screens")]
+    [SerializeField] private GameObject _titleScreen;
+    [SerializeField] private GameObject _howToPlayScreen;
+    [SerializeField] private GameObject _creditsScreen;
+    [SerializeField] private GameObject _settingsScreen;
+    [SerializeField] private GameObject _pauseScreen;
+    [SerializeField] private GameObject _gameOverScreen;
+    [SerializeField] private GameObject _levelCompleteScreen;
+    [SerializeField] private GameObject _gameCompleteScreen;
+
+    [Header("Game")]
+    [SerializeField] private LevelFlowController _levelFlowController;
+    [SerializeField] private Canvas _hudCanvas;
+    [SerializeField] private Button _hudPauseButton;
+    [SerializeField] private JohannaFishBonus _fishBonus;
+    [SerializeField] private int _totalLevels = 4;
+
+    [Header("Texts")]
+    [SerializeField] private TMP_Text _levelTrashText;
+    [SerializeField] private TMP_Text _levelHealthText;
+    [SerializeField] private TMP_Text _levelBonusText;
+    [SerializeField] private TMP_Text _totalTrashText;
+    [SerializeField] private TMP_Text _totalHealthText;
+    [SerializeField] private TMP_Text _totalPointsText;
+
+    [Header("Level Complete")]
+    [SerializeField] private RawImage _blurImage;
+    [SerializeField] private int _blurSteps = 4;
+
+    [Header("Audio")]
+    [SerializeField] private AudioManager audioManager;
+
+    // no se borran
+    private static bool _startPlaying;
+    private static int _totalTrash;
+    private static int _totalTrashSpawned;
+    private static int _totalPoints;
+
+    private GameObject _settingsBackScreen;
+    private bool _playing;
+    private bool _paused;
+
+    private void Awake()
+    {
+        AddClick(_titleScreen, "Button_Play", ShowHowToPlay);
+        AddClick(_titleScreen, "Button_Settings", OpenSettingsFromTitle);
+        AddClick(_titleScreen, "Button_Credits", ShowCredits);
+        AddClick(_titleScreen, "Button_Quit", QuitGame);
+
+        AddClick(_howToPlayScreen, "Button_Start", StartGame);
+        AddClick(_howToPlayScreen, "Icon_Play", StartGame);
+
+        AddClick(_creditsScreen, "Button_Close", ShowTitle);
+        AddClick(_settingsScreen, "Button_Close", CloseSettings);
+
+        AddClick(_pauseScreen, "Button_Resume", Resume);
+        AddClick(_pauseScreen, "Icon_Play", Resume);
+        AddClick(_pauseScreen, "Button_Close", Resume);
+        AddClick(_pauseScreen, "Button_Settings", OpenSettingsFromPause);
+        AddClick(_pauseScreen, "Icon_Settings", OpenSettingsFromPause);
+        AddClick(_pauseScreen, "Button_MainMenu", GoToMainMenu);
+        AddClick(_pauseScreen, "Icon_Menu", GoToMainMenu);
+
+        AddClick(_gameOverScreen, "Button_Retry", Retry);
+        AddClick(_gameOverScreen, "Icon_Restart", Retry);
+        AddClick(_gameOverScreen, "Button_MainMenu", GoToMainMenu);
+        AddClick(_gameOverScreen, "Icon_Menu", GoToMainMenu);
+
+        AddClick(_levelCompleteScreen, "Button_NextLevel", NextLevel);
+        AddClick(_levelCompleteScreen, "Icon_Play", NextLevel);
+
+        AddClick(_gameCompleteScreen, "Button_MainMenu", GoToMainMenu);
+        AddClick(_gameCompleteScreen, "Icon_Menu", GoToMainMenu);
+
+        _hudPauseButton.onClick.AddListener(Pause);
+
+        SetupVolume("Row_Music", "music_volume", 0.75f);
+        SetupVolume("Row_SoundEffects", "sfx_volume", 0.5f);
+    }
+
+    private void OnEnable()
+    {
+        _levelFlowController.LevelLost += HandleLevelLost;
+        _levelFlowController.VictorySequenceStarted += HandleVictory;
+    }
+
+    private void OnDisable()
+    {
+        _levelFlowController.LevelLost -= HandleLevelLost;
+        _levelFlowController.VictorySequenceStarted -= HandleVictory;
+    }
+
+    private void Start()
+    {
+        if (_startPlaying)
+        {
+            _startPlaying = false;
+            StartGame();
+        }
+        else
+        {
+            ShowTitle();
+        }
+    }
+
+    private void Update()
+    {
+        if (!Keyboard.current.escapeKey.wasPressedThisFrame) return;
+
+        if (_paused && _settingsScreen.activeSelf) CloseSettings();
+        else if (_paused) Resume();
+        else if (_playing) Pause();
+    }
+
+    private void Show(GameObject screen)
+    {
+        _titleScreen.SetActive(screen == _titleScreen);
+        _howToPlayScreen.SetActive(screen == _howToPlayScreen);
+        _creditsScreen.SetActive(screen == _creditsScreen);
+        _settingsScreen.SetActive(screen == _settingsScreen);
+        _pauseScreen.SetActive(screen == _pauseScreen);
+        _gameOverScreen.SetActive(screen == _gameOverScreen);
+        _levelCompleteScreen.SetActive(screen == _levelCompleteScreen);
+        _gameCompleteScreen.SetActive(screen == _gameCompleteScreen);
+
+        bool menuOpen = screen != null;
+        _hudCanvas.enabled = !menuOpen;
+
+        // congelar el juego
+        if (menuOpen && screen != _levelCompleteScreen && screen != _gameCompleteScreen)
+        {
+            Time.timeScale = 0f;
+        }
+        else
+        {
+            Time.timeScale = 1f;
+        }
+
+        if (menuOpen)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+    }
+
+    private void ShowTitle()
+    {
+        Show(_titleScreen);
+        audioManager.StartMenuAudio();
+    }
+
+    private void ShowHowToPlay()
+    {
+        Show(_howToPlayScreen);
+    }
+
+    private void ShowCredits()
+    {
+        Show(_creditsScreen);
+    }
+
+    private void OpenSettingsFromTitle()
+    {
+        OpenSettings(_titleScreen);
+    }
+
+    private void OpenSettingsFromPause()
+    {
+        OpenSettings(_pauseScreen);
+    }
+
+    private void OpenSettings(GameObject backScreen)
+    {
+        _settingsBackScreen = backScreen;
+
+        // desde pausa se ve el juego
+        _settingsScreen.transform.Find("Background").gameObject.SetActive(backScreen != _pauseScreen);
+        Show(_settingsScreen);
+    }
+
+    private void CloseSettings()
+    {
+        Show(_settingsBackScreen);
+    }
+
+    private void StartGame()
+    {
+        Show(null);
+        _playing = true;
+        _paused = false;
+        _levelFlowController.StartLevel();
+        audioManager.StartGameplayAudio();
+    }
+
+    private void Pause()
+    {
+        if (!_playing || _paused) return;
+        _paused = true;
+        Show(_pauseScreen);
+    }
+
+    private void Resume()
+    {
+        if (!_paused) return;
+        _paused = false;
+        Show(null);
+    }
+
+    private void HandleLevelLost(LevelConfig config)
+    {
+        _playing = false;
+        _paused = false;
+        Show(_gameOverScreen);
+    }
+
+    private void HandleVictory(LevelResult result)
+    {
+        _playing = false;
+        _paused = false;
+
+        int bonus = result.BonusPoints + _fishBonus.Points;
+        _totalTrash += result.TrashCollected;
+        _totalTrashSpawned += result.TotalTrash;
+        _totalPoints += bonus;
+
+        if (LevelProgress.CurrentLevelIndex >= _totalLevels)
+        {
+            _totalTrashText.text = _totalTrash + "/" + _totalTrashSpawned;
+            _totalHealthText.text = Mathf.RoundToInt(result.HealthRemaining) + "%";
+            _totalPointsText.text = _totalPoints.ToString();
+            Show(_gameCompleteScreen);
+        }
+        else
+        {
+            _levelTrashText.text = result.TrashCollected + "/" + result.TotalTrash;
+            _levelHealthText.text = Mathf.RoundToInt(result.HealthMissingNormalized * 100f) + "%";
+            _levelBonusText.text = "+" + bonus;
+            StartCoroutine(ShowLevelComplete());
+        }
+    }
+
+    private IEnumerator ShowLevelComplete()
+    {
+        // foto sin HUD
+        _hudCanvas.enabled = false;
+        yield return new WaitForEndOfFrame();
+
+        Texture2D photo = ScreenCapture.CaptureScreenshotAsTexture();
+        _blurImage.texture = JohannaBlur.Make(photo, _blurSteps);
+        _blurImage.enabled = true;
+        Destroy(photo);
+
+        Show(_levelCompleteScreen);
+    }
+
+    private void NextLevel()
+    {
+        LevelProgress.SetLevel(LevelProgress.CurrentLevelIndex + 1);
+        _startPlaying = true;
+        ReloadScene();
+    }
+
+    private void Retry()
+    {
+        _startPlaying = true;
+        ReloadScene();
+    }
+
+    private void GoToMainMenu()
+    {
+        LevelProgress.Reset();
+        _totalTrash = 0;
+        _totalTrashSpawned = 0;
+        _totalPoints = 0;
+        _startPlaying = false;
+        ReloadScene();
+    }
+
+    private void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    private void ReloadScene()
+    {
+        Time.timeScale = 1f;
+        Scene scene = SceneManager.GetActiveScene();
+
+        // en el editor
+#if UNITY_EDITOR
+        UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(scene.path, new LoadSceneParameters(LoadSceneMode.Single));
+#else
+        SceneManager.LoadScene(scene.name);
+#endif
+    }
+
+    // falta Wwise
+    private void SetupVolume(string rowName, string saveKey, float startValue)
+    {
+        Transform row = _settingsScreen.transform.Find(rowName);
+        Slider slider = row.GetComponentInChildren<Slider>(true);
+
+        slider.value = PlayerPrefs.GetFloat(saveKey, startValue);
+        slider.onValueChanged.AddListener(value => PlayerPrefs.SetFloat(saveKey, value));
+        AddClick(row.gameObject, "Button_Minus", () => slider.value -= 0.1f);
+        AddClick(row.gameObject, "Button_Plus", () => slider.value += 0.1f);
+    }
+
+    private void AddClick(GameObject screen, string buttonName, UnityAction action)
+    {
+        foreach (Button button in screen.GetComponentsInChildren<Button>(true))
+        {
+            if (button.name == buttonName) button.onClick.AddListener(action);
+        }
+    }
+}
