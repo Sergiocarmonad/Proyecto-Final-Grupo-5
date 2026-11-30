@@ -201,6 +201,7 @@ namespace Game.Reef
             float maxHeight = _fishConfig != null ? _fishConfig.MaxHeightOffset : 1f;
             float heightOffset = UnityEngine.Random.Range(minHeight, maxHeight);
 
+            AkUnitySoundEngine.PostEvent("Fish_Movement", gameObject);
             _currentWaypoint = _swimCenter + new Vector3(
                 Mathf.Cos(angle) * distance,
                 heightOffset,

@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{3129DA5E-B8DE-4455-9A5E-3F5A3D602E05}",
     "Language": "SFX",
-    "Hash": "{9CBCA6F8-4C5E-4645-7DE0-77CB36B796AB}",
+    "Hash": "{D5B74560-F679-E073-FEB2-AAE53DBEA48C}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SFX",
     "ShortName": "SFX",
     "Path": "SFX.bnk",
@@ -156,8 +156,9 @@
       "Name": "Fish_Movement",
       "ObjectPath": "\\Events\\Default Work Unit\\Fish_Movement",
       "GUID": "{39C8836A-0B12-4787-BECB-05AADC3AF213}",
+      "MaxAttenuation": "25",
       "DurationType": "OneShot",
-      "DurationMin": "0.623568",
+      "DurationMin": "0.44734263",
       "DurationMax": "0.97525",
       "MediaRefs": [
        {
@@ -202,6 +203,6 @@
     ]
    }
   ],
-  "FileHash": "{746995BF-449A-7D3E-13E9-771200AA023B}"
+  "FileHash": "{D7C3B6F6-A0D3-CAB3-D307-E7C2B52DC876}"
  }
 }
