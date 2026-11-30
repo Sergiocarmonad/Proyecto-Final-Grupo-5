@@ -19,6 +19,7 @@ namespace AK
         static const AkUniqueID FISH_MOVEMENT = 3739684725U;
         static const AkUniqueID HARPOON_SHOT = 905599825U;
         static const AkUniqueID PLAY_TESTSOUND = 2752533807U;
+        static const AkUniqueID START_SOUND = 462333423U;
     } // namespace EVENTS
 
     namespace BANKS

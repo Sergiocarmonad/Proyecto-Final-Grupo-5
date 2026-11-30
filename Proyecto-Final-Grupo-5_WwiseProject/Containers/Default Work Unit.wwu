@@ -4,6 +4,9 @@
 		<WorkUnit Name="Default Work Unit" ID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}" PersistMode="Standalone">
 			<ChildrenList>
 				<Sound Name="WAT_ICE_BOTTLE_TEXTURAL_POPS 00" ID="{6A1B00E0-BDD3-4D9E-969C-8897B887CC2D}" ShortID="914145347">
+					<PropertyList>
+						<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
@@ -179,52 +182,6 @@
 								</Sound>
 							</ChildrenList>
 						</RandomSequenceContainer>
-						<Sound Name="Harpoon Impact" ID="{AB95BB5D-3E08-4271-B59E-FC9F6AC42A19}" ShortID="685280138">
-							<PropertyList>
-								<Property Name="InitialDelay" Type="Real64">
-									<ValueList>
-										<Value>0.5</Value>
-									</ValueList>
-								</Property>
-								<Property Name="MakeUpGain" Type="Real64">
-									<ValueList>
-										<Value>-4</Value>
-									</ValueList>
-								</Property>
-								<Property Name="Pitch" Type="int32">
-									<ModifierList>
-										<ModifierInfo>
-											<Modifier Name="" ID="{4F2BD20E-3143-444F-92A0-2AF63825C7A9}">
-												<PropertyList>
-													<Property Name="Enabled" Type="bool" Value="True"/>
-													<Property Name="Max" Type="Real64" Value="250"/>
-												</PropertyList>
-											</Modifier>
-										</ModifierInfo>
-									</ModifierList>
-								</Property>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="Harpoon Impact" ID="{9AA72124-4C40-443E-8CD9-5BB2BA77F49E}">
-									<Language>SFX</Language>
-									<AudioFile>Harpoon Impact.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="103291130"/>
-									</MediaIDList>
-								</AudioFileSource>
-							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="Harpoon Impact" ID="{9AA72124-4C40-443E-8CD9-5BB2BA77F49E}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
 						<Sound Name="Bubbles ASMR loop" ID="{B9FAFA5B-7CED-48F8-A60B-CF7F1A380144}" ShortID="938974060">
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -247,120 +204,6 @@
 								<ActiveSource Name="Bubbles ASMR loop" ID="{9634FA4E-7893-4870-A3A0-FEE192F1711A}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
-						<Sound Name="No Ammo" ID="{33978D5F-08C7-471E-97EC-C4A78DC0DE07}" ShortID="320499654">
-							<PropertyList>
-								<Property Name="MakeUpGain" Type="Real64">
-									<ValueList>
-										<Value>4</Value>
-									</ValueList>
-								</Property>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
-								<Property Name="Pitch" Type="int32">
-									<ValueList>
-										<Value>-280</Value>
-									</ValueList>
-									<ModifierList>
-										<ModifierInfo>
-											<Modifier Name="" ID="{BE3C9352-2E8A-4ADF-A7FE-9DB188CD7111}">
-												<PropertyList>
-													<Property Name="Enabled" Type="bool" Value="True"/>
-													<Property Name="Max" Type="Real64" Value="75"/>
-												</PropertyList>
-											</Modifier>
-										</ModifierInfo>
-									</ModifierList>
-								</Property>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="No Ammo" ID="{9F2695A0-D92F-473D-93DB-0A228B6DCFA6}">
-									<Language>SFX</Language>
-									<AudioFile>No Ammo.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="472012393"/>
-									</MediaIDList>
-								</AudioFileSource>
-							</ChildrenList>
-							<ObjectLists>
-								<ObjectList Name="Effects">
-									<EffectSlot Name="" ID="{B8E5D0ED-2580-432C-96F0-61D8584908AF}" ShortID="685253675">
-										<ReferenceList>
-											<Reference Name="Effect">
-												<Custom>
-													<Effect Name="Compressor (Custom)" ID="{B94C6259-4BC7-4AE8-BE8D-2D3B529AE0F1}" ShortID="548131238" PluginName="Wwise Compressor" CompanyID="0" PluginID="108" PluginType="3">
-														<PropertyList>
-															<Property Name="Threshold" Type="Real32" Value="-57.6"/>
-														</PropertyList>
-													</Effect>
-												</Custom>
-											</Reference>
-										</ReferenceList>
-									</EffectSlot>
-									<EffectSlot Name="" ID="{8AF96B51-EB51-4101-B48A-17265CB1DEAE}" ShortID="142342609">
-										<ReferenceList>
-											<Reference Name="Effect">
-												<Custom>
-													<Effect Name="Parametric EQ (Custom)" ID="{A01F131F-CE9B-4F3A-A770-641F95C3DCED}" ShortID="614197320" PluginName="Wwise Parametric EQ" CompanyID="0" PluginID="105" PluginType="3">
-														<PropertyList>
-															<Property Name="FrequencyBand2" Type="Real32" Value="9665.86"/>
-															<Property Name="FrequencyBand3" Type="Real32" Value="3247.553"/>
-															<Property Name="GainBand2" Type="Real32" Value="-8.923077"/>
-															<Property Name="GainBand3" Type="Real32" Value="-1.538462"/>
-														</PropertyList>
-													</Effect>
-												</Custom>
-											</Reference>
-										</ReferenceList>
-									</EffectSlot>
-								</ObjectList>
-							</ObjectLists>
-							<ActiveSourceList>
-								<ActiveSource Name="No Ammo" ID="{9F2695A0-D92F-473D-93DB-0A228B6DCFA6}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
-						<Sound Name="Harpoon Shot" ID="{57981DAA-3DEB-4E93-9036-D59185E9FC32}" ShortID="1021677058">
-							<PropertyList>
-								<Property Name="Pitch" Type="int32">
-									<ModifierList>
-										<ModifierInfo>
-											<Modifier Name="" ID="{9CFC0736-C786-4EC3-B01C-0B907235CC84}">
-												<PropertyList>
-													<Property Name="Enabled" Type="bool" Value="True"/>
-													<Property Name="Max" Type="Real64" Value="125"/>
-												</PropertyList>
-											</Modifier>
-										</ModifierInfo>
-									</ModifierList>
-								</Property>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="Harpoon Shot" ID="{F635D08B-53BF-491E-85A9-15736A722600}">
-									<Language>SFX</Language>
-									<AudioFile>Harpoon Shot.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="231206556"/>
-									</MediaIDList>
-								</AudioFileSource>
-							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="Harpoon Shot" ID="{F635D08B-53BF-491E-85A9-15736A722600}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
 						<Sound Name="Movement Short 2" ID="{0AF97F37-8704-45F4-969D-E5E9876463F9}" ShortID="574214862">
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -381,28 +224,6 @@
 							</ChildrenList>
 							<ActiveSourceList>
 								<ActiveSource Name="Movement Short 2" ID="{A9273C01-31FA-4C31-A4DD-1073A85630A5}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
-						<Sound Name="Submerge Sound" ID="{22DA6AD6-506C-4B56-AACD-2D540A43A639}" ShortID="313849139">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="Submerge Sound" ID="{92BC2F9A-1479-42AF-BDE3-8C26F2339B7F}">
-									<Language>SFX</Language>
-									<AudioFile>Submerge Sound.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="900325834"/>
-									</MediaIDList>
-								</AudioFileSource>
-							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="Submerge Sound" ID="{92BC2F9A-1479-42AF-BDE3-8C26F2339B7F}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 						<Sound Name="Movement Mid 1" ID="{458C6E79-BF96-4EFD-BF70-5E3C8232DF7B}" ShortID="484447777">
@@ -537,6 +358,458 @@
 								<ActiveSource Name="Movement Short 1" ID="{ADC3B9B7-2D7B-4900-B0B5-3A4CDE087A58}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
+						<Folder Name="UI SFX" ID="{FC2B5C7C-4257-4A6F-89BB-FCAA5377A827}" ShortID="84576876">
+							<ChildrenList>
+								<Sound Name="Submerge Sound" ID="{22DA6AD6-506C-4B56-AACD-2D540A43A639}" ShortID="313849139">
+									<PropertyList>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-11</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Submerge Sound" ID="{92BC2F9A-1479-42AF-BDE3-8C26F2339B7F}">
+											<PropertyList>
+												<Property Name="FadeInDuration" Type="Real64" Value="0.05565"/>
+												<Property Name="FadeOutDuration" Type="Real64" Value="0.12848"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+												<Property Name="TrimBegin" Type="Real64" Value="0.08991"/>
+												<Property Name="TrimEnd" Type="Real64" Value="1.62575"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>Submerge Sound.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="900325834"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Effects">
+											<EffectSlot Name="" ID="{BECF442D-F370-48C3-B278-74768712E2A6}" ShortID="491974497">
+												<PropertyList>
+													<Property Name="Render" Type="bool" Value="True"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="Effect">
+														<Custom>
+															<Effect Name="Time Stretch (Custom)" ID="{024304F5-B9A3-4EBA-B4D6-C65CD6686E45}" ShortID="419132124" PluginName="Wwise Time Stretch" CompanyID="0" PluginID="130" PluginType="3">
+																<PropertyList>
+																	<Property Name="QualityEnable" Type="int16" Value="1"/>
+																	<Property Name="TimeStretch" Type="Real32" Value="140"/>
+																</PropertyList>
+															</Effect>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</EffectSlot>
+										</ObjectList>
+									</ObjectLists>
+									<ActiveSourceList>
+										<ActiveSource Name="Submerge Sound" ID="{92BC2F9A-1479-42AF-BDE3-8C26F2339B7F}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Fizzle Pop" ID="{0A91A421-3BB7-49F2-9318-27EAD8F9598D}" ShortID="612870582">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Fizzle Pop" ID="{F7D2A13D-1C70-4686-83D8-DDF8AAE0CB29}">
+											<Language>SFX</Language>
+											<AudioFile>Fizzle Pop.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="370211403"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Fizzle Pop" ID="{F7D2A13D-1C70-4686-83D8-DDF8AAE0CB29}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Hover Pop" ID="{20B565E4-1153-4B17-8114-5F7B53370C51}" ShortID="193033740">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Hover Pop" ID="{881798F1-C3E9-48E3-9D26-450BAFCC8E0B}">
+											<Language>SFX</Language>
+											<AudioFile>Hover Pop.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="377521995"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Hover Pop" ID="{881798F1-C3E9-48E3-9D26-450BAFCC8E0B}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="Player SFX" ID="{64F30DC5-193E-48F7-A155-4E692765E88C}" ShortID="373430286">
+							<ChildrenList>
+								<Sound Name="Harpoon Impact" ID="{AB95BB5D-3E08-4271-B59E-FC9F6AC42A19}" ShortID="685280138">
+									<PropertyList>
+										<Property Name="InitialDelay" Type="Real64">
+											<ValueList>
+												<Value>0.5</Value>
+											</ValueList>
+										</Property>
+										<Property Name="MakeUpGain" Type="Real64">
+											<ValueList>
+												<Value>-4</Value>
+											</ValueList>
+										</Property>
+										<Property Name="Pitch" Type="int32">
+											<ModifierList>
+												<ModifierInfo>
+													<Modifier Name="" ID="{4F2BD20E-3143-444F-92A0-2AF63825C7A9}">
+														<PropertyList>
+															<Property Name="Enabled" Type="bool" Value="True"/>
+															<Property Name="Max" Type="Real64" Value="250"/>
+														</PropertyList>
+													</Modifier>
+												</ModifierInfo>
+											</ModifierList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Harpoon Impact" ID="{9AA72124-4C40-443E-8CD9-5BB2BA77F49E}">
+											<Language>SFX</Language>
+											<AudioFile>Harpoon Impact.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="103291130"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Harpoon Impact" ID="{9AA72124-4C40-443E-8CD9-5BB2BA77F49E}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="No Ammo" ID="{33978D5F-08C7-471E-97EC-C4A78DC0DE07}" ShortID="320499654">
+									<PropertyList>
+										<Property Name="MakeUpGain" Type="Real64">
+											<ValueList>
+												<Value>4</Value>
+											</ValueList>
+										</Property>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="Pitch" Type="int32">
+											<ValueList>
+												<Value>-280</Value>
+											</ValueList>
+											<ModifierList>
+												<ModifierInfo>
+													<Modifier Name="" ID="{BE3C9352-2E8A-4ADF-A7FE-9DB188CD7111}">
+														<PropertyList>
+															<Property Name="Enabled" Type="bool" Value="True"/>
+															<Property Name="Max" Type="Real64" Value="75"/>
+														</PropertyList>
+													</Modifier>
+												</ModifierInfo>
+											</ModifierList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="No Ammo" ID="{9F2695A0-D92F-473D-93DB-0A228B6DCFA6}">
+											<Language>SFX</Language>
+											<AudioFile>No Ammo.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="472012393"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Effects">
+											<EffectSlot Name="" ID="{B8E5D0ED-2580-432C-96F0-61D8584908AF}" ShortID="685253675">
+												<ReferenceList>
+													<Reference Name="Effect">
+														<Custom>
+															<Effect Name="Compressor (Custom)" ID="{B94C6259-4BC7-4AE8-BE8D-2D3B529AE0F1}" ShortID="548131238" PluginName="Wwise Compressor" CompanyID="0" PluginID="108" PluginType="3">
+																<PropertyList>
+																	<Property Name="Threshold" Type="Real32" Value="-57.6"/>
+																</PropertyList>
+															</Effect>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</EffectSlot>
+											<EffectSlot Name="" ID="{8AF96B51-EB51-4101-B48A-17265CB1DEAE}" ShortID="142342609">
+												<ReferenceList>
+													<Reference Name="Effect">
+														<Custom>
+															<Effect Name="Parametric EQ (Custom)" ID="{A01F131F-CE9B-4F3A-A770-641F95C3DCED}" ShortID="614197320" PluginName="Wwise Parametric EQ" CompanyID="0" PluginID="105" PluginType="3">
+																<PropertyList>
+																	<Property Name="FrequencyBand2" Type="Real32" Value="9665.86"/>
+																	<Property Name="FrequencyBand3" Type="Real32" Value="3247.553"/>
+																	<Property Name="GainBand2" Type="Real32" Value="-8.923077"/>
+																	<Property Name="GainBand3" Type="Real32" Value="-1.538462"/>
+																</PropertyList>
+															</Effect>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</EffectSlot>
+										</ObjectList>
+									</ObjectLists>
+									<ActiveSourceList>
+										<ActiveSource Name="No Ammo" ID="{9F2695A0-D92F-473D-93DB-0A228B6DCFA6}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Harpoon Shot" ID="{57981DAA-3DEB-4E93-9036-D59185E9FC32}" ShortID="1021677058">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ModifierList>
+												<ModifierInfo>
+													<Modifier Name="" ID="{9CFC0736-C786-4EC3-B01C-0B907235CC84}">
+														<PropertyList>
+															<Property Name="Enabled" Type="bool" Value="True"/>
+															<Property Name="Max" Type="Real64" Value="125"/>
+														</PropertyList>
+													</Modifier>
+												</ModifierInfo>
+											</ModifierList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Harpoon Shot" ID="{F635D08B-53BF-491E-85A9-15736A722600}">
+											<Language>SFX</Language>
+											<AudioFile>Harpoon Shot.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="231206556"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Harpoon Shot" ID="{F635D08B-53BF-491E-85A9-15736A722600}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Trash Grab 3" ID="{E7FD7176-0A9C-4EC9-A314-C5E757EB07B1}" ShortID="99639317">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Trash Grab 3" ID="{8F299BB0-8713-4BAA-94CB-8B55AB71A559}">
+											<Language>SFX</Language>
+											<AudioFile>Trash Grab 3.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="891181674"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Trash Grab 3" ID="{8F299BB0-8713-4BAA-94CB-8B55AB71A559}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Trash Grab 2" ID="{8E3A0F0C-829A-4940-AC7C-7F6ABACD3A71}" ShortID="313113362">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Trash Grab 2" ID="{82D85356-E5E0-4003-AFCA-97DA1BAFBED1}">
+											<Language>SFX</Language>
+											<AudioFile>Trash Grab 2.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="167190662"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Trash Grab 2" ID="{82D85356-E5E0-4003-AFCA-97DA1BAFBED1}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Spray Fade Out" ID="{35D1F7B5-255D-4D10-8718-0332EC92E1ED}" ShortID="994099449">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Spray Fade Out" ID="{934421E5-8A30-46BF-8ACF-348B907AC219}">
+											<Language>SFX</Language>
+											<AudioFile>Spray Fade Out.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="62975605"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Spray Fade Out" ID="{934421E5-8A30-46BF-8ACF-348B907AC219}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Trash Grab 1" ID="{8641F3FB-8DC9-4C4C-ADE7-FBB0D5DFEB87}" ShortID="814638057">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Trash Grab 1" ID="{0F760B9A-FE90-448F-918D-D78ABBAE7021}">
+											<Language>SFX</Language>
+											<AudioFile>Trash Grab 1.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="14775823"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Trash Grab 1" ID="{0F760B9A-FE90-448F-918D-D78ABBAE7021}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<RandomSequenceContainer Name="Spray Sequence" ID="{8FB607F9-099E-46E3-8B9D-FE06251E690D}" ShortID="998650326">
+									<PropertyList>
+										<Property Name="PlayMechanismStepOrContinuous" Type="int16" Value="0"/>
+										<Property Name="RandomOrSequence" Type="int16" Value="0"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="Spray Fade In" ID="{E785CDCA-92E3-45C1-96EF-6B069E967CDA}" ShortID="358121741">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Spray Fade In" ID="{F028BB6D-504B-4130-B78E-7787EB8002F3}">
+													<PropertyList>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.33904"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>Spray Fade In.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="83345689"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Spray Fade In" ID="{F028BB6D-504B-4130-B78E-7787EB8002F3}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Spray Loop" ID="{4DB19A2C-E872-4FCB-BC5A-0DA8BD1AE027}" ShortID="870667630">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-2</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Spray Loop" ID="{8BE24B2D-3F99-4AC8-AEEA-A0F2E278FA2F}">
+													<PropertyList>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimEnd" Type="Real64" Value="4.93088"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>Spray Loop.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="738823725"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Spray Loop" ID="{8BE24B2D-3F99-4AC8-AEEA-A0F2E278FA2F}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Playlist">
+											<PluginInnerObject Name="" ID="{24FBDADC-44B0-4916-B59B-CF0D08D0F4B3}" PluginName="PlaylistSlot" CompanyID="0" PluginID="86">
+												<ReferenceList>
+													<Reference Name="PlaylistObject">
+														<ObjectRef Name="Spray Fade In" ID="{E785CDCA-92E3-45C1-96EF-6B069E967CDA}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+													</Reference>
+												</ReferenceList>
+											</PluginInnerObject>
+											<PluginInnerObject Name="" ID="{C11918C2-61B4-4257-96A3-C1C4453EAC8C}" PluginName="PlaylistSlot" CompanyID="0" PluginID="86">
+												<ReferenceList>
+													<Reference Name="PlaylistObject">
+														<ObjectRef Name="Spray Loop" ID="{4DB19A2C-E872-4FCB-BC5A-0DA8BD1AE027}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+													</Reference>
+												</ReferenceList>
+											</PluginInnerObject>
+										</ObjectList>
+									</ObjectLists>
+								</RandomSequenceContainer>
+							</ChildrenList>
+						</Folder>
 					</ChildrenList>
 				</PropertyContainer>
 			</ChildrenList>
