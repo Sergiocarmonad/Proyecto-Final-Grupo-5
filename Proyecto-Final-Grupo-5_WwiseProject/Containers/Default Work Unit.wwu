@@ -681,6 +681,9 @@
 									</ReferenceList>
 									<ChildrenList>
 										<AudioFileSource Name="Spray Fade Out" ID="{934421E5-8A30-46BF-8ACF-348B907AC219}">
+											<PropertyList>
+												<Property Name="FadeOutDuration" Type="Real64" Value="0.06229"/>
+											</PropertyList>
 											<Language>SFX</Language>
 											<AudioFile>Spray Fade Out.wav</AudioFile>
 											<MediaIDList>

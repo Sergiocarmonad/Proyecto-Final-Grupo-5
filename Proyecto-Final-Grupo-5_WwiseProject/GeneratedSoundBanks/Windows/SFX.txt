@@ -2,9 +2,11 @@ Event	ID	Name			Wwise Object Path	Notes
 	462333423	Start_Sound			\Default Work Unit\Start_Sound	
 	905599825	Harpoon_Shot			\Default Work Unit\Harpoon_Shot	
 	1403823536	Ambient_Ocean			\Default Work Unit\Ambient_Ocean	
+	1580464077	Play_Spray			\Default Work Unit\Play_Spray	
 	2752533807	Play_TestSound			\Default Work Unit\Play_TestSound	
 	2777467481	Empty_Ammo			\Default Work Unit\Empty_Ammo	
 	3262784140	Fish_Impact			\Default Work Unit\Fish_Impact	
+	3285640383	Stop_Spray			\Default Work Unit\Stop_Spray	
 	3739684725	Fish_Movement			\Default Work Unit\Fish_Movement	
 
 Effect plug-ins	ID	Name	Type				Notes
@@ -12,13 +14,16 @@ Effect plug-ins	ID	Name	Type				Notes
 	614197320	Parametric EQ (Custom)	Wwise Parametric EQ			
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	103291130	Harpoon Impact	.cache\A6\{A6066B80-4EC4-A59F-163F-443A1F621E79}.wem		\Containers\Default Work Unit\SFX\Harpoon Impact		110392
+	62975605	Spray Fade Out	.cache\4C\{4C51F414-4F76-0383-3518-4668429E5669}.wem		\Containers\Default Work Unit\SFX\Player SFX\Spray Fade Out		65506
+	83345689	Spray Fade In	.cache\60\{60C90F57-13FE-D1D3-C48F-6A4E8CAA0E03}.wem		\Containers\Default Work Unit\SFX\Player SFX\Spray Sequence\Spray Fade In		30048
+	103291130	Harpoon Impact	.cache\A6\{A6066B80-4EC4-A59F-163F-443A1F621E79}.wem		\Containers\Default Work Unit\SFX\Player SFX\Harpoon Impact		110392
 	167211544	Fish Movement_01	.cache\63\{639535D9-EAB1-10F0-B4C5-A8CB56177BB6}.wem		\Containers\Default Work Unit\SFX\Fish Movement Container\Fish Movement_01		64612
-	231206556	Harpoon Shot	.cache\2D\{2DA0D5B5-2C2C-137E-0143-C607AAB8F3AD}.wem		\Containers\Default Work Unit\SFX\Harpoon Shot		130868
+	231206556	Harpoon Shot	.cache\2D\{2DA0D5B5-2C2C-137E-0143-C607AAB8F3AD}.wem		\Containers\Default Work Unit\SFX\Player SFX\Harpoon Shot		130868
 	264102590	Fish Movement_03	.cache\B8\{B8F66AC2-505F-4FE8-087A-0B6139DD0DFF}.wem		\Containers\Default Work Unit\SFX\Fish Movement Container\Fish Movement_03		77324
-	270123054	WAT_ICE_BOTTLE_TEXTURAL_POPS 00	.cache\3F\{3F66F43D-0C5C-6ECB-0BAE-35EADA0A1B9C}.wem		\Containers\Default Work Unit\WAT_ICE_BOTTLE_TEXTURAL_POPS 00		4007584
+	270123054	WAT_ICE_BOTTLE_TEXTURAL_POPS 00	.cache\8D\{8DBB034A-1378-2646-2AC1-8E20AB5185AB}.wem		\Containers\Default Work Unit\WAT_ICE_BOTTLE_TEXTURAL_POPS 00		4007584
 	460355871	Ocean Ambience Loop	.cache\74\{744620AC-10C8-4152-8E96-EAAA3DDA4A54}.wem		\Containers\Default Work Unit\SFX\Ocean Ambience Loop		20563344
-	472012393	No Ammo	.cache\F6\{F67F5176-8D73-6327-6D90-9570199ED943}.wem		\Containers\Default Work Unit\SFX\No Ammo		84408
+	472012393	No Ammo	.cache\F6\{F67F5176-8D73-6327-6D90-9570199ED943}.wem		\Containers\Default Work Unit\SFX\Player SFX\No Ammo		84408
 	689545168	Fish Movement_02	.cache\E1\{E1E813EE-350E-356B-EFBC-2EB6ED874E92}.wem		\Containers\Default Work Unit\SFX\Fish Movement Container\Fish Movement_02		86162
+	738823725	Spray Loop	.cache\37\{37B085EC-5B19-696A-546D-98256773C67B}.wem		\Containers\Default Work Unit\SFX\Player SFX\Spray Sequence\Spray Loop		869952
 	900325834	Submerge Sound	.cache\5E\{5E5B6F63-5A34-83A6-F3D4-2B676D78545E}.wem		\Containers\Default Work Unit\SFX\UI SFX\Submerge Sound		387216
 

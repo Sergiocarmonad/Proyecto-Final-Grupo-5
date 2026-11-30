@@ -10,11 +10,27 @@
     "Type": "User",
     "GUID": "{3129DA5E-B8DE-4455-9A5E-3F5A3D602E05}",
     "Language": "SFX",
-    "Hash": "{126FB06E-BF15-BC64-CC5A-02DE35A22BB2}",
+    "Hash": "{342205F8-A03B-67F8-7C1A-026B651FFD27}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SFX",
     "ShortName": "SFX",
     "Path": "SFX.bnk",
     "Media": [
+     {
+      "Id": "62975605",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Spray Fade Out.wav",
+      "CachePath": "4C/{4C51F414-4F76-0383-3518-4668429E5669}.wem"
+     },
+     {
+      "Id": "83345689",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Spray Fade In.wav",
+      "CachePath": "60/{60C90F57-13FE-D1D3-C48F-6A4E8CAA0E03}.wem"
+     },
      {
       "Id": "103291130",
       "Language": "SFX",
@@ -53,7 +69,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "WAT_ICE_BOTTLE_TEXTURAL_POPS 00.wav",
-      "CachePath": "3F/{3F66F43D-0C5C-6ECB-0BAE-35EADA0A1B9C}.wem"
+      "CachePath": "8D/{8DBB034A-1378-2646-2AC1-8E20AB5185AB}.wem"
      },
      {
       "Id": "460355871",
@@ -80,6 +96,14 @@
       "CachePath": "E1/{E1E813EE-350E-356B-EFBC-2EB6ED874E92}.wem"
      },
      {
+      "Id": "738823725",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Spray Loop.wav",
+      "CachePath": "37/{37B085EC-5B19-696A-546D-98256773C67B}.wem"
+     },
+     {
       "Id": "900325834",
       "Language": "SFX",
       "Streaming": "false",
@@ -93,7 +117,7 @@
       {
        "Id": "548131238",
        "Name": "Compressor (Custom)",
-       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\No Ammo\\[0 - Compressor]\\Compressor (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Player SFX\\No Ammo\\[0 - Compressor]\\Compressor (Custom)",
        "GUID": "{B94C6259-4BC7-4AE8-BE8D-2D3B529AE0F1}",
        "LibName": "Wwise Compressor",
        "LibId": "7077891"
@@ -101,7 +125,7 @@
       {
        "Id": "614197320",
        "Name": "Parametric EQ (Custom)",
-       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\No Ammo\\[1 - Parametric EQ]\\Parametric EQ (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Player SFX\\No Ammo\\[1 - Parametric EQ]\\Parametric EQ (Custom)",
        "GUID": "{A01F131F-CE9B-4F3A-A770-641F95C3DCED}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
@@ -195,13 +219,26 @@
       ]
      },
      {
+      "Id": "1580464077",
+      "Name": "Play_Spray",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Spray",
+      "GUID": "{CECC95BB-8194-4634-9744-CAA9133483D7}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "83345689"
+       },
+       {
+        "Id": "738823725"
+       }
+      ]
+     },
+     {
       "Id": "2752533807",
       "Name": "Play_TestSound",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_TestSound",
       "GUID": "{7DBCB15F-28E0-4899-86BB-A501361F7D8E}",
-      "DurationType": "OneShot",
-      "DurationMin": "22.717731",
-      "DurationMax": "22.717731",
+      "DurationType": "Infinite",
       "MediaRefs": [
        {
         "Id": "270123054"
@@ -221,10 +258,24 @@
         "Id": "900325834"
        }
       ]
+     },
+     {
+      "Id": "3285640383",
+      "Name": "Stop_Spray",
+      "ObjectPath": "\\Events\\Default Work Unit\\Stop_Spray",
+      "GUID": "{B3F6EECC-0E49-4378-B0B4-7C7319DC52B2}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.74106574",
+      "DurationMax": "0.74106574",
+      "MediaRefs": [
+       {
+        "Id": "62975605"
+       }
+      ]
      }
     ]
    }
   ],
-  "FileHash": "{B21C66BF-553B-46D7-566A-5CC3CB6E1B36}"
+  "FileHash": "{A174EA7B-B7A0-D626-362A-1DAD22585B16}"
  }
 }
