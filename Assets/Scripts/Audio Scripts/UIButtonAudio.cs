@@ -1,17 +1,27 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class UIButtonAudio : MonoBehaviour, IPointerEnterHandler
 {
-    [SerializeField] private AudioManager audioManager;
-
+    private Button button;
+    private void Awake()
+    {
+        button = GetComponent<Button>();
+        button.onClick.AddListener(PlayClick);
+    }
     public void OnPointerEnter(PointerEventData eventData)
     {
-        //audioManager.PlayUIHover();
+        AudioManager.Instance.PlayUIHover();
     }
 
     public void PlayClick()
     {
-        //audioManager.PlayUIClick();
+        AudioManager.Instance.PlayUIClick();
+    }
+
+    public void PlayStartGame()
+    {
+        AudioManager.Instance.PlayStartSound();
     }
 }

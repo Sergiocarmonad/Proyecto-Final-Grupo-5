@@ -14,6 +14,8 @@ namespace AK
     namespace EVENTS
     {
         static const AkUniqueID AMBIENT_OCEAN = 1403823536U;
+        static const AkUniqueID BUTTON_CLICK = 814543256U;
+        static const AkUniqueID BUTTON_HOVER = 1701177942U;
         static const AkUniqueID COLLECT_TRASH = 1318898418U;
         static const AkUniqueID EMPTY_AMMO = 2777467481U;
         static const AkUniqueID FISH_IMPACT = 3262784140U;

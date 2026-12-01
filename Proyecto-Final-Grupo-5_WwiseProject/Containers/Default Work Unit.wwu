@@ -384,6 +384,11 @@
 								<Sound Name="Submerge Sound" ID="{22DA6AD6-506C-4B56-AACD-2D540A43A639}" ShortID="313849139">
 									<PropertyList>
 										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="Pitch" Type="int32">
+											<ValueList>
+												<Value>720</Value>
+											</ValueList>
+										</Property>
 										<Property Name="Volume" Type="Real64">
 											<ValueList>
 												<Value>-11</Value>
@@ -450,6 +455,11 @@
 									</ReferenceList>
 									<ChildrenList>
 										<AudioFileSource Name="Fizzle Pop" ID="{F7D2A13D-1C70-4686-83D8-DDF8AAE0CB29}">
+											<PropertyList>
+												<Property Name="FadeOutDuration" Type="Real64" Value="0.14008"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+												<Property Name="TrimEnd" Type="Real64" Value="0.18451"/>
+											</PropertyList>
 											<Language>SFX</Language>
 											<AudioFile>Fizzle Pop.wav</AudioFile>
 											<MediaIDList>
@@ -462,6 +472,20 @@
 									</ActiveSourceList>
 								</Sound>
 								<Sound Name="Hover Pop" ID="{20B565E4-1153-4B17-8114-5F7B53370C51}" ShortID="193033740">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ModifierList>
+												<ModifierInfo>
+													<Modifier Name="" ID="{D0516523-91EE-4C0C-A4D3-A49B4E6C296F}">
+														<PropertyList>
+															<Property Name="Enabled" Type="bool" Value="True"/>
+															<Property Name="Max" Type="Real64" Value="125"/>
+														</PropertyList>
+													</Modifier>
+												</ModifierInfo>
+											</ModifierList>
+										</Property>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>

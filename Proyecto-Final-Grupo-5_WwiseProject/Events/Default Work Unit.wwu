@@ -126,6 +126,35 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Button_Hover" ID="{58E11519-DD84-4ED4-B64F-292D969F62B7}">
+					<PropertyList>
+						<Property Name="CooldownTime" Type="Real32">
+							<ValueList>
+								<Value>0.05</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{7C7C0C63-E624-44B9-87D9-D82094F4560F}" ShortID="695567044">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Hover Pop" ID="{20B565E4-1153-4B17-8114-5F7B53370C51}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Button_Click" ID="{187FC03E-76DC-496D-BC35-17D98055EBE1}">
+					<ChildrenList>
+						<Action Name="" ID="{9138BACD-A77D-4AC6-9867-DF81947A0F0C}" ShortID="647194917">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Fizzle Pop" ID="{0A91A421-3BB7-49F2-9318-27EAD8F9598D}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

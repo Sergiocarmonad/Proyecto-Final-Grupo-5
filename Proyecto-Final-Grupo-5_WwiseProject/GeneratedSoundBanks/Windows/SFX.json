@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{3129DA5E-B8DE-4455-9A5E-3F5A3D602E05}",
     "Language": "SFX",
-    "Hash": "{A7BD4756-4C82-593B-05D2-825C36D3354A}",
+    "Hash": "{4FBA49F6-945B-6CC4-3B0D-2CB0DEC6593C}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SFX",
     "ShortName": "SFX",
     "Path": "SFX.bnk",
@@ -86,6 +86,22 @@
       "Location": "Memory",
       "ShortName": "WAT_ICE_BOTTLE_TEXTURAL_POPS 00.wav",
       "CachePath": "8D/{8DBB034A-1378-2646-2AC1-8E20AB5185AB}.wem"
+     },
+     {
+      "Id": "370211403",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Fizzle Pop.wav",
+      "CachePath": "B0/{B0AF1A1D-DE94-8E2C-E8E3-DD9B011E066A}.wem"
+     },
+     {
+      "Id": "377521995",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Hover Pop.wav",
+      "CachePath": "14/{144E33C6-B234-3D04-8839-DD4A822F51B1}.wem"
      },
      {
       "Id": "460355871",
@@ -198,6 +214,34 @@
       "MediaRefs": [
        {
         "Id": "460355871"
+       }
+      ]
+     },
+     {
+      "Id": "814543256",
+      "Name": "Button_Click",
+      "ObjectPath": "\\Events\\Default Work Unit\\Button_Click",
+      "GUID": "{187FC03E-76DC-496D-BC35-17D98055EBE1}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.18451",
+      "DurationMax": "0.18451",
+      "MediaRefs": [
+       {
+        "Id": "370211403"
+       }
+      ]
+     },
+     {
+      "Id": "1701177942",
+      "Name": "Button_Hover",
+      "ObjectPath": "\\Events\\Default Work Unit\\Button_Hover",
+      "GUID": "{58E11519-DD84-4ED4-B64F-292D969F62B7}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.041390736",
+      "DurationMax": "0.044489797",
+      "MediaRefs": [
+       {
+        "Id": "377521995"
        }
       ]
      },
@@ -347,8 +391,8 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Start_Sound",
       "GUID": "{44DC385A-51C8-44BA-A638-7CD015E29E04}",
       "DurationType": "OneShot",
-      "DurationMin": "1.53584",
-      "DurationMax": "1.53584",
+      "DurationMin": "1.0132766",
+      "DurationMax": "1.0132766",
       "MediaRefs": [
        {
         "Id": "900325834"
@@ -372,6 +416,6 @@
     ]
    }
   ],
-  "FileHash": "{61CCA158-4C7F-7073-83E1-6A7128E8A6D2}"
+  "FileHash": "{5ECA9AA9-C635-CED3-CFE8-0384A8A943AA}"
  }
 }

@@ -4,6 +4,12 @@ public class AudioManager : MonoBehaviour
 {
     [SerializeField] private GameObject gameplayAudio;
     [SerializeField] private GameObject menuAudio;
+    public static AudioManager Instance { get; private set; }
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     public void StartGameplayAudio()
     {
@@ -15,5 +21,20 @@ public class AudioManager : MonoBehaviour
     {
         gameplayAudio.SetActive(false);
         menuAudio.SetActive(true);
+    }
+
+    public void PlayUIHover()
+    {
+        AkUnitySoundEngine.PostEvent("Button_Hover", gameObject);
+    }
+
+    public void PlayUIClick()
+    {
+        AkUnitySoundEngine.PostEvent("Button_Click", gameObject);
+    }
+
+    public void PlayStartSound()
+    {
+        AkUnitySoundEngine.PostEvent("Start_Sound", gameObject);
     }
 }
