@@ -1,6 +1,7 @@
 Event	ID	Name			Wwise Object Path	Notes
 	462333423	Start_Sound			\Default Work Unit\Start_Sound	
 	905599825	Harpoon_Shot			\Default Work Unit\Harpoon_Shot	
+	1318898418	Collect_Trash			\Default Work Unit\Collect_Trash	
 	1403823536	Ambient_Ocean			\Default Work Unit\Ambient_Ocean	
 	1580464077	Play_Spray			\Default Work Unit\Play_Spray	
 	2752533807	Play_TestSound			\Default Work Unit\Play_TestSound	
@@ -10,13 +11,19 @@ Event	ID	Name			Wwise Object Path	Notes
 	3739684725	Fish_Movement			\Default Work Unit\Fish_Movement	
 
 Effect plug-ins	ID	Name	Type				Notes
+	271044012	Parametric EQ (Custom)	Wwise Parametric EQ			
+	452536929	Flanger (Custom)	Wwise Flanger			
 	548131238	Compressor (Custom)	Wwise Compressor			
 	614197320	Parametric EQ (Custom)	Wwise Parametric EQ			
+	637273301	Compressor (Custom)	Wwise Compressor			
+	833363372	Flanger (Custom)	Wwise Flanger			
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	14775823	Trash Grab 1	.cache\11\{110F2E24-B4AD-4BE1-2B4D-1BEDA4DF8B83}.wem		\Containers\Default Work Unit\SFX\Player SFX\Trash Collect Container\Trash Grab 1		38732
 	62975605	Spray Fade Out	.cache\4C\{4C51F414-4F76-0383-3518-4668429E5669}.wem		\Containers\Default Work Unit\SFX\Player SFX\Spray Fade Out		65506
 	83345689	Spray Fade In	.cache\60\{60C90F57-13FE-D1D3-C48F-6A4E8CAA0E03}.wem		\Containers\Default Work Unit\SFX\Player SFX\Spray Sequence\Spray Fade In		30048
 	103291130	Harpoon Impact	.cache\A6\{A6066B80-4EC4-A59F-163F-443A1F621E79}.wem		\Containers\Default Work Unit\SFX\Player SFX\Harpoon Impact		110392
+	167190662	Trash Grab 2	.cache\89\{89C254A8-E8B7-93F4-388C-F9FA5AFDD218}.wem		\Containers\Default Work Unit\SFX\Player SFX\Trash Collect Container\Trash Grab 2		33612
 	167211544	Fish Movement_01	.cache\63\{639535D9-EAB1-10F0-B4C5-A8CB56177BB6}.wem		\Containers\Default Work Unit\SFX\Fish Movement Container\Fish Movement_01		64612
 	231206556	Harpoon Shot	.cache\2D\{2DA0D5B5-2C2C-137E-0143-C607AAB8F3AD}.wem		\Containers\Default Work Unit\SFX\Player SFX\Harpoon Shot		130868
 	264102590	Fish Movement_03	.cache\B8\{B8F66AC2-505F-4FE8-087A-0B6139DD0DFF}.wem		\Containers\Default Work Unit\SFX\Fish Movement Container\Fish Movement_03		77324
@@ -25,5 +32,6 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	472012393	No Ammo	.cache\F6\{F67F5176-8D73-6327-6D90-9570199ED943}.wem		\Containers\Default Work Unit\SFX\Player SFX\No Ammo		84408
 	689545168	Fish Movement_02	.cache\E1\{E1E813EE-350E-356B-EFBC-2EB6ED874E92}.wem		\Containers\Default Work Unit\SFX\Fish Movement Container\Fish Movement_02		86162
 	738823725	Spray Loop	.cache\37\{37B085EC-5B19-696A-546D-98256773C67B}.wem		\Containers\Default Work Unit\SFX\Player SFX\Spray Sequence\Spray Loop		869952
+	891181674	Trash Grab 3	.cache\70\{705D0255-3A1A-FC9B-EB0A-8A3DB5F2FE36}.wem		\Containers\Default Work Unit\SFX\Player SFX\Trash Collect Container\Trash Grab 3		58026
 	900325834	Submerge Sound	.cache\5E\{5E5B6F63-5A34-83A6-F3D4-2B676D78545E}.wem		\Containers\Default Work Unit\SFX\UI SFX\Submerge Sound		387216
 

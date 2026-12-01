@@ -14,6 +14,7 @@
 						<ObjectRef Name="Fish_Movement" ID="{39C8836A-0B12-4787-BECB-05AADC3AF213}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Harpoon_Shot" ID="{CCC52542-0F1A-483A-98A2-3CC29F32C232}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_TestSound" ID="{7DBCB15F-28E0-4899-86BB-A501361F7D8E}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Collect_Trash" ID="{F7C0043B-D801-4D29-9000-BF0E90E6B4B7}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>

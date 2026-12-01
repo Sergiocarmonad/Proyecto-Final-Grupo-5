@@ -97,9 +97,30 @@
 				<Event Name="Stop_Spray" ID="{B3F6EECC-0E49-4378-B0B4-7C7319DC52B2}">
 					<ChildrenList>
 						<Action Name="" ID="{7CDC0B20-5387-4B5E-A54B-A3B2962085A5}" ShortID="691139926">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="2"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Spray Loop" ID="{4DB19A2C-E872-4FCB-BC5A-0DA8BD1AE027}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{55FFFE71-6A7B-49AF-A322-A6F7F303E2D6}" ShortID="670065233">
 							<ReferenceList>
 								<Reference Name="Target">
 									<ObjectRef Name="Spray Fade Out" ID="{35D1F7B5-255D-4D10-8718-0332EC92E1ED}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Collect_Trash" ID="{F7C0043B-D801-4D29-9000-BF0E90E6B4B7}">
+					<ChildrenList>
+						<Action Name="" ID="{89463F7E-CC66-4BAA-883D-1E6D6E09CE5E}" ShortID="857949018">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Trash Collect Container" ID="{40C2AB37-41FF-42C3-8820-D20EFA7E199B}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>

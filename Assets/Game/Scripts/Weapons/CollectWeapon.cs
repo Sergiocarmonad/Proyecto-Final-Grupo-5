@@ -33,6 +33,7 @@ namespace Game.Weapons
                 return;
             }
 
+            AkUnitySoundEngine.PostEvent("Collect_Trash", gameObject);
             CollectSucceeded?.Invoke(hit.point, hit.collider.gameObject);
         }
 

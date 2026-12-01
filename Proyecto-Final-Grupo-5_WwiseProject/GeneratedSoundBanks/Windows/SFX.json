@@ -10,11 +10,19 @@
     "Type": "User",
     "GUID": "{3129DA5E-B8DE-4455-9A5E-3F5A3D602E05}",
     "Language": "SFX",
-    "Hash": "{D0186598-2810-B360-9828-6F9A52EF1449}",
+    "Hash": "{A7BD4756-4C82-593B-05D2-825C36D3354A}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SFX",
     "ShortName": "SFX",
     "Path": "SFX.bnk",
     "Media": [
+     {
+      "Id": "14775823",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Trash Grab 1.wav",
+      "CachePath": "11/{110F2E24-B4AD-4BE1-2B4D-1BEDA4DF8B83}.wem"
+     },
      {
       "Id": "62975605",
       "Language": "SFX",
@@ -38,6 +46,14 @@
       "Location": "Memory",
       "ShortName": "Harpoon Impact.wav",
       "CachePath": "A6/{A6066B80-4EC4-A59F-163F-443A1F621E79}.wem"
+     },
+     {
+      "Id": "167190662",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Trash Grab 2.wav",
+      "CachePath": "89/{89C254A8-E8B7-93F4-388C-F9FA5AFDD218}.wem"
      },
      {
       "Id": "167211544",
@@ -104,6 +120,14 @@
       "CachePath": "37/{37B085EC-5B19-696A-546D-98256773C67B}.wem"
      },
      {
+      "Id": "891181674",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Trash Grab 3.wav",
+      "CachePath": "70/{705D0255-3A1A-FC9B-EB0A-8A3DB5F2FE36}.wem"
+     },
+     {
       "Id": "900325834",
       "Language": "SFX",
       "Streaming": "false",
@@ -114,6 +138,22 @@
     ],
     "Plugins": {
      "Custom": [
+      {
+       "Id": "271044012",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Player SFX\\Trash Collect Container\\[2 - Parametric EQ]\\Parametric EQ (Custom)",
+       "GUID": "{8411B10D-7C0B-449A-8319-383C406B2E05}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "452536929",
+       "Name": "Flanger (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Player SFX\\Trash Collect Container\\[0 - Flanger]\\Flanger (Custom)",
+       "GUID": "{EEDEB9F1-8F3A-4F4B-A6A8-97B36DBAB955}",
+       "LibName": "Wwise Flanger",
+       "LibId": "8192003"
+      },
       {
        "Id": "548131238",
        "Name": "Compressor (Custom)",
@@ -129,6 +169,22 @@
        "GUID": "{A01F131F-CE9B-4F3A-A770-641F95C3DCED}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
+      },
+      {
+       "Id": "637273301",
+       "Name": "Compressor (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Player SFX\\Trash Collect Container\\[1 - Compressor]\\Compressor (Custom)",
+       "GUID": "{D428F3E0-C5FC-4CA1-9260-6854A94B60F7}",
+       "LibName": "Wwise Compressor",
+       "LibId": "7077891"
+      },
+      {
+       "Id": "833363372",
+       "Name": "Flanger (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Fish Movement Container\\[0 - Flanger]\\Flanger (Custom)",
+       "GUID": "{4D98C0A3-F699-48CE-8D08-8B0B8B6165FF}",
+       "LibName": "Wwise Flanger",
+       "LibId": "8192003"
       }
      ]
     },
@@ -144,6 +200,39 @@
         "Id": "460355871"
        }
       ]
+     },
+     {
+      "Id": "1318898418",
+      "Name": "Collect_Trash",
+      "ObjectPath": "\\Events\\Default Work Unit\\Collect_Trash",
+      "GUID": "{F7C0043B-D801-4D29-9000-BF0E90E6B4B7}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.33805665",
+      "DurationMax": "0.7260645",
+      "MediaRefs": [
+       {
+        "Id": "14775823"
+       },
+       {
+        "Id": "167190662"
+       },
+       {
+        "Id": "891181674"
+       }
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "271044012"
+        },
+        {
+         "Id": "452536929"
+        },
+        {
+         "Id": "637273301"
+        }
+       ]
+      }
      },
      {
       "Id": "2777467481",
@@ -202,7 +291,14 @@
        {
         "Id": "689545168"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "833363372"
+        }
+       ]
+      }
      },
      {
       "Id": "905599825",
@@ -276,6 +372,6 @@
     ]
    }
   ],
-  "FileHash": "{07024F78-447E-2C80-E714-47E480BE1D02}"
+  "FileHash": "{61CCA158-4C7F-7073-83E1-6A7128E8A6D2}"
  }
 }
