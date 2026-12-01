@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{3129DA5E-B8DE-4455-9A5E-3F5A3D602E05}",
     "Language": "SFX",
-    "Hash": "{4FBA49F6-945B-6CC4-3B0D-2CB0DEC6593C}",
+    "Hash": "{D69F3026-9C7E-EA86-081A-CEE40300AE84}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SFX",
     "ShortName": "SFX",
     "Path": "SFX.bnk",
@@ -64,12 +64,36 @@
       "CachePath": "63/{639535D9-EAB1-10F0-B4C5-A8CB56177BB6}.wem"
      },
      {
+      "Id": "180442285",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Movement Mid 2.wav",
+      "CachePath": "C1/{C17559AE-9B3D-EAD9-F3F2-4B5BA28FC31C}.wem"
+     },
+     {
+      "Id": "212274011",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Movement Long 1.wav",
+      "CachePath": "02/{02163174-33F8-E6A2-96E9-8AAB293C4829}.wem"
+     },
+     {
       "Id": "231206556",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Harpoon Shot.wav",
       "CachePath": "2D/{2DA0D5B5-2C2C-137E-0143-C607AAB8F3AD}.wem"
+     },
+     {
+      "Id": "242171187",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Movement Mid 1.wav",
+      "CachePath": "DD/{DDE50629-6A46-C22D-CC5D-2279519724A1}.wem"
      },
      {
       "Id": "264102590",
@@ -86,6 +110,14 @@
       "Location": "Memory",
       "ShortName": "WAT_ICE_BOTTLE_TEXTURAL_POPS 00.wav",
       "CachePath": "8D/{8DBB034A-1378-2646-2AC1-8E20AB5185AB}.wem"
+     },
+     {
+      "Id": "369159130",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Movement Short 1.wav",
+      "CachePath": "8E/{8EEB72F8-C8CE-8BEA-9B6A-2A3D850A9371}.wem"
      },
      {
       "Id": "370211403",
@@ -128,12 +160,28 @@
       "CachePath": "E1/{E1E813EE-350E-356B-EFBC-2EB6ED874E92}.wem"
      },
      {
+      "Id": "709647341",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Movement Long 2.wav",
+      "CachePath": "B0/{B0E863E1-27EC-F067-9CD4-E145F0094909}.wem"
+     },
+     {
       "Id": "738823725",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Spray Loop.wav",
       "CachePath": "37/{37B085EC-5B19-696A-546D-98256773C67B}.wem"
+     },
+     {
+      "Id": "847241619",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Movement Short 2.wav",
+      "CachePath": "71/{719D66B5-4BE1-9FA1-44C7-B057BC30FEC1}.wem"
      },
      {
       "Id": "891181674",
@@ -155,6 +203,14 @@
     "Plugins": {
      "Custom": [
       {
+       "Id": "44374560",
+       "Name": "Flanger (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Octopus Attack\\[0 - Flanger]\\Flanger (Custom)",
+       "GUID": "{5E0DD70C-41E3-48DE-95CD-2D14C3E60200}",
+       "LibName": "Wwise Flanger",
+       "LibId": "8192003"
+      },
+      {
        "Id": "271044012",
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Player SFX\\Trash Collect Container\\[2 - Parametric EQ]\\Parametric EQ (Custom)",
@@ -167,6 +223,14 @@
        "Name": "Flanger (Custom)",
        "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Player SFX\\Trash Collect Container\\[0 - Flanger]\\Flanger (Custom)",
        "GUID": "{EEDEB9F1-8F3A-4F4B-A6A8-97B36DBAB955}",
+       "LibName": "Wwise Flanger",
+       "LibId": "8192003"
+      },
+      {
+       "Id": "501547740",
+       "Name": "Flanger (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Octopus Movement\\[0 - Flanger]\\Flanger (Custom)",
+       "GUID": "{93BEE4AA-9ECF-4383-BB03-02AC1C204AC1}",
        "LibName": "Wwise Flanger",
        "LibId": "8192003"
       },
@@ -201,6 +265,24 @@
        "GUID": "{4D98C0A3-F699-48CE-8D08-8B0B8B6165FF}",
        "LibName": "Wwise Flanger",
        "LibId": "8192003"
+      }
+     ],
+     "ShareSets": [
+      {
+       "Id": "48620415",
+       "Name": "Have_U_Ever_Been_Outside",
+       "ObjectPath": "\\Effects\\Factory Effects\\RoomVerb\\Exteriors\\Have_U_Ever_Been_Outside",
+       "GUID": "{FE29AE8D-FD86-4652-A95D-68D32F5760EC}",
+       "LibName": "Wwise RoomVerb",
+       "LibId": "7733251"
+      },
+      {
+       "Id": "398145112",
+       "Name": "Space_Dreaming_2",
+       "ObjectPath": "\\Effects\\Factory Effects\\RoomVerb\\Huge Spaces\\Space_Dreaming_2",
+       "GUID": "{4FF7C4B2-37B0-4DFF-8E8A-1420102AE2DD}",
+       "LibName": "Wwise RoomVerb",
+       "LibId": "7733251"
       }
      ]
     },
@@ -416,6 +498,6 @@
     ]
    }
   ],
-  "FileHash": "{5ECA9AA9-C635-CED3-CFE8-0384A8A943AA}"
+  "FileHash": "{766F65B4-28ED-B6C3-527A-5C70FAB7406A}"
  }
 }

@@ -225,116 +225,6 @@
 								<ActiveSource Name="Bubbles ASMR loop" ID="{9634FA4E-7893-4870-A3A0-FEE192F1711A}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
-						<Sound Name="Movement Short 2" ID="{0AF97F37-8704-45F4-969D-E5E9876463F9}" ShortID="574214862">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="Movement Short 2" ID="{A9273C01-31FA-4C31-A4DD-1073A85630A5}">
-									<Language>SFX</Language>
-									<AudioFile>Movement Short 2.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="847241619"/>
-									</MediaIDList>
-								</AudioFileSource>
-							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="Movement Short 2" ID="{A9273C01-31FA-4C31-A4DD-1073A85630A5}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
-						<Sound Name="Movement Mid 1" ID="{458C6E79-BF96-4EFD-BF70-5E3C8232DF7B}" ShortID="484447777">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="Movement Mid 1" ID="{3875DF12-1E58-47BC-ACF4-B3B4EB9827AA}">
-									<Language>SFX</Language>
-									<AudioFile>Movement Mid 1.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="242171187"/>
-									</MediaIDList>
-								</AudioFileSource>
-							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="Movement Mid 1" ID="{3875DF12-1E58-47BC-ACF4-B3B4EB9827AA}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
-						<Sound Name="Movement Long 1" ID="{D4E80449-0667-467C-A409-4463C1DC402E}" ShortID="31752739">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="Movement Long 1" ID="{437CC0AE-0A87-4A15-84AC-AF821B188DF4}">
-									<Language>SFX</Language>
-									<AudioFile>Movement Long 1.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="212274011"/>
-									</MediaIDList>
-								</AudioFileSource>
-							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="Movement Long 1" ID="{437CC0AE-0A87-4A15-84AC-AF821B188DF4}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
-						<Sound Name="Movement Long 2" ID="{C7CCB408-5AD1-40E1-87B9-EE3B33BB80EF}" ShortID="443612716">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="Movement Long 2" ID="{9757857F-5A3A-4602-BC14-3765E89A6BC5}">
-									<Language>SFX</Language>
-									<AudioFile>Movement Long 2.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="709647341"/>
-									</MediaIDList>
-								</AudioFileSource>
-							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="Movement Long 2" ID="{9757857F-5A3A-4602-BC14-3765E89A6BC5}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
-						<Sound Name="Movement Mid 2" ID="{310B6A1E-8339-422F-AAAD-4F2D0D347874}" ShortID="152904057">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="Movement Mid 2" ID="{93AC8B3F-B7A2-4B8A-8A5D-1453CF7928BD}">
-									<Language>SFX</Language>
-									<AudioFile>Movement Mid 2.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="180442285"/>
-									</MediaIDList>
-								</AudioFileSource>
-							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="Movement Mid 2" ID="{93AC8B3F-B7A2-4B8A-8A5D-1453CF7928BD}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
 						<Sound Name="Camera Movement" ID="{31912058-F836-4286-89D6-9C890B3FCF17}" ShortID="607584100">
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -355,28 +245,6 @@
 							</ChildrenList>
 							<ActiveSourceList>
 								<ActiveSource Name="Camera Movement" ID="{C223CA56-7272-4A99-AECB-DF19CEC9F687}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
-						<Sound Name="Movement Short 1" ID="{309E2A01-6164-4728-8956-30B5A7900AAB}" ShortID="279100413">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="Movement Short 1" ID="{ADC3B9B7-2D7B-4900-B0B5-3A4CDE087A58}">
-									<Language>SFX</Language>
-									<AudioFile>Movement Short 1.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="369159130"/>
-									</MediaIDList>
-								</AudioFileSource>
-							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="Movement Short 1" ID="{ADC3B9B7-2D7B-4900-B0B5-3A4CDE087A58}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 						<Folder Name="UI SFX" ID="{FC2B5C7C-4257-4A6F-89BB-FCAA5377A827}" ShortID="84576876">
@@ -953,6 +821,302 @@
 								</RandomSequenceContainer>
 							</ChildrenList>
 						</Folder>
+						<RandomSequenceContainer Name="Octopus Movement" ID="{F0C1E606-3C44-4A6F-AA9D-5059FA98C830}" ShortID="140384214">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2"/>
+								<Property Name="Lowpass" Type="int16">
+									<ValueList>
+										<Value>52</Value>
+									</ValueList>
+								</Property>
+								<Property Name="OverrideEffect" Type="bool" Value="True"/>
+								<Property Name="OverridePositioning" Type="bool" Value="True"/>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{968C7F32-76BF-479D-9D7E-6D3639A2C17A}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="175"/>
+													<Property Name="Min" Type="Real64" Value="-300"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="Octopus_3D" ID="{FFA17BB5-959B-4598-AD3A-C5235AB70A49}" WorkUnitID="{008ADC8A-65ED-4993-81F6-90930A456E61}"/>
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Movement Mid 1" ID="{458C6E79-BF96-4EFD-BF70-5E3C8232DF7B}" ShortID="484447777">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Movement Mid 1" ID="{3875DF12-1E58-47BC-ACF4-B3B4EB9827AA}">
+											<Language>SFX</Language>
+											<AudioFile>Movement Mid 1.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="242171187"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Movement Mid 1" ID="{3875DF12-1E58-47BC-ACF4-B3B4EB9827AA}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Movement Mid 2" ID="{310B6A1E-8339-422F-AAAD-4F2D0D347874}" ShortID="152904057">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Movement Mid 2" ID="{93AC8B3F-B7A2-4B8A-8A5D-1453CF7928BD}">
+											<Language>SFX</Language>
+											<AudioFile>Movement Mid 2.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="180442285"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Movement Mid 2" ID="{93AC8B3F-B7A2-4B8A-8A5D-1453CF7928BD}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Effects">
+									<EffectSlot Name="" ID="{B5E8F555-5FAD-40A1-96D4-DB35521B3480}" ShortID="169682467">
+										<ReferenceList>
+											<Reference Name="Effect">
+												<Custom>
+													<Effect Name="Flanger (Custom)" ID="{93BEE4AA-9ECF-4383-BB03-02AC1C204AC1}" ShortID="501547740" PluginName="Wwise Flanger" CompanyID="0" PluginID="125" PluginType="3">
+														<PropertyList>
+															<Property Name="ModDepth" Type="Real32" Value="53.7"/>
+															<Property Name="ModFrequency" Type="Real32" Value="16.04"/>
+															<Property Name="WetDryMix" Type="Real32" Value="52"/>
+														</PropertyList>
+													</Effect>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</EffectSlot>
+									<EffectSlot Name="" ID="{30F64837-BBF3-43B2-A27B-07C52955668C}" ShortID="43457418">
+										<ReferenceList>
+											<Reference Name="Effect" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
+												<ObjectRef Name="Have_U_Ever_Been_Outside" ID="{FE29AE8D-FD86-4652-A95D-68D32F5760EC}" WorkUnitID="{E8613F7D-BAD3-45CD-A3ED-505576F31277}"/>
+											</Reference>
+										</ReferenceList>
+									</EffectSlot>
+								</ObjectList>
+							</ObjectLists>
+						</RandomSequenceContainer>
+						<RandomSequenceContainer Name="Octopus In-Out" ID="{800AE717-3310-4D0A-9C07-F8301A55745B}" ShortID="246359673">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2"/>
+								<Property Name="Lowpass" Type="int16">
+									<ValueList>
+										<Value>39</Value>
+									</ValueList>
+								</Property>
+								<Property Name="OverrideEffect" Type="bool" Value="True"/>
+								<Property Name="OverridePositioning" Type="bool" Value="True"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="Octopus_3D" ID="{FFA17BB5-959B-4598-AD3A-C5235AB70A49}" WorkUnitID="{008ADC8A-65ED-4993-81F6-90930A456E61}"/>
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Movement Long 1" ID="{D4E80449-0667-467C-A409-4463C1DC402E}" ShortID="31752739">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Movement Long 1" ID="{437CC0AE-0A87-4A15-84AC-AF821B188DF4}">
+											<Language>SFX</Language>
+											<AudioFile>Movement Long 1.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="212274011"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Movement Long 1" ID="{437CC0AE-0A87-4A15-84AC-AF821B188DF4}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Movement Long 2" ID="{C7CCB408-5AD1-40E1-87B9-EE3B33BB80EF}" ShortID="443612716">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Movement Long 2" ID="{9757857F-5A3A-4602-BC14-3765E89A6BC5}">
+											<Language>SFX</Language>
+											<AudioFile>Movement Long 2.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="709647341"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Movement Long 2" ID="{9757857F-5A3A-4602-BC14-3765E89A6BC5}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Effects">
+									<EffectSlot Name="" ID="{D3205AA5-1A71-43CD-8845-081D1E71E4FB}" ShortID="72351970">
+										<ReferenceList>
+											<Reference Name="Effect" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
+												<ObjectRef Name="Space_Dreaming_2" ID="{4FF7C4B2-37B0-4DFF-8E8A-1420102AE2DD}" WorkUnitID="{E8613F7D-BAD3-45CD-A3ED-505576F31277}"/>
+											</Reference>
+										</ReferenceList>
+									</EffectSlot>
+								</ObjectList>
+							</ObjectLists>
+						</RandomSequenceContainer>
+						<RandomSequenceContainer Name="Octopus Attack" ID="{ACFD2553-8EFF-4F5D-B7FE-25D421A292CB}" ShortID="988672026">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2"/>
+								<Property Name="Lowpass" Type="int16">
+									<ValueList>
+										<Value>45</Value>
+									</ValueList>
+								</Property>
+								<Property Name="OverrideEffect" Type="bool" Value="True"/>
+								<Property Name="OverridePositioning" Type="bool" Value="True"/>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{EC62AF5C-2109-4D08-8590-C1DB77312F32}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="125"/>
+													<Property Name="Min" Type="Real64" Value="-425"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="Octopus_3D" ID="{FFA17BB5-959B-4598-AD3A-C5235AB70A49}" WorkUnitID="{008ADC8A-65ED-4993-81F6-90930A456E61}"/>
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Movement Short 1" ID="{309E2A01-6164-4728-8956-30B5A7900AAB}" ShortID="279100413">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Movement Short 1" ID="{ADC3B9B7-2D7B-4900-B0B5-3A4CDE087A58}">
+											<Language>SFX</Language>
+											<AudioFile>Movement Short 1.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="369159130"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Movement Short 1" ID="{ADC3B9B7-2D7B-4900-B0B5-3A4CDE087A58}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Movement Short 2" ID="{0AF97F37-8704-45F4-969D-E5E9876463F9}" ShortID="574214862">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Movement Short 2" ID="{A9273C01-31FA-4C31-A4DD-1073A85630A5}">
+											<Language>SFX</Language>
+											<AudioFile>Movement Short 2.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="847241619"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Movement Short 2" ID="{A9273C01-31FA-4C31-A4DD-1073A85630A5}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Effects">
+									<EffectSlot Name="" ID="{2FBD2586-3DB1-4FDE-9C54-CBF257E37581}" ShortID="223051904">
+										<ReferenceList>
+											<Reference Name="Effect">
+												<Custom>
+													<Effect Name="Flanger (Custom)" ID="{5E0DD70C-41E3-48DE-95CD-2D14C3E60200}" ShortID="44374560" PluginName="Wwise Flanger" CompanyID="0" PluginID="125" PluginType="3">
+														<PropertyList>
+															<Property Name="ModDepth" Type="Real32" Value="53.7"/>
+															<Property Name="ModFrequency" Type="Real32" Value="16.04"/>
+															<Property Name="WetDryMix" Type="Real32" Value="52"/>
+														</PropertyList>
+													</Effect>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</EffectSlot>
+									<EffectSlot Name="" ID="{043376C6-4895-496C-A005-611E0B1A3FD4}" ShortID="802160039">
+										<ReferenceList>
+											<Reference Name="Effect" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
+												<ObjectRef Name="Have_U_Ever_Been_Outside" ID="{FE29AE8D-FD86-4652-A95D-68D32F5760EC}" WorkUnitID="{E8613F7D-BAD3-45CD-A3ED-505576F31277}"/>
+											</Reference>
+										</ReferenceList>
+									</EffectSlot>
+								</ObjectList>
+							</ObjectLists>
+						</RandomSequenceContainer>
 					</ChildrenList>
 				</PropertyContainer>
 			</ChildrenList>
