@@ -10,8 +10,80 @@
 						</Reference>
 					</ReferenceList>
 					<ChildrenList>
-						<Bus Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}"/>
-						<Bus Name="Music Audio Bus" ID="{EF5527AA-0361-443C-9E95-9F0746B23648}"/>
+						<Bus Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}">
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<RTPC Name="" ID="{0E603EB3-7FAB-486E-A58A-16DCA5A3EC43}" ShortID="20015044">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="BusVolume"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="SFXVolume" ID="{10EC7CBE-7CEF-47CE-8BC7-4B38BADEA18F}" WorkUnitID="{A3A50CF7-267D-4D3E-A64E-630706389C99}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{16869316-2234-416C-87C3-614CC300CE4A}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="3"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>-96</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>100</XPos>
+																<YPos>0</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+								</ObjectList>
+							</ObjectLists>
+						</Bus>
+						<Bus Name="Music Audio Bus" ID="{EF5527AA-0361-443C-9E95-9F0746B23648}">
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<RTPC Name="" ID="{33B9BA0D-9AE4-4957-9A35-F1188B375172}" ShortID="747629870">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="BusVolume"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="MusicVolume" ID="{640609D1-4160-4D9A-9244-8444CCDF8802}" WorkUnitID="{A3A50CF7-267D-4D3E-A64E-630706389C99}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{74891DCF-2557-495E-AB3F-EA2AF2F81F3A}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="3"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>-96</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>100</XPos>
+																<YPos>0</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+								</ObjectList>
+							</ObjectLists>
+						</Bus>
 					</ChildrenList>
 				</Bus>
 			</ChildrenList>

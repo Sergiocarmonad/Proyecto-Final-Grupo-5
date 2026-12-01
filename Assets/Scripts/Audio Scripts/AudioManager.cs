@@ -37,4 +37,14 @@ public class AudioManager : MonoBehaviour
     {
         AkUnitySoundEngine.PostEvent("Start_Sound", gameObject);
     }
+
+    public void SetMusicVolume(float value)
+    {
+        AkUnitySoundEngine.SetRTPCValue("MusicVolume", value);
+    }
+
+    public void SetSFXVolume(float value)
+    {
+        AkUnitySoundEngine.SetRTPCValue("SFXVolume", value);
+    }
 }

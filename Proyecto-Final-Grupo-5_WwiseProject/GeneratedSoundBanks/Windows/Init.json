@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{86DCC130-13E4-7882-D68F-7BBA07231B3A}",
+    "Hash": "{2063DC1D-A7F0-06B2-77A9-ED21C06D203D}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -53,9 +53,29 @@
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX Audio Bus",
       "GUID": "{B7503890-1E05-49A6-9B7E-E9766971B93F}"
      }
+    ],
+    "GameParameters": [
+     {
+      "Id": "988953028",
+      "Name": "SFXVolume",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\SFXVolume",
+      "GUID": "{10EC7CBE-7CEF-47CE-8BC7-4B38BADEA18F}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "100"
+     },
+     {
+      "Id": "2346531308",
+      "Name": "MusicVolume",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\MusicVolume",
+      "GUID": "{640609D1-4160-4D9A-9244-8444CCDF8802}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     }
     ]
    }
   ],
-  "FileHash": "{C8C788C5-BFDE-2837-AAB6-8FEB1A90D74A}"
+  "FileHash": "{22288782-4C58-D604-A9DA-788EC8D3DDAF}"
  }
 }

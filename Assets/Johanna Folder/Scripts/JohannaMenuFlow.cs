@@ -87,8 +87,8 @@ public class JohannaMenuFlow : MonoBehaviour
 
         _hudPauseButton.onClick.AddListener(Pause);
 
-        SetupVolume("Row_Music", "music_volume", 0.75f);
-        SetupVolume("Row_SoundEffects", "sfx_volume", 0.5f);
+        SetupVolume("Row_Music", "music_volume", 80f);
+        SetupVolume("Row_SoundEffects", "sfx_volume", 80f);
     }
 
     private void OnEnable()
@@ -319,8 +319,8 @@ public class JohannaMenuFlow : MonoBehaviour
 
         slider.value = PlayerPrefs.GetFloat(saveKey, startValue);
         slider.onValueChanged.AddListener(value => PlayerPrefs.SetFloat(saveKey, value));
-        AddClick(row.gameObject, "Button_Minus", () => slider.value -= 0.1f);
-        AddClick(row.gameObject, "Button_Plus", () => slider.value += 0.1f);
+        AddClick(row.gameObject, "Button_Minus", () => slider.value -= 10f);
+        AddClick(row.gameObject, "Button_Plus", () => slider.value += 10f);
     }
 
     private void AddClick(GameObject screen, string buttonName, UnityAction action)
