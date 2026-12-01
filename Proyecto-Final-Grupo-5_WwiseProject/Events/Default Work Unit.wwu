@@ -6,6 +6,9 @@
 				<Event Name="Play_TestSound" ID="{7DBCB15F-28E0-4899-86BB-A501361F7D8E}">
 					<ChildrenList>
 						<Action Name="" ID="{5FD929E1-368B-4418-9DA6-C365CAA16CE6}" ShortID="868648893">
+							<PropertyList>
+								<Property Name="FadeTime" Type="Real64" Value="1.5"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Target">
 									<ObjectRef Name="WAT_ICE_BOTTLE_TEXTURAL_POPS 00" ID="{6A1B00E0-BDD3-4D9E-969C-8897B887CC2D}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
@@ -64,6 +67,39 @@
 							<ReferenceList>
 								<Reference Name="Target">
 									<ObjectRef Name="Fish Movement Container" ID="{637D6F5A-E993-4E51-B3F7-B07530CA09F6}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Start_Sound" ID="{44DC385A-51C8-44BA-A638-7CD015E29E04}">
+					<ChildrenList>
+						<Action Name="" ID="{FD565B5C-9154-44B3-8B37-BE02EF807FD9}" ShortID="1027323775">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Submerge Sound" ID="{22DA6AD6-506C-4B56-AACD-2D540A43A639}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Spray" ID="{CECC95BB-8194-4634-9744-CAA9133483D7}">
+					<ChildrenList>
+						<Action Name="" ID="{64AA9778-6B78-4722-9F46-1D228418B6BB}" ShortID="641874511">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Spray Sequence" ID="{8FB607F9-099E-46E3-8B9D-FE06251E690D}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Stop_Spray" ID="{B3F6EECC-0E49-4378-B0B4-7C7319DC52B2}">
+					<ChildrenList>
+						<Action Name="" ID="{7CDC0B20-5387-4B5E-A54B-A3B2962085A5}" ShortID="691139926">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Spray Fade Out" ID="{35D1F7B5-255D-4D10-8718-0332EC92E1ED}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
