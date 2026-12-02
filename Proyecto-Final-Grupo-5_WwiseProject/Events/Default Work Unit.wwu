@@ -28,39 +28,6 @@
 						</Action>
 					</ChildrenList>
 				</Event>
-				<Event Name="Harpoon_Shot" ID="{CCC52542-0F1A-483A-98A2-3CC29F32C232}">
-					<ChildrenList>
-						<Action Name="" ID="{CF2C9851-DE02-4A1F-9D9C-03983AD4103B}" ShortID="1120765">
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="Harpoon Shot" ID="{57981DAA-3DEB-4E93-9036-D59185E9FC32}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
-								</Reference>
-							</ReferenceList>
-						</Action>
-					</ChildrenList>
-				</Event>
-				<Event Name="Empty_Ammo" ID="{79509D2A-E6C0-4719-A76C-6DF5035B15E5}">
-					<ChildrenList>
-						<Action Name="" ID="{99CD48F1-219B-4790-9F03-E21C6E5F8FC0}" ShortID="188960585">
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="No Ammo" ID="{33978D5F-08C7-471E-97EC-C4A78DC0DE07}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
-								</Reference>
-							</ReferenceList>
-						</Action>
-					</ChildrenList>
-				</Event>
-				<Event Name="Fish_Impact" ID="{B5125502-78FF-44B6-9E4E-70144F87120B}">
-					<ChildrenList>
-						<Action Name="" ID="{C654DAF6-CFE4-4FF6-8D11-933C92934FE0}" ShortID="212440489">
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="Harpoon Impact" ID="{AB95BB5D-3E08-4271-B59E-FC9F6AC42A19}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
-								</Reference>
-							</ReferenceList>
-						</Action>
-					</ChildrenList>
-				</Event>
 				<Event Name="Fish_Movement" ID="{39C8836A-0B12-4787-BECB-05AADC3AF213}">
 					<ChildrenList>
 						<Action Name="" ID="{D276A2BE-CBE4-4E55-A5BB-AB0F63C1D046}" ShortID="606630862">
@@ -72,84 +39,169 @@
 						</Action>
 					</ChildrenList>
 				</Event>
-				<Event Name="Start_Sound" ID="{44DC385A-51C8-44BA-A638-7CD015E29E04}">
+				<Folder Name="Player SFX" ID="{FF6AC909-22DE-48A8-90B1-F3F24658861B}" ShortID="991763418">
 					<ChildrenList>
-						<Action Name="" ID="{FD565B5C-9154-44B3-8B37-BE02EF807FD9}" ShortID="1027323775">
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="Submerge Sound" ID="{22DA6AD6-506C-4B56-AACD-2D540A43A639}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
-								</Reference>
-							</ReferenceList>
-						</Action>
+						<Event Name="Collect_Trash" ID="{F7C0043B-D801-4D29-9000-BF0E90E6B4B7}">
+							<ChildrenList>
+								<Action Name="" ID="{89463F7E-CC66-4BAA-883D-1E6D6E09CE5E}" ShortID="857949018">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Trash Collect Container" ID="{40C2AB37-41FF-42C3-8820-D20EFA7E199B}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Empty_Ammo" ID="{79509D2A-E6C0-4719-A76C-6DF5035B15E5}">
+							<ChildrenList>
+								<Action Name="" ID="{99CD48F1-219B-4790-9F03-E21C6E5F8FC0}" ShortID="188960585">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="No Ammo" ID="{33978D5F-08C7-471E-97EC-C4A78DC0DE07}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Fish_Impact" ID="{B5125502-78FF-44B6-9E4E-70144F87120B}">
+							<ChildrenList>
+								<Action Name="" ID="{C654DAF6-CFE4-4FF6-8D11-933C92934FE0}" ShortID="212440489">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Harpoon Impact" ID="{AB95BB5D-3E08-4271-B59E-FC9F6AC42A19}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Harpoon_Shot" ID="{CCC52542-0F1A-483A-98A2-3CC29F32C232}">
+							<ChildrenList>
+								<Action Name="" ID="{CF2C9851-DE02-4A1F-9D9C-03983AD4103B}" ShortID="1120765">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Harpoon Shot" ID="{57981DAA-3DEB-4E93-9036-D59185E9FC32}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_Spray" ID="{CECC95BB-8194-4634-9744-CAA9133483D7}">
+							<ChildrenList>
+								<Action Name="" ID="{64AA9778-6B78-4722-9F46-1D228418B6BB}" ShortID="641874511">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Spray Sequence" ID="{8FB607F9-099E-46E3-8B9D-FE06251E690D}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Stop_Spray" ID="{B3F6EECC-0E49-4378-B0B4-7C7319DC52B2}">
+							<ChildrenList>
+								<Action Name="" ID="{7CDC0B20-5387-4B5E-A54B-A3B2962085A5}" ShortID="691139926">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="2"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Spray Loop" ID="{4DB19A2C-E872-4FCB-BC5A-0DA8BD1AE027}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+								<Action Name="" ID="{55FFFE71-6A7B-49AF-A322-A6F7F303E2D6}" ShortID="670065233">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Spray Fade Out" ID="{35D1F7B5-255D-4D10-8718-0332EC92E1ED}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
-				</Event>
-				<Event Name="Play_Spray" ID="{CECC95BB-8194-4634-9744-CAA9133483D7}">
+				</Folder>
+				<Folder Name="UI SFX" ID="{C367B438-BD51-4D48-AEA5-3338598E545B}" ShortID="678618371">
 					<ChildrenList>
-						<Action Name="" ID="{64AA9778-6B78-4722-9F46-1D228418B6BB}" ShortID="641874511">
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="Spray Sequence" ID="{8FB607F9-099E-46E3-8B9D-FE06251E690D}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
-								</Reference>
-							</ReferenceList>
-						</Action>
-					</ChildrenList>
-				</Event>
-				<Event Name="Stop_Spray" ID="{B3F6EECC-0E49-4378-B0B4-7C7319DC52B2}">
-					<ChildrenList>
-						<Action Name="" ID="{7CDC0B20-5387-4B5E-A54B-A3B2962085A5}" ShortID="691139926">
+						<Event Name="Button_Click" ID="{187FC03E-76DC-496D-BC35-17D98055EBE1}">
+							<ChildrenList>
+								<Action Name="" ID="{9138BACD-A77D-4AC6-9867-DF81947A0F0C}" ShortID="647194917">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Fizzle Pop" ID="{0A91A421-3BB7-49F2-9318-27EAD8F9598D}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Button_Hover" ID="{58E11519-DD84-4ED4-B64F-292D969F62B7}">
 							<PropertyList>
-								<Property Name="ActionType" Type="int16" Value="2"/>
+								<Property Name="CooldownTime" Type="Real32">
+									<ValueList>
+										<Value>0.05</Value>
+									</ValueList>
+								</Property>
 							</PropertyList>
+							<ChildrenList>
+								<Action Name="" ID="{7C7C0C63-E624-44B9-87D9-D82094F4560F}" ShortID="695567044">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Hover Pop" ID="{20B565E4-1153-4B17-8114-5F7B53370C51}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Start_Sound" ID="{44DC385A-51C8-44BA-A638-7CD015E29E04}">
+							<ChildrenList>
+								<Action Name="" ID="{FD565B5C-9154-44B3-8B37-BE02EF807FD9}" ShortID="1027323775">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Submerge Sound" ID="{22DA6AD6-506C-4B56-AACD-2D540A43A639}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+					</ChildrenList>
+				</Folder>
+				<Event Name="Octopus_Attack" ID="{12D2288C-EAAC-4045-B871-F6C8C5DFF759}">
+					<ChildrenList>
+						<Action Name="" ID="{531DA1B6-7294-41CE-859B-37BBFA9E5377}" ShortID="139030802">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Spray Loop" ID="{4DB19A2C-E872-4FCB-BC5A-0DA8BD1AE027}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
-								</Reference>
-							</ReferenceList>
-						</Action>
-						<Action Name="" ID="{55FFFE71-6A7B-49AF-A322-A6F7F303E2D6}" ShortID="670065233">
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="Spray Fade Out" ID="{35D1F7B5-255D-4D10-8718-0332EC92E1ED}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+									<ObjectRef Name="Octopus Attack" ID="{ACFD2553-8EFF-4F5D-B7FE-25D421A292CB}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
 					</ChildrenList>
 				</Event>
-				<Event Name="Collect_Trash" ID="{F7C0043B-D801-4D29-9000-BF0E90E6B4B7}">
+				<Event Name="Octopus_Movement" ID="{D3695157-3302-4CC5-A147-62C4A572AB33}">
 					<ChildrenList>
-						<Action Name="" ID="{89463F7E-CC66-4BAA-883D-1E6D6E09CE5E}" ShortID="857949018">
+						<Action Name="" ID="{E38C9C42-4888-41A0-A9DE-94E2C16724FA}" ShortID="53300237">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Trash Collect Container" ID="{40C2AB37-41FF-42C3-8820-D20EFA7E199B}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+									<ObjectRef Name="Octopus Movement" ID="{F0C1E606-3C44-4A6F-AA9D-5059FA98C830}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
 					</ChildrenList>
 				</Event>
-				<Event Name="Button_Hover" ID="{58E11519-DD84-4ED4-B64F-292D969F62B7}">
-					<PropertyList>
-						<Property Name="CooldownTime" Type="Real32">
-							<ValueList>
-								<Value>0.05</Value>
-							</ValueList>
-						</Property>
-					</PropertyList>
+				<Event Name="Octopus_In_Out" ID="{B88568FC-B4D7-4A3E-87BC-8CAC1B38562A}">
 					<ChildrenList>
-						<Action Name="" ID="{7C7C0C63-E624-44B9-87D9-D82094F4560F}" ShortID="695567044">
+						<Action Name="" ID="{67BA316C-1C70-449D-B075-7BB97FBA5E25}" ShortID="503787190">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Hover Pop" ID="{20B565E4-1153-4B17-8114-5F7B53370C51}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+									<ObjectRef Name="Octopus In-Out" ID="{800AE717-3310-4D0A-9C07-F8301A55745B}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
 					</ChildrenList>
 				</Event>
-				<Event Name="Button_Click" ID="{187FC03E-76DC-496D-BC35-17D98055EBE1}">
+				<Event Name="Octopus_Alarm" ID="{4BAB14EF-7FFB-495D-BCE1-324CACBAD450}">
 					<ChildrenList>
-						<Action Name="" ID="{9138BACD-A77D-4AC6-9867-DF81947A0F0C}" ShortID="647194917">
+						<Action Name="" ID="{E9DD60A9-0CE2-41DB-A065-2814128F83CF}" ShortID="424727224">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Fizzle Pop" ID="{0A91A421-3BB7-49F2-9318-27EAD8F9598D}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+									<ObjectRef Name="Electric Alarm" ID="{67FC998D-E05F-4190-9AB3-2EAE66777F85}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>

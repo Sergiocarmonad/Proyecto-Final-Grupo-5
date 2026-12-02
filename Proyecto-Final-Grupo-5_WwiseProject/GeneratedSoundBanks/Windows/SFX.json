@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{3129DA5E-B8DE-4455-9A5E-3F5A3D602E05}",
     "Language": "SFX",
-    "Hash": "{D69F3026-9C7E-EA86-081A-CEE40300AE84}",
+    "Hash": "{992A604C-F92D-B4B3-BA67-339FD11D1BA6}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SFX",
     "ShortName": "SFX",
     "Path": "SFX.bnk",
@@ -77,7 +77,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Movement Long 1.wav",
-      "CachePath": "02/{02163174-33F8-E6A2-96E9-8AAB293C4829}.wem"
+      "CachePath": "1C/{1C876E89-0AF4-75F9-E824-1B604E8BA43C}.wem"
      },
      {
       "Id": "231206556",
@@ -165,7 +165,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Movement Long 2.wav",
-      "CachePath": "B0/{B0E863E1-27EC-F067-9CD4-E145F0094909}.wem"
+      "CachePath": "7F/{7FAF0DD7-A621-5543-252F-A5BE9085B0F7}.wem"
      },
      {
       "Id": "738823725",
@@ -190,6 +190,14 @@
       "Location": "Memory",
       "ShortName": "Trash Grab 3.wav",
       "CachePath": "70/{705D0255-3A1A-FC9B-EB0A-8A3DB5F2FE36}.wem"
+     },
+     {
+      "Id": "898473691",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Electric Alarm.wav",
+      "CachePath": "2D/{2D6BCFBB-EFE5-A871-8CC2-CCBBBB620E0E}.wem"
      },
      {
       "Id": "900325834",
@@ -275,14 +283,6 @@
        "GUID": "{FE29AE8D-FD86-4652-A95D-68D32F5760EC}",
        "LibName": "Wwise RoomVerb",
        "LibId": "7733251"
-      },
-      {
-       "Id": "398145112",
-       "Name": "Space_Dreaming_2",
-       "ObjectPath": "\\Effects\\Factory Effects\\RoomVerb\\Huge Spaces\\Space_Dreaming_2",
-       "GUID": "{4FF7C4B2-37B0-4DFF-8E8A-1420102AE2DD}",
-       "LibName": "Wwise RoomVerb",
-       "LibId": "7733251"
       }
      ]
     },
@@ -302,7 +302,7 @@
      {
       "Id": "814543256",
       "Name": "Button_Click",
-      "ObjectPath": "\\Events\\Default Work Unit\\Button_Click",
+      "ObjectPath": "\\Events\\Default Work Unit\\UI SFX\\Button_Click",
       "GUID": "{187FC03E-76DC-496D-BC35-17D98055EBE1}",
       "DurationType": "OneShot",
       "DurationMin": "0.18451",
@@ -316,7 +316,7 @@
      {
       "Id": "1701177942",
       "Name": "Button_Hover",
-      "ObjectPath": "\\Events\\Default Work Unit\\Button_Hover",
+      "ObjectPath": "\\Events\\Default Work Unit\\UI SFX\\Button_Hover",
       "GUID": "{58E11519-DD84-4ED4-B64F-292D969F62B7}",
       "DurationType": "OneShot",
       "DurationMin": "0.041390736",
@@ -330,7 +330,7 @@
      {
       "Id": "1318898418",
       "Name": "Collect_Trash",
-      "ObjectPath": "\\Events\\Default Work Unit\\Collect_Trash",
+      "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Collect_Trash",
       "GUID": "{F7C0043B-D801-4D29-9000-BF0E90E6B4B7}",
       "DurationType": "OneShot",
       "DurationMin": "0.33805665",
@@ -363,7 +363,7 @@
      {
       "Id": "2777467481",
       "Name": "Empty_Ammo",
-      "ObjectPath": "\\Events\\Default Work Unit\\Empty_Ammo",
+      "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Empty_Ammo",
       "GUID": "{79509D2A-E6C0-4719-A76C-6DF5035B15E5}",
       "DurationType": "OneShot",
       "DurationMin": "0.5377364",
@@ -387,8 +387,9 @@
      {
       "Id": "3262784140",
       "Name": "Fish_Impact",
-      "ObjectPath": "\\Events\\Default Work Unit\\Fish_Impact",
+      "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Fish_Impact",
       "GUID": "{B5125502-78FF-44B6-9E4E-70144F87120B}",
+      "MaxAttenuation": "30",
       "DurationType": "OneShot",
       "DurationMin": "1.0409505",
       "DurationMax": "1.1249887",
@@ -429,7 +430,7 @@
      {
       "Id": "905599825",
       "Name": "Harpoon_Shot",
-      "ObjectPath": "\\Events\\Default Work Unit\\Harpoon_Shot",
+      "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Harpoon_Shot",
       "GUID": "{CCC52542-0F1A-483A-98A2-3CC29F32C232}",
       "DurationType": "OneShot",
       "DurationMin": "0.6894447",
@@ -441,9 +442,101 @@
       ]
      },
      {
+      "Id": "2997079650",
+      "Name": "Octopus_Alarm",
+      "ObjectPath": "\\Events\\Default Work Unit\\Octopus_Alarm",
+      "GUID": "{4BAB14EF-7FFB-495D-BCE1-324CACBAD450}",
+      "DurationType": "OneShot",
+      "DurationMin": "3.1473243",
+      "DurationMax": "3.1473243",
+      "MediaRefs": [
+       {
+        "Id": "898473691"
+       }
+      ]
+     },
+     {
+      "Id": "1749331595",
+      "Name": "Octopus_Attack",
+      "ObjectPath": "\\Events\\Default Work Unit\\Octopus_Attack",
+      "GUID": "{12D2288C-EAAC-4045-B871-F6C8C5DFF759}",
+      "MaxAttenuation": "30",
+      "DurationType": "OneShot",
+      "DurationMin": "1.4578103",
+      "DurationMax": "2.0486155",
+      "MediaRefs": [
+       {
+        "Id": "369159130"
+       },
+       {
+        "Id": "847241619"
+       }
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "44374560"
+        }
+       ],
+       "ShareSets": [
+        {
+         "Id": "48620415"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "4224949179",
+      "Name": "Octopus_In_Out",
+      "ObjectPath": "\\Events\\Default Work Unit\\Octopus_In_Out",
+      "GUID": "{B88568FC-B4D7-4A3E-87BC-8CAC1B38562A}",
+      "MaxAttenuation": "30",
+      "DurationType": "OneShot",
+      "DurationMin": "4.031247",
+      "DurationMax": "4.031247",
+      "MediaRefs": [
+       {
+        "Id": "212274011"
+       },
+       {
+        "Id": "709647341"
+       }
+      ]
+     },
+     {
+      "Id": "3156731860",
+      "Name": "Octopus_Movement",
+      "ObjectPath": "\\Events\\Default Work Unit\\Octopus_Movement",
+      "GUID": "{D3695157-3302-4CC5-A147-62C4A572AB33}",
+      "MaxAttenuation": "30",
+      "DurationType": "OneShot",
+      "DurationMin": "2.546131",
+      "DurationMax": "3.3499506",
+      "MediaRefs": [
+       {
+        "Id": "180442285"
+       },
+       {
+        "Id": "242171187"
+       }
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "501547740"
+        }
+       ],
+       "ShareSets": [
+        {
+         "Id": "48620415"
+        }
+       ]
+      }
+     },
+     {
       "Id": "1580464077",
       "Name": "Play_Spray",
-      "ObjectPath": "\\Events\\Default Work Unit\\Play_Spray",
+      "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Play_Spray",
       "GUID": "{CECC95BB-8194-4634-9744-CAA9133483D7}",
       "DurationType": "Infinite",
       "MediaRefs": [
@@ -470,7 +563,7 @@
      {
       "Id": "462333423",
       "Name": "Start_Sound",
-      "ObjectPath": "\\Events\\Default Work Unit\\Start_Sound",
+      "ObjectPath": "\\Events\\Default Work Unit\\UI SFX\\Start_Sound",
       "GUID": "{44DC385A-51C8-44BA-A638-7CD015E29E04}",
       "DurationType": "OneShot",
       "DurationMin": "1.0132766",
@@ -484,7 +577,7 @@
      {
       "Id": "3285640383",
       "Name": "Stop_Spray",
-      "ObjectPath": "\\Events\\Default Work Unit\\Stop_Spray",
+      "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Stop_Spray",
       "GUID": "{B3F6EECC-0E49-4378-B0B4-7C7319DC52B2}",
       "DurationType": "OneShot",
       "DurationMin": "0.74106574",
@@ -498,6 +591,6 @@
     ]
    }
   ],
-  "FileHash": "{766F65B4-28ED-B6C3-527A-5C70FAB7406A}"
+  "FileHash": "{773779FB-1E41-B805-788D-9739130C5435}"
  }
 }
