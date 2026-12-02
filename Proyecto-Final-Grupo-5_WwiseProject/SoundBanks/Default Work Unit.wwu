@@ -15,8 +15,11 @@
 						<ObjectRef Name="Harpoon_Shot" ID="{CCC52542-0F1A-483A-98A2-3CC29F32C232}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_TestSound" ID="{7DBCB15F-28E0-4899-86BB-A501361F7D8E}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Button_Click" ID="{187FC03E-76DC-496D-BC35-17D98055EBE1}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Octopus Movement" ID="{F0C1E606-3C44-4A6F-AA9D-5059FA98C830}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Octopus In-Out" ID="{800AE717-3310-4D0A-9C07-F8301A55745B}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Collect_Trash" ID="{F7C0043B-D801-4D29-9000-BF0E90E6B4B7}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Button_Hover" ID="{58E11519-DD84-4ED4-B64F-292D969F62B7}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Octopus Attack" ID="{ACFD2553-8EFF-4F5D-B7FE-25D421A292CB}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>
