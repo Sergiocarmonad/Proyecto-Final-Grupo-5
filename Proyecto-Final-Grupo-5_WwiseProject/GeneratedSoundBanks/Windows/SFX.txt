@@ -1,22 +1,25 @@
 Event	ID	Name			Wwise Object Path	Notes
-	462333423	Start_Sound			\Default Work Unit\Start_Sound	
-	814543256	Button_Click			\Default Work Unit\Button_Click	
-	905599825	Harpoon_Shot			\Default Work Unit\Harpoon_Shot	
-	1318898418	Collect_Trash			\Default Work Unit\Collect_Trash	
+	462333423	Start_Sound			\Default Work Unit\UI SFX\Start_Sound	
+	814543256	Button_Click			\Default Work Unit\UI SFX\Button_Click	
+	905599825	Harpoon_Shot			\Default Work Unit\Player SFX\Harpoon_Shot	
+	1318898418	Collect_Trash			\Default Work Unit\Player SFX\Collect_Trash	
 	1403823536	Ambient_Ocean			\Default Work Unit\Ambient_Ocean	
-	1580464077	Play_Spray			\Default Work Unit\Play_Spray	
-	1701177942	Button_Hover			\Default Work Unit\Button_Hover	
+	1580464077	Play_Spray			\Default Work Unit\Player SFX\Play_Spray	
+	1701177942	Button_Hover			\Default Work Unit\UI SFX\Button_Hover	
+	1749331595	Octopus_Attack			\Default Work Unit\Octopus_Attack	
 	2752533807	Play_TestSound			\Default Work Unit\Play_TestSound	
-	2777467481	Empty_Ammo			\Default Work Unit\Empty_Ammo	
-	3262784140	Fish_Impact			\Default Work Unit\Fish_Impact	
-	3285640383	Stop_Spray			\Default Work Unit\Stop_Spray	
+	2777467481	Empty_Ammo			\Default Work Unit\Player SFX\Empty_Ammo	
+	2997079650	Octopus_Alarm			\Default Work Unit\Octopus_Alarm	
+	3156731860	Octopus_Movement			\Default Work Unit\Octopus_Movement	
+	3262784140	Fish_Impact			\Default Work Unit\Player SFX\Fish_Impact	
+	3285640383	Stop_Spray			\Default Work Unit\Player SFX\Stop_Spray	
 	3739684725	Fish_Movement			\Default Work Unit\Fish_Movement	
+	4224949179	Octopus_In_Out			\Default Work Unit\Octopus_In_Out	
 
 Effect plug-ins	ID	Name	Type				Notes
 	44374560	Flanger (Custom)	Wwise Flanger			
 	48620415	Have_U_Ever_Been_Outside	Wwise RoomVerb			
 	271044012	Parametric EQ (Custom)	Wwise Parametric EQ			
-	398145112	Space_Dreaming_2	Wwise RoomVerb			
 	452536929	Flanger (Custom)	Wwise Flanger			
 	501547740	Flanger (Custom)	Wwise Flanger			
 	548131238	Compressor (Custom)	Wwise Compressor			
@@ -32,7 +35,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	167190662	Trash Grab 2	.cache\89\{89C254A8-E8B7-93F4-388C-F9FA5AFDD218}.wem		\Containers\Default Work Unit\SFX\Player SFX\Trash Collect Container\Trash Grab 2		33612
 	167211544	Fish Movement_01	.cache\63\{639535D9-EAB1-10F0-B4C5-A8CB56177BB6}.wem		\Containers\Default Work Unit\SFX\Fish Movement Container\Fish Movement_01		64612
 	180442285	Movement Mid 2	.cache\C1\{C17559AE-9B3D-EAD9-F3F2-4B5BA28FC31C}.wem		\Containers\Default Work Unit\SFX\Octopus Movement\Movement Mid 2		248600
-	212274011	Movement Long 1	.cache\02\{02163174-33F8-E6A2-96E9-8AAB293C4829}.wem		\Containers\Default Work Unit\SFX\Octopus In-Out\Movement Long 1		355700
+	212274011	Movement Long 1	.cache\1C\{1C876E89-0AF4-75F9-E824-1B604E8BA43C}.wem		\Containers\Default Work Unit\SFX\Octopus In-Out\Movement Long 1		886928
 	231206556	Harpoon Shot	.cache\2D\{2DA0D5B5-2C2C-137E-0143-C607AAB8F3AD}.wem		\Containers\Default Work Unit\SFX\Player SFX\Harpoon Shot		130868
 	242171187	Movement Mid 1	.cache\DD\{DDE50629-6A46-C22D-CC5D-2279519724A1}.wem		\Containers\Default Work Unit\SFX\Octopus Movement\Movement Mid 1		248600
 	264102590	Fish Movement_03	.cache\B8\{B8F66AC2-505F-4FE8-087A-0B6139DD0DFF}.wem		\Containers\Default Work Unit\SFX\Fish Movement Container\Fish Movement_03		77324
@@ -43,9 +46,10 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	460355871	Ocean Ambience Loop	.cache\74\{744620AC-10C8-4152-8E96-EAAA3DDA4A54}.wem		\Containers\Default Work Unit\SFX\Ocean Ambience Loop		20563344
 	472012393	No Ammo	.cache\F6\{F67F5176-8D73-6327-6D90-9570199ED943}.wem		\Containers\Default Work Unit\SFX\Player SFX\No Ammo		84408
 	689545168	Fish Movement_02	.cache\E1\{E1E813EE-350E-356B-EFBC-2EB6ED874E92}.wem		\Containers\Default Work Unit\SFX\Fish Movement Container\Fish Movement_02		86162
-	709647341	Movement Long 2	.cache\B0\{B0E863E1-27EC-F067-9CD4-E145F0094909}.wem		\Containers\Default Work Unit\SFX\Octopus In-Out\Movement Long 2		355700
+	709647341	Movement Long 2	.cache\7F\{7FAF0DD7-A621-5543-252F-A5BE9085B0F7}.wem		\Containers\Default Work Unit\SFX\Octopus In-Out\Movement Long 2		886928
 	738823725	Spray Loop	.cache\37\{37B085EC-5B19-696A-546D-98256773C67B}.wem		\Containers\Default Work Unit\SFX\Player SFX\Spray Sequence\Spray Loop		869952
 	847241619	Movement Short 2	.cache\71\{719D66B5-4BE1-9FA1-44C7-B057BC30FEC1}.wem		\Containers\Default Work Unit\SFX\Octopus Attack\Movement Short 2		141500
 	891181674	Trash Grab 3	.cache\70\{705D0255-3A1A-FC9B-EB0A-8A3DB5F2FE36}.wem		\Containers\Default Work Unit\SFX\Player SFX\Trash Collect Container\Trash Grab 3		58026
+	898473691	Electric Alarm	.cache\2D\{2D6BCFBB-EFE5-A871-8CC2-CCBBBB620E0E}.wem		\Containers\Default Work Unit\SFX\Electric Alarm		555332
 	900325834	Submerge Sound	.cache\5E\{5E5B6F63-5A34-83A6-F3D4-2B676D78545E}.wem		\Containers\Default Work Unit\SFX\UI SFX\Submerge Sound		387216
 

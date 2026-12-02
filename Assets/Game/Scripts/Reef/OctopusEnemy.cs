@@ -232,6 +232,8 @@ namespace Game.Reef
             {
                 _trackableRegistry.Register(this);
             }
+            AkUnitySoundEngine.PostEvent("Octopus_In_Out", gameObject);
+            AkUnitySoundEngine.PostEvent("Octopus_Alarm", gameObject);
 
             TrackableStateChanged?.Invoke(this);
             OctopusAppeared?.Invoke();
@@ -284,6 +286,7 @@ namespace Game.Reef
                 return;
             }
 
+            AkUnitySoundEngine.PostEvent("Octopus_In_Out", gameObject);
             ReturnAllActiveInkBallsToPool();
             ResetObligationState();
             _invulnerableTimer = 0f;
@@ -358,6 +361,8 @@ namespace Game.Reef
 
             _moveElapsed += Time.deltaTime;
             float angle = _moveElapsed * speed;
+            if (_moveElapsed % 2f < Time.deltaTime)
+                AkUnitySoundEngine.PostEvent("Octopus_Movement", gameObject);
             Vector3 offset = new Vector3(
                 Mathf.Sin(angle) * amplitude.x,
                 Mathf.Cos(angle) * amplitude.y,
@@ -401,6 +406,7 @@ namespace Game.Reef
             {
                 return;
             }
+            AkUnitySoundEngine.PostEvent("Octopus_Attack", gameObject);
 
             _activeInkBalls.Add(ball);
             Vector3 spawnPosition = transform.position + _octopusConfig.InkSpawnOffset;
