@@ -384,6 +384,10 @@ PrefabInstance:
       value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 3369875543787127871, guid: 839ede03fc2ad3d42b5586469f09284d, type: 3}
+      propertyPath: m_text
+      value: Coral Rescue
+      objectReference: {fileID: 0}
+    - target: {fileID: 3369875543787127871, guid: 839ede03fc2ad3d42b5586469f09284d, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4288437771
       objectReference: {fileID: 0}
@@ -401,7 +405,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3744967669108215019, guid: 839ede03fc2ad3d42b5586469f09284d, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4247908115642355340, guid: 839ede03fc2ad3d42b5586469f09284d, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -426,6 +430,10 @@ PrefabInstance:
     - target: {fileID: 4446074435538176775, guid: 839ede03fc2ad3d42b5586469f09284d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490349739195234624, guid: 839ede03fc2ad3d42b5586469f09284d, type: 3}
+      propertyPath: m_text
+      value: Coral Rescue
       objectReference: {fileID: 0}
     - target: {fileID: 4490349739195234624, guid: 839ede03fc2ad3d42b5586469f09284d, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -27815,7 +27823,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &812713115
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38335,7 +38343,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7907648021053972155, guid: b170f21a12ceacd4d8524cb31aedcf0b, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7954233227908144797, guid: b170f21a12ceacd4d8524cb31aedcf0b, type: 3}
       propertyPath: m_IsActive
@@ -46270,7 +46278,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!20 &1310763350
 Camera:
   m_ObjectHideFlags: 0
@@ -63250,7 +63258,7 @@ MonoBehaviour:
   _autoStartOnStart: 0
   _gameplaySceneName: gameplay
   _menuSceneName: menu
-  _debugStartLevel: 4
+  _debugStartLevel: 3
 --- !u!1 &1784065139
 GameObject:
   m_ObjectHideFlags: 0
