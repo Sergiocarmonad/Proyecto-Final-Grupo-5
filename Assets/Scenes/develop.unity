@@ -35142,7 +35142,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JohannaTrashRadar
   _trashSpawner: {fileID: 1782636135}
   _radarController: {fileID: 1269197917}
-  _radarOrigin: {fileID: 1269197916}
+  _radarOrigin: {fileID: 1567815640}
   _radarArea: {fileID: 1016166752}
   _icon: {fileID: 21300000, guid: 3467f53ac32a72e4cb51c4c7a7d4a052, type: 3}
   _iconSize: 24
@@ -45228,7 +45228,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Radar.RadarController
   _registry: {fileID: 1269197914}
   _levelFlowController: {fileID: 1782636137}
-  _radarOrigin: {fileID: 0}
+  _radarOrigin: {fileID: 1567815640}
   _radarRange: 15
   _refreshInterval: 0.2
   _includeInactiveEntities: 0
