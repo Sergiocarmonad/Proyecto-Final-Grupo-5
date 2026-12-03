@@ -11,7 +11,9 @@ GameObject:
   - component: {fileID: 2772821357503290157}
   - component: {fileID: 4184795764161953832}
   - component: {fileID: 3078563640749778907}
-  m_Layer: 0
+  - component: {fileID: 3191514726125268563}
+  - component: {fileID: 7184039301367642125}
+  m_Layer: 7
   m_Name: Soda Can
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,3 +92,45 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3191514726125268563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4601624854074611020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b74676f57dc84cb47b577a4f82c71916, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Reef.TrashItem
+  _config: {fileID: 11400000, guid: a091b21cfc4849642aef45ea9b1cd695, type: 2}
+  _reefHealth: {fileID: 0}
+  _defaultFallSpeed: 1.5
+  _floorMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _fallbackFloorY: 0
+  _surfaceOffset: 0.05
+  _raycastStartOffset: 0.1
+--- !u!65 &7184039301367642125
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4601624854074611020}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.076084524, y: 0.19782622, z: 0.08}
+  m_Center: {x: 0, y: 0.098915, z: 0}
