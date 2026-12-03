@@ -11345,11 +11345,11 @@ MonoBehaviour:
   _viewModelLayer: 13
   _modelEntries:
   - _config: {fileID: 11400000, guid: e0dfe003758aa8549b783acf6f5ae6b2, type: 2}
-    _modelPrefab: {fileID: -6689036041284674117, guid: ca5a05109d7f6ce45b4a74105ecc1d3e, type: 3}
+    _modelPrefab: {fileID: 8845264570263263734, guid: 48889308be548cf4b9a5a3ad15b99d7f, type: 3}
     _muzzleChildName: Muzzle
-    _localPosition: {x: 1, y: -1, z: 1}
-    _localEulerAngles: {x: 90, y: 0, z: -90}
-    _localScale: {x: 1, y: 1, z: 1}
+    _localPosition: {x: 0, y: 0, z: -1}
+    _localEulerAngles: {x: 0, y: 0, z: 90}
+    _localScale: {x: 0.5, y: 0.5, z: 0.5}
   - _config: {fileID: 11400000, guid: de811dddf52e0c0409efdda765c31310, type: 2}
     _modelPrefab: {fileID: 4700683165742450319, guid: 83c865b57df93fb47a4d4e8632237730, type: 3}
     _muzzleChildName: Muzzle
