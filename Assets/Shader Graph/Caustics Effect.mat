@@ -50,15 +50,15 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Alpha: 0.7
+    - _Alpha: 0.6
     - _DecalMeshBiasType: 0
     - _DecalMeshDepthBias: 0
     - _DecalMeshViewBias: 0
     - _Density: 1.52
     - _DrawOrder: 0
-    - _Offset: 1.27
-    - _Power: 4.07
+    - _Offset: 2.07
+    - _Power: 3.74
     m_Colors:
-    - _Color: {r: 0.6273585, g: 0.92616314, b: 1, a: 0}
+    - _Color: {r: 0.8443396, g: 0.9688679, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
