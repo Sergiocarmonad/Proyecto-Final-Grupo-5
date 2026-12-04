@@ -56,9 +56,9 @@ Material:
     - _DecalMeshViewBias: 0
     - _Density: 1.52
     - _DrawOrder: 0
-    - _Offset: 1
-    - _Power: 3.92
+    - _Offset: 1.27
+    - _Power: 4.07
     m_Colors:
-    - _Color: {r: 0.6933962, g: 1, b: 0.8615401, a: 0}
+    - _Color: {r: 0.6273585, g: 0.92616314, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

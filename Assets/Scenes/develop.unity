@@ -27928,7 +27928,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &812713115
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63515,7 +63515,7 @@ MonoBehaviour:
   _autoStartOnStart: 0
   _gameplaySceneName: gameplay
   _menuSceneName: menu
-  _debugStartLevel: 4
+  _debugStartLevel: 0
 --- !u!1 &1784065139
 GameObject:
   m_ObjectHideFlags: 0
