@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{3129DA5E-B8DE-4455-9A5E-3F5A3D602E05}",
     "Language": "SFX",
-    "Hash": "{992A604C-F92D-B4B3-BA67-339FD11D1BA6}",
+    "Hash": "{BF191A17-E8F2-472D-839F-AEACD10E6CFC}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SFX",
     "ShortName": "SFX",
     "Path": "SFX.bnk",
@@ -85,7 +85,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Harpoon Shot.wav",
-      "CachePath": "2D/{2DA0D5B5-2C2C-137E-0143-C607AAB8F3AD}.wem"
+      "CachePath": "BF/{BF6B7342-45B9-2F72-C452-0311D34A9925}.wem"
      },
      {
       "Id": "242171187",
@@ -227,6 +227,14 @@
        "LibId": "6881283"
       },
       {
+       "Id": "307421974",
+       "Name": "Peak Limiter (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Player SFX\\Trash Collect Container\\[3 - Peak Limiter]\\Peak Limiter (Custom)",
+       "GUID": "{E15CAC9C-A38C-4BF3-9012-BBAABBA6CFE4}",
+       "LibName": "Wwise Peak Limiter",
+       "LibId": "7208963"
+      },
+      {
        "Id": "452536929",
        "Name": "Flanger (Custom)",
        "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Player SFX\\Trash Collect Container\\[0 - Flanger]\\Flanger (Custom)",
@@ -241,6 +249,14 @@
        "GUID": "{93BEE4AA-9ECF-4383-BB03-02AC1C204AC1}",
        "LibName": "Wwise Flanger",
        "LibId": "8192003"
+      },
+      {
+       "Id": "505673755",
+       "Name": "Peak Limiter (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Player SFX\\Harpoon Shot\\[0 - Peak Limiter]\\Peak Limiter (Custom)",
+       "GUID": "{E1185F35-F850-4F2F-BBDA-2271B50114A1}",
+       "LibName": "Wwise Peak Limiter",
+       "LibId": "7208963"
       },
       {
        "Id": "548131238",
@@ -352,6 +368,9 @@
          "Id": "271044012"
         },
         {
+         "Id": "307421974"
+        },
+        {
          "Id": "452536929"
         },
         {
@@ -433,13 +452,20 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Harpoon_Shot",
       "GUID": "{CCC52542-0F1A-483A-98A2-3CC29F32C232}",
       "DurationType": "OneShot",
-      "DurationMin": "0.6894447",
-      "DurationMax": "0.74106574",
+      "DurationMin": "0.6595343",
+      "DurationMax": "0.70891577",
       "MediaRefs": [
        {
         "Id": "231206556"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "505673755"
+        }
+       ]
+      }
      },
      {
       "Id": "2997079650",
@@ -591,6 +617,6 @@
     ]
    }
   ],
-  "FileHash": "{773779FB-1E41-B805-788D-9739130C5435}"
+  "FileHash": "{C91BE678-4D12-95DD-D450-D2CDF967313D}"
  }
 }

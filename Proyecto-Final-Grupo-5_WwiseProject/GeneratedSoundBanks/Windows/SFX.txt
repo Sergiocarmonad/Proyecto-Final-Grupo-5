@@ -20,8 +20,10 @@ Effect plug-ins	ID	Name	Type				Notes
 	44374560	Flanger (Custom)	Wwise Flanger			
 	48620415	Have_U_Ever_Been_Outside	Wwise RoomVerb			
 	271044012	Parametric EQ (Custom)	Wwise Parametric EQ			
+	307421974	Peak Limiter (Custom)	Wwise Peak Limiter			
 	452536929	Flanger (Custom)	Wwise Flanger			
 	501547740	Flanger (Custom)	Wwise Flanger			
+	505673755	Peak Limiter (Custom)	Wwise Peak Limiter			
 	548131238	Compressor (Custom)	Wwise Compressor			
 	614197320	Parametric EQ (Custom)	Wwise Parametric EQ			
 	637273301	Compressor (Custom)	Wwise Compressor			
@@ -36,7 +38,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	167211544	Fish Movement_01	.cache\63\{639535D9-EAB1-10F0-B4C5-A8CB56177BB6}.wem		\Containers\Default Work Unit\SFX\Fish Movement Container\Fish Movement_01		64612
 	180442285	Movement Mid 2	.cache\C1\{C17559AE-9B3D-EAD9-F3F2-4B5BA28FC31C}.wem		\Containers\Default Work Unit\SFX\Octopus Movement\Movement Mid 2		248600
 	212274011	Movement Long 1	.cache\1C\{1C876E89-0AF4-75F9-E824-1B604E8BA43C}.wem		\Containers\Default Work Unit\SFX\Octopus In-Out\Movement Long 1		886928
-	231206556	Harpoon Shot	.cache\2D\{2DA0D5B5-2C2C-137E-0143-C607AAB8F3AD}.wem		\Containers\Default Work Unit\SFX\Player SFX\Harpoon Shot		130868
+	231206556	Harpoon Shot	.cache\BF\{BF6B7342-45B9-2F72-C452-0311D34A9925}.wem		\Containers\Default Work Unit\SFX\Player SFX\Harpoon Shot		125196
 	242171187	Movement Mid 1	.cache\DD\{DDE50629-6A46-C22D-CC5D-2279519724A1}.wem		\Containers\Default Work Unit\SFX\Octopus Movement\Movement Mid 1		248600
 	264102590	Fish Movement_03	.cache\B8\{B8F66AC2-505F-4FE8-087A-0B6139DD0DFF}.wem		\Containers\Default Work Unit\SFX\Fish Movement Container\Fish Movement_03		77324
 	270123054	WAT_ICE_BOTTLE_TEXTURAL_POPS 00	.cache\8D\{8DBB034A-1378-2646-2AC1-8E20AB5185AB}.wem		\Containers\Default Work Unit\WAT_ICE_BOTTLE_TEXTURAL_POPS 00		4007584
