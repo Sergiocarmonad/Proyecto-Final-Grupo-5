@@ -515,6 +515,7 @@
 								</Sound>
 								<Sound Name="Harpoon Shot" ID="{57981DAA-3DEB-4E93-9036-D59185E9FC32}" ShortID="1021677058">
 									<PropertyList>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
 										<Property Name="Pitch" Type="int32">
 											<ModifierList>
 												<ModifierInfo>
@@ -538,6 +539,11 @@
 									</ReferenceList>
 									<ChildrenList>
 										<AudioFileSource Name="Harpoon Shot" ID="{F635D08B-53BF-491E-85A9-15736A722600}">
+											<PropertyList>
+												<Property Name="FadeInDuration" Type="Real64" Value="0.01974"/>
+												<Property Name="FadeOutDuration" Type="Real64" Value="0.06079"/>
+												<Property Name="TrimBegin" Type="Real64" Value="0.03215"/>
+											</PropertyList>
 											<Language>SFX</Language>
 											<AudioFile>Harpoon Shot.wav</AudioFile>
 											<MediaIDList>
@@ -545,6 +551,24 @@
 											</MediaIDList>
 										</AudioFileSource>
 									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Effects">
+											<EffectSlot Name="" ID="{AD2C4A5E-1F6C-4DD8-90EF-C5657430A671}" ShortID="526189711">
+												<ReferenceList>
+													<Reference Name="Effect">
+														<Custom>
+															<Effect Name="Peak Limiter (Custom)" ID="{E1185F35-F850-4F2F-BBDA-2271B50114A1}" ShortID="505673755" PluginName="Wwise Peak Limiter" CompanyID="0" PluginID="110" PluginType="3">
+																<PropertyList>
+																	<Property Name="OutputGain" Type="Real32" Value="2.2"/>
+																	<Property Name="Threshold" Type="Real32" Value="-9.1"/>
+																</PropertyList>
+															</Effect>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</EffectSlot>
+										</ObjectList>
+									</ObjectLists>
 									<ActiveSourceList>
 										<ActiveSource Name="Harpoon Shot" ID="{F635D08B-53BF-491E-85A9-15736A722600}" Platform="Linked"/>
 									</ActiveSourceList>
@@ -696,6 +720,11 @@
 												</ModifierInfo>
 											</ModifierList>
 										</Property>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>4</Value>
+											</ValueList>
+										</Property>
 									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
@@ -820,6 +849,19 @@
 																	<Property Name="FrequencyBand3" Type="Real32" Value="1725.666"/>
 																	<Property Name="GainBand1" Type="Real32" Value="-15.53846"/>
 																	<Property Name="GainBand3" Type="Real32" Value="0.1538462"/>
+																</PropertyList>
+															</Effect>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</EffectSlot>
+											<EffectSlot Name="" ID="{177551C7-2E70-49BE-8054-62CC063A80A0}" ShortID="842592979">
+												<ReferenceList>
+													<Reference Name="Effect">
+														<Custom>
+															<Effect Name="Peak Limiter (Custom)" ID="{E15CAC9C-A38C-4BF3-9012-BBAABBA6CFE4}" ShortID="307421974" PluginName="Wwise Peak Limiter" CompanyID="0" PluginID="110" PluginType="3">
+																<PropertyList>
+																	<Property Name="Threshold" Type="Real32" Value="-10.5"/>
 																</PropertyList>
 															</Effect>
 														</Custom>
