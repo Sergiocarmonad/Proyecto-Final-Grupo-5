@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // teclas de prueba
-public class JohannaDebugKeys : MonoBehaviour
+public class DebugKeys : MonoBehaviour
 {
     private void Update()
     {
@@ -23,7 +23,7 @@ public class JohannaDebugKeys : MonoBehaviour
         if (Keyboard.current.f3Key.wasPressedThisFrame)
         {
             Transform cam = Camera.main.transform;
-            FindFirstObjectByType<JohannaFishBonus>().AddBonus(cam.position + cam.forward * 6f);
+            FindFirstObjectByType<FishBonusPopup>().AddBonus(cam.position + cam.forward * 6f);
         }
 
         // F4 perder

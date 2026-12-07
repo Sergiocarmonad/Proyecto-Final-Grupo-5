@@ -2,7 +2,7 @@ using Game.Reef;
 using UnityEngine;
 
 // temblor de tinta
-public class JohannaInkImpact : MonoBehaviour
+public class InkImpact : MonoBehaviour
 {
     [SerializeField] private ScreenInkController _screenInk;
     [SerializeField] private RectTransform[] _splats;

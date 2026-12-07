@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // basura en radar
-public class JohannaTrashRadar : MonoBehaviour
+public class TrashRadarIcons : MonoBehaviour
 {
     [SerializeField] private TrashSpawner _trashSpawner;
     [SerializeField] private RadarController _radarController;

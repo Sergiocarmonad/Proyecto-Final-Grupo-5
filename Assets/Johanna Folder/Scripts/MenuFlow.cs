@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 // pantallas del juego
-public class JohannaMenuFlow : MonoBehaviour
+public class MenuFlow : MonoBehaviour
 {
     [Header("Screens")]
     [SerializeField] private GameObject _titleScreen;
@@ -25,7 +25,7 @@ public class JohannaMenuFlow : MonoBehaviour
     [SerializeField] private LevelFlowController _levelFlowController;
     [SerializeField] private Canvas _hudCanvas;
     [SerializeField] private Button _hudPauseButton;
-    [SerializeField] private JohannaFishBonus _fishBonus;
+    [SerializeField] private FishBonusPopup _fishBonus;
     [SerializeField] private int _totalLevels = 4;
 
     [Header("Texts")]
@@ -259,7 +259,7 @@ public class JohannaMenuFlow : MonoBehaviour
         yield return new WaitForEndOfFrame();
 
         Texture2D photo = ScreenCapture.CaptureScreenshotAsTexture();
-        _blurImage.texture = JohannaBlur.Make(photo, _blurSteps);
+        _blurImage.texture = UIBlur.Make(photo, _blurSteps);
         _blurImage.enabled = true;
         Destroy(photo);
 

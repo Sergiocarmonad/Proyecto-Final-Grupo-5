@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 
 // puntos por pez
-public class JohannaFishBonus : MonoBehaviour
+public class FishBonusPopup : MonoBehaviour
 {
     [SerializeField] private FishSpawner _fishSpawner;
     [SerializeField] private LevelFlowController _levelFlowController;

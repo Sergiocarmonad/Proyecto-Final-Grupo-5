@@ -3,7 +3,7 @@ using UnityEngine;
 
 // borde del texto
 [ExecuteAlways]
-public class JohannaTextStroke : MonoBehaviour
+public class TextStroke : MonoBehaviour
 {
     [SerializeField] private TMP_Text _source;
 

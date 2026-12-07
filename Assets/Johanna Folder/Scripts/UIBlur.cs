@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // foto borrosa
-public static class JohannaBlur
+public static class UIBlur
 {
     public static RenderTexture Make(Texture2D photo, int steps)
     {

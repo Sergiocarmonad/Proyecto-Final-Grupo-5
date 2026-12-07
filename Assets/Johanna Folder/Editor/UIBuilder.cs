@@ -1,5 +1,5 @@
 // Herramienta temporal para montar la UI de Figma en Unity.
-// Menu: Tools > Johanna UI > Montar todo (en la escena abierta)
+// Menu: Tools > UI > Montar todo (en la escena abierta)
 // No cambia scripts de nadie: solo arma objetos en la escena y cambia campos en el Inspector.
 #if UNITY_EDITOR
 using System.Linq;
@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.TextCore.LowLevel;
 using UnityEngine.UI;
 
-public static class JohannaUIBuilder
+public static class UIBuilder
 {
     const string Root = "Assets/Johanna Folder";
     const string SpriteDir = Root + "/UI/Sprites";
@@ -27,7 +27,7 @@ public static class JohannaUIBuilder
     static Material matBlue, matFredoka, matOrange, matRed;
 
     // ---------------------------------------------------------------- menu
-    [MenuItem("Tools/Johanna UI/Montar todo (escena abierta)")]
+    [MenuItem("Tools/UI/Montar todo (escena abierta)")]
     public static void BuildAll()
     {
         PrepareAssets();
@@ -35,14 +35,35 @@ public static class JohannaUIBuilder
         BuildMenus();
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
         EditorSceneManager.SaveOpenScenes();
-        Debug.Log("[Johanna UI] Listo: HUD y pantallas montadas.");
+        Debug.Log("[UI] Listo: HUD y pantallas montadas.");
     }
 
-    [MenuItem("Tools/Johanna UI/Solo actualizar estilo de textos")]
+    // Agrega (o rehace) la fila de idioma en el prefab de Ajustes sin volver a montar todo
+    [MenuItem("Tools/UI/Agregar selector de idioma (Settings)")]
+    public static void AddLanguageRow()
+    {
+        PrepareAssets();
+        string path = PrefabDir + "/Screen_Settings.prefab";
+        GameObject root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            Transform old = root.transform.Find("Row_Language");
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+            LanguageRow(root.transform);
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+        Debug.Log("[UI] Listo: fila de idioma en Screen_Settings.");
+    }
+
+    [MenuItem("Tools/UI/Solo actualizar estilo de textos")]
     public static void OnlyTextStyle()
     {
         PrepareAssets();
-        Debug.Log("[Johanna UI] Materiales de texto actualizados.");
+        Debug.Log("[UI] Materiales de texto actualizados.");
     }
 
     // ---------------------------------------------------------------- assets
@@ -132,7 +153,7 @@ public static class JohannaUIBuilder
     static Sprite S(string n)
     {
         var s = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpriteDir}/{n}.png");
-        if (s == null) Debug.LogWarning("[Johanna UI] Falta sprite " + n);
+        if (s == null) Debug.LogWarning("[UI] Falta sprite " + n);
         return s;
     }
 
@@ -176,7 +197,7 @@ public static class JohannaUIBuilder
         return img;
     }
 
-    // El texto de adelante va blanco y limpio; el borde y la sombra van en una copia detrás (JohannaTextStroke)
+    // El texto de adelante va blanco y limpio; el borde y la sombra van en una copia detrás (TextStroke)
     static void Style(TextMeshProUGUI t, string text, TMP_FontAsset font, Material mat, float size, TextAlignmentOptions align)
     {
         if (text != null) t.text = text;
@@ -214,7 +235,7 @@ public static class JohannaUIBuilder
         c.overflowMode = TextOverflowModes.Overflow;
         c.margin = Vector4.zero;
         c.raycastTarget = false;
-        SetRef(rt.gameObject.AddComponent<JohannaTextStroke>(), "_source", t);
+        SetRef(rt.gameObject.AddComponent<TextStroke>(), "_source", t);
     }
 
     static TextMeshProUGUI Txt(string name, Transform parent, Rect parentF, Rect f, string text, TMP_FontAsset font, Material mat,
@@ -235,7 +256,7 @@ public static class JohannaUIBuilder
         if (target == null) return;
         var so = new SerializedObject(target);
         var p = so.FindProperty(field);
-        if (p == null) { Debug.LogWarning($"[Johanna UI] No encontré {field} en {target.name}"); return; }
+        if (p == null) { Debug.LogWarning($"[UI] No encontré {field} en {target.name}"); return; }
         set(p);
         so.ApplyModifiedPropertiesWithoutUndo();
     }
@@ -255,7 +276,7 @@ public static class JohannaUIBuilder
     {
         var t = hud.Find(name);
         if (t == null) t = FindDeep(hud, name);
-        if (t == null) { Debug.LogWarning("[Johanna UI] No encontré " + name); return null; }
+        if (t == null) { Debug.LogWarning("[UI] No encontré " + name); return null; }
         t.SetParent(newParent, false);
         return (RectTransform)t;
     }
@@ -270,7 +291,7 @@ public static class JohannaUIBuilder
     static void BuildHud()
     {
         var canvas = GameObject.Find("Canvas");
-        if (canvas == null) { Debug.LogError("[Johanna UI] No hay Canvas en la escena."); return; }
+        if (canvas == null) { Debug.LogError("[UI] No hay Canvas en la escena."); return; }
         var hud = canvas.transform.Find("HUD");
 
         // Si ya se había montado, devolver los objetos de Julian y borrar lo nuestro
@@ -306,8 +327,8 @@ public static class JohannaUIBuilder
         // Temblor de las manchas al caer (escucha el evento de Julian, no cambia su script)
         if (vInk != null)
         {
-            var impact = vInk.GetComponent<JohannaInkImpact>();
-            if (impact == null) impact = vInk.gameObject.AddComponent<JohannaInkImpact>();
+            var impact = vInk.GetComponent<InkImpact>();
+            if (impact == null) impact = vInk.gameObject.AddComponent<InkImpact>();
             SetRef(impact, "_screenInk", new SerializedObject(vInk).FindProperty("_screenInk").objectReferenceValue);
             SetRefArray(impact, "_splats", new Object[] { splat1, splat2, splat3 });
             EditorUtility.SetDirty(impact);
@@ -324,8 +345,8 @@ public static class JohannaUIBuilder
             var valTmp = val.gameObject.AddComponent<TextMeshProUGUI>();
             Style(valTmp, "+10", titan, matBlue, 54, TextAlignmentOptions.Center); // blanco con borde azul
             tpl.gameObject.SetActive(false);
-            var fishBonus = hud.GetComponent<JohannaFishBonus>();
-            if (fishBonus == null) fishBonus = hud.gameObject.AddComponent<JohannaFishBonus>();
+            var fishBonus = hud.GetComponent<FishBonusPopup>();
+            if (fishBonus == null) fishBonus = hud.gameObject.AddComponent<FishBonusPopup>();
             SetRef(fishBonus, "_popupTemplate", tpl);
             SetInt(fishBonus, "_pointsPerFish", 10);
             SetRef(fishBonus, "_canvas", canvas.transform);
@@ -381,8 +402,8 @@ public static class JohannaUIBuilder
         if (blip != null) { var bi = blip.GetComponent<Image>(); bi.sprite = S("hud_radar_blip"); ((RectTransform)blip).sizeDelta = new Vector2(22, 22); }
         // Basura en el radar (el radar de Julian solo muestra corales y peces)
         {
-            var trashRadar = radar.GetComponent<JohannaTrashRadar>();
-            if (trashRadar == null) trashRadar = radar.gameObject.AddComponent<JohannaTrashRadar>();
+            var trashRadar = radar.GetComponent<TrashRadarIcons>();
+            if (trashRadar == null) trashRadar = radar.gameObject.AddComponent<TrashRadarIcons>();
             var radarCtrl = Object.FindFirstObjectByType<Game.Radar.RadarController>(FindObjectsInactive.Include);
             SetRef(trashRadar, "_radarController", radarCtrl);
             SetRef(trashRadar, "_radarOrigin", radarCtrl != null ? new SerializedObject(radarCtrl).FindProperty("_radarOrigin").objectReferenceValue : null);
@@ -521,7 +542,7 @@ public static class JohannaUIBuilder
     static void SetToolIcon(string assetPath, string sprite)
     {
         var cfg = AssetDatabase.LoadAssetAtPath<ScriptableObject>(assetPath);
-        if (cfg == null) { Debug.LogWarning("[Johanna UI] No encontré " + assetPath); return; }
+        if (cfg == null) { Debug.LogWarning("[UI] No encontré " + assetPath); return; }
         SetRef(cfg, "_icon", S(sprite));
         EditorUtility.SetDirty(cfg);
     }
@@ -546,8 +567,8 @@ public static class JohannaUIBuilder
         var levelDone = BuildLevelComplete(cgo.transform);
         var gameDone = BuildGameComplete(cgo.transform);
 
-        var flow = cgo.AddComponent<JohannaMenuFlow>();
-        cgo.AddComponent<JohannaDebugKeys>();
+        var flow = cgo.AddComponent<MenuFlow>();
+        cgo.AddComponent<DebugKeys>();
         SetRef(flow, "_titleScreen", title); SetRef(flow, "_howToPlayScreen", howTo);
         SetRef(flow, "_creditsScreen", credits); SetRef(flow, "_settingsScreen", settings);
         SetRef(flow, "_pauseScreen", pause); SetRef(flow, "_gameOverScreen", gameOver);
@@ -560,7 +581,7 @@ public static class JohannaUIBuilder
         SetRef(flow, "_levelHealthText", levelDone.transform.Find("Value_Health").GetComponent<TMP_Text>());
         SetRef(flow, "_levelBonusText", levelDone.transform.Find("Value_Bonus").GetComponent<TMP_Text>());
         SetRef(flow, "_blurImage", levelDone.transform.Find("BlurredGame").GetComponent<RawImage>());
-        SetRef(flow, "_fishBonus", Object.FindFirstObjectByType<JohannaFishBonus>(FindObjectsInactive.Include));
+        SetRef(flow, "_fishBonus", Object.FindFirstObjectByType<FishBonusPopup>(FindObjectsInactive.Include));
         SetRef(flow, "_totalTrashText", gameDone.transform.Find("Value_Trash").GetComponent<TMP_Text>());
         SetRef(flow, "_totalHealthText", gameDone.transform.Find("Value_Health").GetComponent<TMP_Text>());
         SetRef(flow, "_totalPointsText", gameDone.transform.Find("Value_Points").GetComponent<TMP_Text>());
@@ -665,7 +686,7 @@ public static class JohannaUIBuilder
     static GameObject BuildSettings(Transform parent)
     {
         var s = NewScreen("J_Screen_Settings", parent).transform;
-        // Viñeteado debajo del azul: si Settings se abre desde la pausa, JohannaMenuFlow apaga el azul
+        // Viñeteado debajo del azul: si Settings se abre desde la pausa, MenuFlow apaga el azul
         // y se ve el juego congelado oscurecido, igual que en la pausa
         var vig = NewRT("BackgroundVignette", s); Stretch(vig); vig.SetSiblingIndex(0);
         var vigImg = vig.gameObject.AddComponent<Image>(); vigImg.sprite = S("menu_vignette"); vigImg.raycastTarget = true;
@@ -679,7 +700,18 @@ public static class JohannaUIBuilder
         Txt("Label_SoundEffects", s, SCREEN, F(835, 654, 340, 46), "SOUND EFFECTS", titan, matBlue, 40, TextAlignmentOptions.MidlineLeft, C, C);
         VolumeRow(s, "Row_Music", 0, 0.75f);
         VolumeRow(s, "Row_SoundEffects", 160, 0.5f);
+        LanguageRow(s);
         return s.gameObject;
+    }
+
+    // Fila de idioma debajo del panel: English / Español (LanguageSelector cambia el idioma)
+    static void LanguageRow(Transform s)
+    {
+        var row = NewRT("Row_Language", s); Stretch(row);
+        Txt("Label_Language", row, SCREEN, F(760, 866, 400, 44), "LANGUAGE", titan, matBlue, 36, TextAlignmentOptions.Center, C, C);
+        BubbleButton(row, "Button_English", 1, "English", F(630, 928, 310, 60), 30);
+        BubbleButton(row, "Button_Spanish", 2, "Español", F(980, 928, 310, 60), 30);
+        row.gameObject.AddComponent<LanguageSelector>();
     }
 
     static void VolumeRow(Transform s, string name, float dy, float value)
@@ -754,7 +786,7 @@ public static class JohannaUIBuilder
     static GameObject BuildLevelComplete(Transform parent)
     {
         var s = NewScreen("J_Screen_LevelComplete", parent).transform;
-        // Fondo: foto del juego congelada y desenfocada (la pone JohannaMenuFlow al ganar)
+        // Fondo: foto del juego congelada y desenfocada (la pone MenuFlow al ganar)
         // y encima un velo azul suave para que el panel resalte. Si no hay foto se ve el azul plano.
         var blur = NewRT("BlurredGame", s); Stretch(blur);
         var blurRaw = blur.gameObject.AddComponent<RawImage>(); blurRaw.raycastTarget = false; blurRaw.enabled = false;
