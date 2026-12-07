@@ -18,6 +18,8 @@ namespace Game.Reef
         [Header("Swim Area")]
         [SerializeField] private Transform _swimCenter;
         [SerializeField, Min(0.5f)] private float _swimRadius = 10f;
+        [Tooltip("Fish never spawn closer than this to the swim center (the diver).")]
+        [SerializeField, Min(0f)] private float _minDistanceFromCenter = 2.5f;
 
         [Header("Spawning")]
         [SerializeField, Min(0)] private int _maxActiveFish = 3;
@@ -237,7 +239,8 @@ namespace Game.Reef
         private Vector3 GetRandomSpawnPosition(Vector3 center, FishConfig fishConfig)
         {
             float angle = UnityEngine.Random.Range(0f, Mathf.PI * 2f);
-            float distance = Mathf.Sqrt(UnityEngine.Random.value) * _swimRadius;
+            float minDistance = Mathf.Min(_minDistanceFromCenter, _swimRadius * 0.8f);
+            float distance = Mathf.Sqrt(UnityEngine.Random.Range(minDistance * minDistance, _swimRadius * _swimRadius));
             float heightOffset = UnityEngine.Random.Range(fishConfig.MinHeightOffset, fishConfig.MaxHeightOffset);
 
             return center + new Vector3(

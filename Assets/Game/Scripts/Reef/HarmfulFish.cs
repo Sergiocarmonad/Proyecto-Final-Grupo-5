@@ -13,6 +13,9 @@ namespace Game.Reef
         [SerializeField] private FishConfig _fishConfig;
         [SerializeField] private TrackableRegistry _trackableRegistry;
 
+        [Tooltip("Minimum distance kept from the swim center (the diver) so the fish never swims through the camera.")]
+        [SerializeField, Min(0f)] private float _minDistanceFromCenter = 2.5f;
+
         private Vector3 _swimCenter;
         private float _swimRadiusOverride = -1f;
         private Vector3 _currentWaypoint;
@@ -195,18 +198,52 @@ namespace Game.Reef
                 ? _swimRadiusOverride
                 : (_fishConfig != null ? _fishConfig.PatrolRadius : 5f);
 
-            float angle = UnityEngine.Random.Range(0f, Mathf.PI * 2f);
-            float distance = Mathf.Sqrt(UnityEngine.Random.value) * radius;
             float minHeight = _fishConfig != null ? _fishConfig.MinHeightOffset : -1f;
             float maxHeight = _fishConfig != null ? _fishConfig.MaxHeightOffset : 1f;
-            float heightOffset = UnityEngine.Random.Range(minHeight, maxHeight);
+            float minDistance = Mathf.Min(_minDistanceFromCenter, radius * 0.8f);
+
+            // Picks a waypoint away from the diver and whose straight path does not cross near the diver.
+            Vector3 bestWaypoint = _swimCenter;
+            float bestClearance = -1f;
+            for (int attempt = 0; attempt < 8; attempt++)
+            {
+                float angle = UnityEngine.Random.Range(0f, Mathf.PI * 2f);
+                float distance = Mathf.Sqrt(UnityEngine.Random.Range(minDistance * minDistance, radius * radius));
+                float heightOffset = UnityEngine.Random.Range(minHeight, maxHeight);
+                Vector3 candidate = _swimCenter + new Vector3(
+                    Mathf.Cos(angle) * distance,
+                    heightOffset,
+                    Mathf.Sin(angle) * distance);
+
+                float clearance = DistanceToSegment(_swimCenter, transform.position, candidate);
+                if (clearance > bestClearance)
+                {
+                    bestClearance = clearance;
+                    bestWaypoint = candidate;
+                }
+
+                if (clearance >= minDistance)
+                {
+                    break;
+                }
+            }
 
             AkUnitySoundEngine.PostEvent("Fish_Movement", gameObject);
-            _currentWaypoint = _swimCenter + new Vector3(
-                Mathf.Cos(angle) * distance,
-                heightOffset,
-                Mathf.Sin(angle) * distance);
+            _currentWaypoint = bestWaypoint;
             _hasWaypoint = true;
+        }
+
+        private static float DistanceToSegment(Vector3 point, Vector3 segmentStart, Vector3 segmentEnd)
+        {
+            Vector3 segment = segmentEnd - segmentStart;
+            float lengthSqr = segment.sqrMagnitude;
+            if (lengthSqr < 0.0001f)
+            {
+                return Vector3.Distance(point, segmentStart);
+            }
+
+            float t = Mathf.Clamp01(Vector3.Dot(point - segmentStart, segment) / lengthSqr);
+            return Vector3.Distance(point, segmentStart + segment * t);
         }
     }
 }
