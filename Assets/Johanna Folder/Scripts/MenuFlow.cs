@@ -156,11 +156,16 @@ public class MenuFlow : MonoBehaviour
         }
     }
 
+    bool _isPlaying = false;
     private void ShowTitle()
     {
         Show(_titleScreen);
         audioManager.StartMenuAudio();
-        audioManager.PlayMenuMusic();
+        if (_isPlaying == false)
+        {
+            _isPlaying = true;
+            audioManager.PlayMenuMusic();
+        }
     }
 
     private void ShowHowToPlay()
