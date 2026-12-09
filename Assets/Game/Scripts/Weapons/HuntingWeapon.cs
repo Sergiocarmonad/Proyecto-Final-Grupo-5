@@ -18,23 +18,36 @@ namespace Game.Weapons
         /// </summary>
         public event Action<Ray> HuntShotMissed;
 
+        /// <summary>
+        /// Raised whenever a spear shot is fired, passing (aimRay, targetPoint, hitCatchable).
+        /// </summary>
+        public event Action<Ray, Vector3, bool> SpearShotFired;
+
         protected override void ExecuteUse(Ray aimRay)
         {
             AkUnitySoundEngine.PostEvent("Harpoon_Shot", gameObject);
+            float range = Config != null ? Config.Range : 30f;
+            Vector3 targetPoint = aimRay.GetPoint(range);
+
             if (!TryCastForTarget(aimRay, out RaycastHit hit))
             {
                 HuntShotMissed?.Invoke(aimRay);
+                SpearShotFired?.Invoke(aimRay, targetPoint, false);
                 return;
             }
 
+            targetPoint = hit.point;
             ICatchable catchable = hit.collider.GetComponentInParent<ICatchable>();
             if (catchable == null || !catchable.CanCatch || !catchable.TryCatch())
             {
                 HuntShotMissed?.Invoke(aimRay);
+                SpearShotFired?.Invoke(aimRay, targetPoint, false);
                 return;
             }
+
             AkUnitySoundEngine.PostEvent("Fish_Impact", hit.collider.gameObject);
             HuntShotHit?.Invoke(hit.point, hit.collider.gameObject);
+            SpearShotFired?.Invoke(aimRay, targetPoint, true);
         }
 
         private bool TryCastForTarget(Ray aimRay, out RaycastHit hit)
