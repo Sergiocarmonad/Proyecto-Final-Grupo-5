@@ -160,6 +160,7 @@ public class MenuFlow : MonoBehaviour
     {
         Show(_titleScreen);
         audioManager.StartMenuAudio();
+        audioManager.PlayMenuMusic();
     }
 
     private void ShowHowToPlay()
@@ -202,6 +203,7 @@ public class MenuFlow : MonoBehaviour
         _playing = true;
         _paused = false;
         _levelFlowController.StartLevel();
+        audioManager.StopMenuMusic();
         audioManager.StartGameplayAudio();
     }
 

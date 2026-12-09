@@ -38,6 +38,16 @@ public class AudioManager : MonoBehaviour
         AkUnitySoundEngine.PostEvent("Start_Sound", gameObject);
     }
 
+    public void PlayMenuMusic()
+    {
+        AkUnitySoundEngine.PostEvent("Main_Menu_Music", gameObject);
+    }
+
+    public void StopMenuMusic()
+    {
+        AkUnitySoundEngine.PostEvent("Stop_Menu_Music", gameObject);
+    }
+
     public void SetMusicVolume(float value)
     {
         AkUnitySoundEngine.SetRTPCValue("MusicVolume", value);

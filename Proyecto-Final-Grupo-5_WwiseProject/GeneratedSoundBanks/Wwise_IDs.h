@@ -21,6 +21,7 @@ namespace AK
         static const AkUniqueID FISH_IMPACT = 3262784140U;
         static const AkUniqueID FISH_MOVEMENT = 3739684725U;
         static const AkUniqueID HARPOON_SHOT = 905599825U;
+        static const AkUniqueID MAIN_MENU_MUSIC = 3399698792U;
         static const AkUniqueID OCTOPUS_ALARM = 2997079650U;
         static const AkUniqueID OCTOPUS_ATTACK = 1749331595U;
         static const AkUniqueID OCTOPUS_IN_OUT = 4224949179U;
@@ -28,6 +29,7 @@ namespace AK
         static const AkUniqueID PLAY_SPRAY = 1580464077U;
         static const AkUniqueID PLAY_TESTSOUND = 2752533807U;
         static const AkUniqueID START_SOUND = 462333423U;
+        static const AkUniqueID STOP_MENU_MUSIC = 3945748993U;
         static const AkUniqueID STOP_SPRAY = 3285640383U;
     } // namespace EVENTS
 

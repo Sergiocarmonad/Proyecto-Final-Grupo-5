@@ -207,6 +207,37 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Folder Name="Music" ID="{716B5A1B-1577-4C29-B35D-6E1CABC74397}" ShortID="195678260">
+					<ChildrenList>
+						<Event Name="Main_Menu_Music" ID="{ECD110F6-8E15-45B6-822C-D5A2EA8E242D}">
+							<ChildrenList>
+								<Action Name="" ID="{E0796A72-BEF1-4469-91B4-A07F7611F255}" ShortID="417694088">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Main_Menu_Loop" ID="{A5E7F352-E905-47DE-B8FE-2C5E77FA674B}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Stop_Menu_Music" ID="{AC8C5C35-1812-4FD7-8DD8-606E18ED59A9}">
+							<ChildrenList>
+								<Action Name="" ID="{0D8B9B8F-2989-41A7-A6CF-CA681E389E42}" ShortID="78734929">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="2"/>
+										<Property Name="FadeOutCurve" Type="int16" Value="1"/>
+										<Property Name="FadeTime" Type="Real64" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Main_Menu_Loop" ID="{A5E7F352-E905-47DE-B8FE-2C5E77FA674B}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+					</ChildrenList>
+				</Folder>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

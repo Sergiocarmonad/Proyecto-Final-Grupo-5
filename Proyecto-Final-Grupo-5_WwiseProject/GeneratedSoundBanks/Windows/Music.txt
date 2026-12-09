@@ -1,0 +1,8 @@
+Event	ID	Name			Wwise Object Path	Notes
+	3399698792	Main_Menu_Music			\Default Work Unit\Music\Main_Menu_Music	
+	3945748993	Stop_Menu_Music			\Default Work Unit\Music\Stop_Menu_Music	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	941445480	Caribbean_Arcade_95BPM_CMaj_Loop	.cache\FB\{FB43F487-1BF9-F211-1244-64EEAC31F4E2}.wem		\Containers\Default Work Unit\Main_Menu_Loop\Caribbean_Arcade_95BPM_CMaj_Loop\Caribbean_Arcade_95BPM_CMaj_Loop		17825828
+	949084109	Caribbean_Arcade_95BPM_CMaj_Intro	.cache\16\{164C131E-524F-1EB2-4C98-B756E4E2F3C9}.wem		\Containers\Default Work Unit\Main_Menu_Loop\Caribbean_Arcade_95BPM_CMaj_Intro\Caribbean_Arcade_95BPM_CMaj_Intro		1782712
+

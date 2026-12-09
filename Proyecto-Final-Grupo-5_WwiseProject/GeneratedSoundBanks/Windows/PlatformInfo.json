@@ -3,7 +3,7 @@
   "Platform": {
    "Name": "Windows",
    "BasePlatform": "Windows",
-   "Generator": "2026.1.4.9341"
+   "Generator": "2026.1.5.9357"
   },
   "RootPaths": {
    "ProjectRoot": "../..",
@@ -33,6 +33,6 @@
    "PrintObjectPath": "true",
    "PrintObjectColor": "true"
   },
-  "FileHash": "{F7DC35C7-0B44-CA3F-2E12-D648C63A3E06}"
+  "FileHash": "{E285028E-F49E-7A61-B4C2-60A78D84E0FA}"
  }
 }

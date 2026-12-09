@@ -3,7 +3,7 @@
   "Project": {
    "Name": "Proyecto-Final-Grupo-5_WwiseProject",
    "GUID": "{825ACD18-3F50-4B8A-B87A-47FE40735E18}",
-   "Generator": "2026.1.4.9341"
+   "Generator": "2026.1.5.9357"
   },
   "CacheRoot": "../.cache",
   "Platforms": [
@@ -31,6 +31,6 @@
     "UseAsStandIn": "true"
    }
   ],
-  "FileHash": "{EF281371-6150-591F-2A8E-B6C026B3F0FA}"
+  "FileHash": "{F4227A9B-65F9-E12D-C0A9-AF6FDD5F3F20}"
  }
 }

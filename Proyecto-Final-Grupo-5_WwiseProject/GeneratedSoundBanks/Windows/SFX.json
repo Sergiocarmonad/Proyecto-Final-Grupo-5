@@ -308,6 +308,7 @@
       "Name": "Ambient_Ocean",
       "ObjectPath": "\\Events\\Default Work Unit\\Ambient_Ocean",
       "GUID": "{AA350B0D-73D3-44D0-AE08-7DAE16031193}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
@@ -320,6 +321,7 @@
       "Name": "Button_Click",
       "ObjectPath": "\\Events\\Default Work Unit\\UI SFX\\Button_Click",
       "GUID": "{187FC03E-76DC-496D-BC35-17D98055EBE1}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.18451",
       "DurationMax": "0.18451",
@@ -334,6 +336,7 @@
       "Name": "Button_Hover",
       "ObjectPath": "\\Events\\Default Work Unit\\UI SFX\\Button_Hover",
       "GUID": "{58E11519-DD84-4ED4-B64F-292D969F62B7}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.041390736",
       "DurationMax": "0.044489797",
@@ -348,6 +351,7 @@
       "Name": "Collect_Trash",
       "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Collect_Trash",
       "GUID": "{F7C0043B-D801-4D29-9000-BF0E90E6B4B7}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.33805665",
       "DurationMax": "0.7260645",
@@ -384,6 +388,7 @@
       "Name": "Empty_Ammo",
       "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Empty_Ammo",
       "GUID": "{79509D2A-E6C0-4719-A76C-6DF5035B15E5}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.5377364",
       "DurationMax": "0.561544",
@@ -409,6 +414,8 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Fish_Impact",
       "GUID": "{B5125502-78FF-44B6-9E4E-70144F87120B}",
       "MaxAttenuation": "30",
+      "MaxAttenuationType": "Finite",
+      "MaxFiniteAttenuation": "30",
       "DurationType": "OneShot",
       "DurationMin": "1.0409505",
       "DurationMax": "1.1249887",
@@ -424,6 +431,8 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Fish_Movement",
       "GUID": "{39C8836A-0B12-4787-BECB-05AADC3AF213}",
       "MaxAttenuation": "25",
+      "MaxAttenuationType": "Finite",
+      "MaxFiniteAttenuation": "25",
       "DurationType": "OneShot",
       "DurationMin": "0.44734263",
       "DurationMax": "0.97525",
@@ -451,6 +460,7 @@
       "Name": "Harpoon_Shot",
       "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Harpoon_Shot",
       "GUID": "{CCC52542-0F1A-483A-98A2-3CC29F32C232}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.6595343",
       "DurationMax": "0.70891577",
@@ -472,6 +482,7 @@
       "Name": "Octopus_Alarm",
       "ObjectPath": "\\Events\\Default Work Unit\\Octopus_Alarm",
       "GUID": "{4BAB14EF-7FFB-495D-BCE1-324CACBAD450}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "3.1473243",
       "DurationMax": "3.1473243",
@@ -487,6 +498,8 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Octopus_Attack",
       "GUID": "{12D2288C-EAAC-4045-B871-F6C8C5DFF759}",
       "MaxAttenuation": "30",
+      "MaxAttenuationType": "Finite",
+      "MaxFiniteAttenuation": "30",
       "DurationType": "OneShot",
       "DurationMin": "1.4578103",
       "DurationMax": "2.0486155",
@@ -517,6 +530,8 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Octopus_In_Out",
       "GUID": "{B88568FC-B4D7-4A3E-87BC-8CAC1B38562A}",
       "MaxAttenuation": "30",
+      "MaxAttenuationType": "Finite",
+      "MaxFiniteAttenuation": "30",
       "DurationType": "OneShot",
       "DurationMin": "4.031247",
       "DurationMax": "4.031247",
@@ -535,6 +550,8 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Octopus_Movement",
       "GUID": "{D3695157-3302-4CC5-A147-62C4A572AB33}",
       "MaxAttenuation": "30",
+      "MaxAttenuationType": "Finite",
+      "MaxFiniteAttenuation": "30",
       "DurationType": "OneShot",
       "DurationMin": "2.546131",
       "DurationMax": "3.3499506",
@@ -564,6 +581,7 @@
       "Name": "Play_Spray",
       "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Play_Spray",
       "GUID": "{CECC95BB-8194-4634-9744-CAA9133483D7}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
@@ -579,6 +597,7 @@
       "Name": "Play_TestSound",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_TestSound",
       "GUID": "{7DBCB15F-28E0-4899-86BB-A501361F7D8E}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
@@ -591,6 +610,7 @@
       "Name": "Start_Sound",
       "ObjectPath": "\\Events\\Default Work Unit\\UI SFX\\Start_Sound",
       "GUID": "{44DC385A-51C8-44BA-A638-7CD015E29E04}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "1.0132766",
       "DurationMax": "1.0132766",
@@ -605,6 +625,7 @@
       "Name": "Stop_Spray",
       "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Stop_Spray",
       "GUID": "{B3F6EECC-0E49-4378-B0B4-7C7319DC52B2}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.74106574",
       "DurationMax": "0.74106574",
@@ -617,6 +638,6 @@
     ]
    }
   ],
-  "FileHash": "{C91BE678-4D12-95DD-D450-D2CDF967313D}"
+  "FileHash": "{57C0B6F7-0281-B867-8D08-DC166CB06681}"
  }
 }

@@ -1211,6 +1211,217 @@
 						</Sound>
 					</ChildrenList>
 				</PropertyContainer>
+				<PropertyContainer Name="Music" ID="{BF12AF8B-F30C-4E23-A5B5-6564492FF968}" ShortID="674617205">
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Music Audio Bus" ID="{EF5527AA-0361-443C-9E95-9F0746B23648}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+						</Reference>
+					</ReferenceList>
+				</PropertyContainer>
+				<MusicPlaylistContainer Name="Main_Menu_Loop" ID="{A5E7F352-E905-47DE-B8FE-2C5E77FA674B}" ShortID="251114495">
+					<PropertyList>
+						<Property Name="Tempo" Type="Real64" Value="95"/>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Music Audio Bus" ID="{EF5527AA-0361-443C-9E95-9F0746B23648}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+						</Reference>
+						<Reference Name="PlaylistRoot">
+							<Custom>
+								<MusicPlaylistItem Name="" ID="{A1CECCA6-E646-405D-8EB5-6948E4EB2C6C}" ShortID="276337095">
+									<PropertyList>
+										<Property Name="LoopCount" Type="int16" Value="0"/>
+									</PropertyList>
+									<ChildrenList>
+										<MusicPlaylistItem Name="" ID="{4791C839-CBCA-41D2-B082-934D3BD4082B}" ShortID="209724687">
+											<PropertyList>
+												<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Segment">
+													<ObjectRef Name="Caribbean_Arcade_95BPM_CMaj_Intro" ID="{1AB5C032-4C56-46DF-8D9A-6871CC306703}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+												</Reference>
+											</ReferenceList>
+										</MusicPlaylistItem>
+										<MusicPlaylistItem Name="" ID="{3AF244E5-F2DC-4B9D-9F18-B78A7F9BA856}" ShortID="478371497">
+											<PropertyList>
+												<Property Name="LoopCount" Type="int16" Value="0"/>
+												<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Segment">
+													<ObjectRef Name="Caribbean_Arcade_95BPM_CMaj_Loop" ID="{DA899093-F5F0-4186-9556-C0FEBA386959}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+												</Reference>
+											</ReferenceList>
+										</MusicPlaylistItem>
+									</ChildrenList>
+								</MusicPlaylistItem>
+							</Custom>
+						</Reference>
+						<Reference Name="TransitionRoot">
+							<Custom>
+								<Transition Name="Root" ID="{2A69B9CC-E906-4F4F-B7C7-8C84A3011381}">
+									<PropertyList>
+										<Property Name="IsFolder" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList/>
+									<ChildrenList>
+										<Transition Name="Transition" ID="{A474F622-8938-4624-8E06-CFB34CB41D6C}"/>
+									</ChildrenList>
+								</Transition>
+							</Custom>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<Segment Name="Caribbean_Arcade_95BPM_CMaj_Loop" ID="{DA899093-F5F0-4186-9556-C0FEBA386959}" ShortID="632029742">
+							<PropertyList>
+								<Property Name="EndPosition" Type="Real64" Value="101052.630385488"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Track Name="Caribbean_Arcade_95BPM_CMaj_Loop" ID="{C521E82D-EC8E-43DF-AF00-5D3D145DF7AB}" ShortID="429028097">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<Transition Name="Root" ID="{2411DADA-1A51-4B0E-AAE2-EDA21714890A}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<ReferenceList/>
+												</Transition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Caribbean_Arcade_95BPM_CMaj_Loop" ID="{5DE8F7A2-4BEE-479A-A4DF-FD22327C2E0A}">
+											<Language>SFX</Language>
+											<AudioFile>Caribbean_Arcade_95BPM_CMaj_Loop.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="941445480"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<TrackSequence Name="" ID="{396E5468-8954-4264-8B53-24E88B73BDA4}">
+												<ObjectLists>
+													<ObjectList Name="Clips">
+														<AudioClip Name="Caribbean_Arcade_95BPM_CMaj_Loop" ID="{49ABB49B-2856-473F-B860-B87BC9900213}">
+															<PropertyList>
+																<Property Name="EndTrimOffset" Type="Real64" Value="101052.630385488"/>
+																<Property Name="FadeInMode" Type="int16" Value="0"/>
+																<Property Name="FadeOutMode" Type="int16" Value="0"/>
+															</PropertyList>
+															<AudioSourceRef Name="Caribbean_Arcade_95BPM_CMaj_Loop" ID="{5DE8F7A2-4BEE-479A-A4DF-FD22327C2E0A}"/>
+														</AudioClip>
+													</ObjectList>
+												</ObjectLists>
+											</TrackSequence>
+										</ObjectList>
+									</ObjectLists>
+								</Track>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Cues">
+									<Cue Name="Entry Cue" ID="{8CC44804-2C13-453A-8334-126AE51A1E79}"/>
+									<Cue Name="Exit Cue" ID="{EA58846B-9C17-4605-8498-E4B5A0E6DC9F}">
+										<PropertyList>
+											<Property Name="CueType" Type="int16" Value="1"/>
+											<Property Name="TimeMs" Type="Real64" Value="101052.630385488"/>
+										</PropertyList>
+									</Cue>
+								</ObjectList>
+							</ObjectLists>
+						</Segment>
+						<Segment Name="Caribbean_Arcade_95BPM_CMaj_Intro" ID="{1AB5C032-4C56-46DF-8D9A-6871CC306703}" ShortID="824961966">
+							<PropertyList>
+								<Property Name="EndPosition" Type="Real64" Value="10105.2607709751"/>
+								<Property Name="Tempo" Type="Real64" Value="95"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Track Name="Caribbean_Arcade_95BPM_CMaj_Intro" ID="{1715E33D-6667-4486-96F0-CECDFDFE2447}" ShortID="737439167">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<Transition Name="Root" ID="{0E77E473-A030-4163-B748-858A5ABCA286}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<ReferenceList/>
+												</Transition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Caribbean_Arcade_95BPM_CMaj_Intro" ID="{AD4CBC90-5FE4-42B8-B2FE-978C096CA236}">
+											<Language>SFX</Language>
+											<AudioFile>Caribbean_Arcade_95BPM_CMaj_Intro.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="949084109"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<TrackSequence Name="" ID="{70CAE81A-2B4F-4347-839A-EF9D6E52DD6A}">
+												<ObjectLists>
+													<ObjectList Name="Clips">
+														<AudioClip Name="Caribbean_Arcade_95BPM_CMaj_Intro" ID="{F041B497-1791-4D42-B9BF-D2788CBFB477}">
+															<PropertyList>
+																<Property Name="EndTrimOffset" Type="Real64" Value="10105.2607709751"/>
+																<Property Name="FadeInMode" Type="int16" Value="0"/>
+																<Property Name="FadeOutMode" Type="int16" Value="0"/>
+															</PropertyList>
+															<AudioSourceRef Name="Caribbean_Arcade_95BPM_CMaj_Intro" ID="{AD4CBC90-5FE4-42B8-B2FE-978C096CA236}"/>
+														</AudioClip>
+													</ObjectList>
+												</ObjectLists>
+											</TrackSequence>
+										</ObjectList>
+									</ObjectLists>
+								</Track>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Cues">
+									<Cue Name="Entry Cue" ID="{253C2330-DB2E-46C3-B998-77F2BEDEC312}"/>
+									<Cue Name="Exit Cue" ID="{C5FAE292-42CD-497A-BB0C-2D55F0C572CA}">
+										<PropertyList>
+											<Property Name="CueType" Type="int16" Value="1"/>
+											<Property Name="TimeMs" Type="Real64" Value="10105.2607709751"/>
+										</PropertyList>
+									</Cue>
+								</ObjectList>
+							</ObjectLists>
+						</Segment>
+					</ChildrenList>
+				</MusicPlaylistContainer>
 			</ChildrenList>
 		</WorkUnit>
 	</Containers>

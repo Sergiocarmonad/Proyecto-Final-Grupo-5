@@ -10,12 +10,67 @@
     "Type": "User",
     "GUID": "{45267A05-4468-4CBE-A57F-50830DE7D709}",
     "Language": "SFX",
-    "Hash": "{D828150A-7585-1C39-3481-B312E1C2132D}",
+    "Hash": "{7CC1E100-DB29-E9FD-5C1D-556051A9AC36}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Music",
     "ShortName": "Music",
-    "Path": "Music.bnk"
+    "Path": "Music.bnk",
+    "Media": [
+     {
+      "Id": "941445480",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Caribbean_Arcade_95BPM_CMaj_Loop.wav",
+      "CachePath": "FB/{FB43F487-1BF9-F211-1244-64EEAC31F4E2}.wem"
+     },
+     {
+      "Id": "949084109",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Caribbean_Arcade_95BPM_CMaj_Intro.wav",
+      "CachePath": "16/{164C131E-524F-1EB2-4C98-B756E4E2F3C9}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "3399698792",
+      "Name": "Main_Menu_Music",
+      "ObjectPath": "\\Events\\Default Work Unit\\Music\\Main_Menu_Music",
+      "GUID": "{ECD110F6-8E15-45B6-822C-D5A2EA8E242D}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "941445480"
+       },
+       {
+        "Id": "949084109"
+       }
+      ]
+     },
+     {
+      "Id": "3945748993",
+      "Name": "Stop_Menu_Music",
+      "ObjectPath": "\\Events\\Default Work Unit\\Music\\Stop_Menu_Music",
+      "GUID": "{AC8C5C35-1812-4FD7-8DD8-606E18ED59A9}",
+      "MaxAttenuation": "0",
+      "MaxAttenuationType": "Finite",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0",
+      "MediaRefs": [
+       {
+        "Id": "941445480"
+       },
+       {
+        "Id": "949084109"
+       }
+      ]
+     }
+    ]
    }
   ],
-  "FileHash": "{C5341FEF-A4BE-031B-D203-9FAE36D6AB0E}"
+  "FileHash": "{686B48F7-CED4-8B93-C610-CD19CD5BE0BC}"
  }
 }
