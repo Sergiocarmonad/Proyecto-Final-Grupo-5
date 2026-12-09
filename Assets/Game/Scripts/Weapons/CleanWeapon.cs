@@ -1,3 +1,4 @@
+using System;
 using Game.Reef;
 using UnityEngine;
 
@@ -14,20 +15,29 @@ namespace Game.Weapons
 
         private bool _didCleanOnLastUse;
 
+        /// <summary>
+        /// Raised whenever the cleaning spray is fired, passing (aimRay, targetPoint, hitCleanable).
+        /// </summary>
+        public event Action<Ray, Vector3, bool> SprayFired;
+
         protected override bool ShouldConsumeAmmoAfterUse => _didCleanOnLastUse;
 
         protected override void ExecuteUse(Ray aimRay)
         {
             _didCleanOnLastUse = false;
             _lastUseTime = Time.time;
-            
+
+            Vector3 targetPoint = aimRay.GetPoint(Config.Range);
+
             if (Physics.Raycast(aimRay, out RaycastHit hit, Config.Range, Config.HitMask, QueryTriggerInteraction.Collide))
             {
+                targetPoint = hit.point;
                 CoralZone coralZone = hit.collider.GetComponentInParent<CoralZone>();
                 if (coralZone != null && !coralZone.IsClean)
                 {
                     StartSpraySound();
                     _didCleanOnLastUse = coralZone.ApplyCleaning(_cleanAmountPerUse);
+                    SprayFired?.Invoke(aimRay, targetPoint, _didCleanOnLastUse);
                     return;
                 }
             }
@@ -37,6 +47,8 @@ namespace Game.Weapons
                 StartSpraySound();
                 _didCleanOnLastUse = _screenInk.CleanInk(_inkCleanAmountPerUse);
             }
+
+            SprayFired?.Invoke(aimRay, targetPoint, _didCleanOnLastUse);
         }
 
         private float nextEmptyAmmoTime = 0f;

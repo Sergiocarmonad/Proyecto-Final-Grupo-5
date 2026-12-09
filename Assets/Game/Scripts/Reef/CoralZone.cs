@@ -44,6 +44,11 @@ namespace Game.Reef
         /// </summary>
         public event Action<CoralZone> Cleaned;
 
+        /// <summary>
+        /// Raised whenever normalized dirtiness [0, 1] changes due to contamination, passive growth, cleaning, or reset.
+        /// </summary>
+        public event Action<float> DirtinessChanged;
+
         /// <inheritdoc />
         public event Action<IRadarTrackable> TrackableStateChanged;
 
@@ -95,7 +100,12 @@ namespace Game.Reef
                 return;
             }
 
+            float previousDirtiness = _dirtiness;
             _dirtiness = Mathf.Min(1f, _dirtiness + _passiveDirtyRate * Time.deltaTime);
+            if (!Mathf.Approximately(_dirtiness, previousDirtiness))
+            {
+                DirtinessChanged?.Invoke(_dirtiness);
+            }
         }
 
         /// <summary>
@@ -123,6 +133,11 @@ namespace Game.Reef
             {
                 TrackableStateChanged?.Invoke(this);
             }
+
+            if (!Mathf.Approximately(_dirtiness, previousDirtiness))
+            {
+                DirtinessChanged?.Invoke(_dirtiness);
+            }
         }
 
         /// <summary>
@@ -143,6 +158,7 @@ namespace Game.Reef
 
             _dirtiness = Mathf.Max(0f, _dirtiness - amount);
             CleaningProgressed?.Invoke(_dirtiness);
+            DirtinessChanged?.Invoke(_dirtiness);
 
             if (_dirtiness <= 0f)
             {
@@ -169,6 +185,7 @@ namespace Game.Reef
 
             if (hadDirtiness)
             {
+                DirtinessChanged?.Invoke(0f);
                 TrackableStateChanged?.Invoke(this);
             }
         }
