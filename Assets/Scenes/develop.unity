@@ -1421,7 +1421,7 @@ PrefabInstance:
     - target: {fileID: 1342291787385361466, guid: 21561119dddc14043a80f5d99bc18208, type: 3}
       propertyPath: _playerTarget
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1124927}
     - target: {fileID: 1342291787385361466, guid: 21561119dddc14043a80f5d99bc18208, type: 3}
       propertyPath: _inkPoolContainer
       value: 
@@ -62854,7 +62854,7 @@ MonoBehaviour:
   _autoStartOnStart: 0
   _gameplaySceneName: gameplay
   _menuSceneName: menu
-  _debugStartLevel: 3
+  _debugStartLevel: 4
 --- !u!1 &1784065139
 GameObject:
   m_ObjectHideFlags: 0

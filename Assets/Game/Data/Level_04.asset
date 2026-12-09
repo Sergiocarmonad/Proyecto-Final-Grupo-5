@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 662c48ea2c5f89840aa54fc97bfb1a8e, type: 3}
   m_Name: Level_04
   m_EditorClassIdentifier: Assembly-CSharp::Game.Flow.LevelConfig
-  _durationSeconds: 60
+  _durationSeconds: 90
   _maxHealth: 100
   _trashEnabled: 1
   _cleaningEnabled: 1
@@ -32,23 +32,23 @@ MonoBehaviour:
     _weight: 1
   _initialTrashDelay: 2
   _trashSpawnIntervalStart: 6
-  _trashSpawnIntervalEnd: 3
-  _maxActiveTrash: 5
-  _initialOilSpillDelay: 3
+  _trashSpawnIntervalEnd: 4
+  _maxActiveTrash: 7
+  _initialOilSpillDelay: 6
   _oilSpillIntervalStart: 8
-  _oilSpillIntervalEnd: 5
+  _oilSpillIntervalEnd: 4
   _oilSpillIntensity: 1
   _fishTypes:
   - _fishConfig: {fileID: 11400000, guid: 66950df623b546943bc41e947868b207, type: 2}
     _weight: 1
-  _initialFishDelay: 5
+  _initialFishDelay: 6
   _fishSpawnIntervalStart: 12
-  _fishSpawnIntervalEnd: 8
+  _fishSpawnIntervalEnd: 7
   _maxActiveFish: 3
-  _initialOctopusDelay: 15
+  _initialOctopusDelay: 12
   _octopusPauseDuration: 25
   _octopusMaxHits: 3
-  _inkSpawnInterval: 2.5
+  _inkSpawnInterval: 3
   _inkBallSpeed: 4
   _octopusLaughDelay: 1.5
   _bonusPointsPerHealth: 10
