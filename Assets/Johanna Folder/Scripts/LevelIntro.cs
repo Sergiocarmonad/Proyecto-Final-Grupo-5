@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 // pantalla de inicio de nivel: qué hay de nuevo, qué hacer y cuánto dura.
 // Sale al empezar cada nivel (después de Level Complete y después del tutorial), con el juego quieto.
-// El nivel arranca cuando se presiona "Let's go!" (o Enter / Espacio).
+// El nivel arranca cuando se presiona "Let's go!" (o Enter / Espacio), con una transición de burbujas en medio.
 public class LevelIntro : MonoBehaviour
 {
     [Header("Textos por nivel (en inglés; se traducen solos)")]
@@ -42,11 +42,17 @@ public class LevelIntro : MonoBehaviour
     [SerializeField] private Button _goButton;
     [SerializeField] private Button _goIcon;
 
+    [Header("Transición")]
+    [Tooltip("Burbuja de Eli; si queda vacío el nivel arranca sin transición")]
+    [SerializeField] private Sprite _bubble;
+
     // medidas de la tarjeta (coordenadas de Figma, 1920x1080)
     const float CardTop = 400f, CardHeight = 360f, Gap = 14f, TimeGap = 8f, TimeHeight = 44f;
 
     private Action _onGo;
     private bool _waiting;
+    private BubbleTransition _transition;
+    private CanvasGroup _fade;
 
     private void Awake()
     {
@@ -84,6 +90,13 @@ public class LevelIntro : MonoBehaviour
             if (label != null) SetText(label.GetComponent<TMP_Text>(), "Let's go!");
         }
 
+        // la transición se prepara desde ya para que no se trabe al darle continuar
+        if (_bubble != null && _transition == null) _transition = BubbleTransition.Create(_bubble);
+        if (_fade == null) _fade = GetComponent<CanvasGroup>();
+        if (_fade == null) _fade = gameObject.AddComponent<CanvasGroup>();
+        _fade.alpha = 1f;
+        _fade.blocksRaycasts = true;
+
         gameObject.SetActive(true);
         Layout();
         StopAllCoroutines();
@@ -96,6 +109,30 @@ public class LevelIntro : MonoBehaviour
         _waiting = false;
         Action go = _onGo;
         _onGo = null;
+        // la pantalla sigue a la vista mientras suben las burbujas, se desvanece cuando la pared va por la mitad
+        // y termina de irse cuando las ultimas van casi arriba; ahi arranca el nivel
+        if (_transition != null)
+        {
+            _transition.Play(null);
+            StartCoroutine(FadeThenGo(_transition.CoverTime, _transition.Duration, go));
+        }
+        else go?.Invoke();
+    }
+
+    private IEnumerator FadeThenGo(float cover, float duration, Action go)
+    {
+        if (_fade != null) _fade.blocksRaycasts = false;
+        float from = cover - 0.1f;
+        float to = Mathf.Max(from + 0.2f, duration * 0.82f);
+        float time = 0f;
+        while (time < to)
+        {
+            time += Mathf.Min(Time.unscaledDeltaTime, 1f / 30f);
+            float t = Mathf.Clamp01((time - from) / (to - from));
+            if (_fade != null) _fade.alpha = 1f - t * t * (3f - 2f * t);
+            yield return null;
+        }
+        if (_fade != null) _fade.alpha = 0f;
         go?.Invoke();
     }
 

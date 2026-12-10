@@ -198,6 +198,62 @@ public static class UIBuilder
         Debug.Log("[UI] Listo: inicio de nivel en " + LevelIntroPrefab);
     }
 
+    // Título con el arrecife vivo detrás: cambia el azul plano por la viñeta (solo toca ese prefab)
+    [MenuItem("Tools/UI/Fondo vivo en el título")]
+    public static void LiveTitleBackground()
+    {
+        // el título, las pantallas que se abren desde él (ajustes y créditos) y "Reef Saved!"
+        foreach (var name in new[] { "Screen_Title", "Screen_Settings", "Screen_Credits", "Screen_GameComplete" })
+        {
+            string path = PrefabDir + "/" + name + ".prefab";
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                VignetteBackground(root.transform);
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+        AssetDatabase.SaveAssets();
+        Debug.Log("[UI] Listo: título, ajustes, créditos y Reef Saved dejan ver el arrecife detrás");
+    }
+
+    // Transición de burbujas (las de Eli) entre el inicio de nivel y el juego; solo toca ese prefab
+    [MenuItem("Tools/UI/Agregar transición de burbujas")]
+    public static void AddBubbleTransition()
+    {
+        string path = SpriteDir + "/fx_bubble.png";
+        var ti = AssetImporter.GetAtPath(path) as TextureImporter;
+        if (ti == null) { Debug.LogWarning("[UI] Falta " + path); return; }
+        ti.textureType = TextureImporterType.Sprite;
+        ti.spriteImportMode = SpriteImportMode.Single;
+        ti.mipmapEnabled = false;
+        ti.alphaIsTransparency = true;
+        ti.wrapMode = TextureWrapMode.Clamp;
+        ti.filterMode = FilterMode.Bilinear;
+        ti.textureCompression = TextureImporterCompression.Uncompressed;
+        ti.maxTextureSize = 2048;
+        ti.SaveAndReimport();
+
+        var root = PrefabUtility.LoadPrefabContents(LevelIntroPrefab);
+        try
+        {
+            var intro = root.GetComponent<LevelIntro>();
+            if (intro == null) { Debug.LogWarning("[UI] El inicio de nivel no tiene LevelIntro"); return; }
+            SetRef(intro, "_bubble", S("fx_bubble"));
+            PrefabUtility.SaveAsPrefabAsset(root, LevelIntroPrefab);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+        AssetDatabase.SaveAssets();
+        Debug.Log("[UI] Listo: transición de burbujas en el inicio de nivel");
+    }
+
     // El tutorial y el aviso de la tinta salen solo la primera vez; esto los deja como si nunca se hubieran visto
     [MenuItem("Tools/UI/Volver a mostrar el tutorial")]
     public static void ResetTutorial()
@@ -808,12 +864,14 @@ public static class UIBuilder
         Pic(s, "Starfish", "title_starfish_big", F(169, 87, 225, 215));
         Txt("Text_Footer", s, SCREEN, F(806, 987, 310, 34), "Generation Final Project", fredoka, matFredoka, 28, TextAlignmentOptions.Center, C, C);
         TitleArt(s);
+        VignetteBackground(s); // el arrecife vivo se ve detrás, oscurecido en los bordes
         return s.gameObject;
     }
 
     static GameObject BuildCredits(Transform parent)
     {
         var s = NewScreen("J_Screen_Credits", parent).transform;
+        VignetteBackground(s);
         Pic(s, "Coral", "credits_coral", F(700, 40, 520, 245.3f));
         Pic(s, "Panel", "credits_panel", F(400, 231, 1120, 700.28f));
         var rows = new (string name, string role, float y)[]
@@ -837,6 +895,7 @@ public static class UIBuilder
     static GameObject BuildSettings(Transform parent)
     {
         var s = NewScreen("J_Screen_Settings", parent).transform;
+        VignetteBackground(s);
         // Viñeteado debajo del azul: si Settings se abre desde la pausa, MenuFlow apaga el azul
         // y se ve el juego congelado oscurecido, igual que en la pausa
         var vig = NewRT("BackgroundVignette", s); Stretch(vig); vig.SetSiblingIndex(0);
@@ -852,7 +911,42 @@ public static class UIBuilder
         VolumeRow(s, "Row_Music", 0, 0.75f);
         VolumeRow(s, "Row_SoundEffects", 160, 0.5f);
         LanguageRow(s);
+        RaiseSettings(s);
         return s.gameObject;
+    }
+
+    // Ajustes se veía muy abajo: todo sube para que el coral quede en esta altura (centro en y = 273)
+    const float SettingsCoralY = 273f;
+    static void RaiseSettings(Transform s)
+    {
+        var coral = s.Find("Coral") as RectTransform;
+        if (coral == null) return;
+        float dy = SettingsCoralY - coral.anchoredPosition.y;
+        if (Mathf.Abs(dy) < 0.5f) return;
+        foreach (Transform c in s)
+        {
+            if (c.name == "Background" || c.name == "BackgroundVignette") continue;
+            var rt = (RectTransform)c;
+            rt.anchoredPosition += new Vector2(0f, dy);
+        }
+    }
+
+    [MenuItem("Tools/UI/Subir pantalla de ajustes")]
+    public static void RaiseSettingsMenu()
+    {
+        string path = PrefabDir + "/Screen_Settings.prefab";
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            RaiseSettings(root.transform);
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+        AssetDatabase.SaveAssets();
+        Debug.Log("[UI] Listo: la pantalla de ajustes quedó más arriba");
     }
 
     // Fila de idioma debajo del panel: English / Español (LanguageSelector cambia el idioma)
@@ -1088,6 +1182,7 @@ public static class UIBuilder
             SetRef(intro, "_time", time);
             SetRef(intro, "_goButton", goButton);
             SetRef(intro, "_goIcon", goIcon);
+            SetRef(intro, "_bubble", S("fx_bubble"));
 
             PrefabUtility.SaveAsPrefabAsset(root, LevelIntroPrefab);
         }
@@ -1162,6 +1257,7 @@ public static class UIBuilder
     static GameObject BuildGameComplete(Transform parent)
     {
         var s = NewScreen("J_Screen_GameComplete", parent).transform;
+        VignetteBackground(s);
         Pic(s, "Panel", "gc_panel", F(560, 266, 800, 679));
         Pic(s, "Plate_ReefSaved", "gc_plate", F(652.73f, 194.18f, 614.55f, 154.39f));
         var stats = new (string img, string label, string value, string valueName, float y)[]

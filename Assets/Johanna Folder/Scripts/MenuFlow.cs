@@ -54,11 +54,14 @@ public class MenuFlow : MonoBehaviour
     private LevelIntro _levelIntro;
     private bool _introOpen;
     private bool _howToFromPause;
+    private TitleBackdrop _backdrop;
     private bool _playing;
     private bool _paused;
 
     private void Awake()
     {
+        _backdrop = GetComponent<TitleBackdrop>();
+        if (_backdrop == null) _backdrop = gameObject.AddComponent<TitleBackdrop>();
         AddClick(_titleScreen, "Button_Play", ShowHowToPlay);
         AddClick(_titleScreen, "Button_Settings", OpenSettingsFromTitle);
         AddClick(_titleScreen, "Button_Credits", ShowCredits);
@@ -168,8 +171,10 @@ public class MenuFlow : MonoBehaviour
         bool menuOpen = screen != null;
         _hudCanvas.enabled = !menuOpen;
 
-        // congelar el juego
-        if (menuOpen && screen != _levelCompleteScreen && screen != _gameCompleteScreen)
+        // congelar el juego (en los menús de inicio no: ahí el arrecife sigue vivo detrás)
+        bool liveBackdrop = _backdrop != null && _backdrop.Active;
+        // "Reef Saved!" también se congela: el juego queda quieto detrás con la viñeta, como en Game Over
+        if (menuOpen && screen != _levelCompleteScreen && !liveBackdrop)
         {
             Time.timeScale = 0f;
         }
@@ -207,6 +212,7 @@ public class MenuFlow : MonoBehaviour
     bool _isPlaying = false;
     private void ShowTitle()
     {
+        if (_backdrop != null) _backdrop.Begin();
         Show(_titleScreen);
         audioManager.StopGameplayMusic();
         audioManager.StartMenuAudio();
@@ -221,7 +227,8 @@ public class MenuFlow : MonoBehaviour
     {
         _howToFromPause = false;
         SetHowToPlayButton("Start");
-        SetHowToPlayBackground(true);
+        // desde el título se ve el arrecife vivo detrás; si no, el fondo azul
+        SetHowToPlayBackground(_backdrop == null || !_backdrop.Active);
         Show(_howToPlayScreen);
     }
 
@@ -280,7 +287,10 @@ public class MenuFlow : MonoBehaviour
         _settingsBackScreen = backScreen;
 
         // desde pausa se ve el juego
-        _settingsScreen.transform.Find("Background").gameObject.SetActive(backScreen != _pauseScreen);
+        // Ajustes ya trae su propia viñeta (BackgroundVignette): el fondo solo se usa si no la tiene,
+        // así desde el título no quedan dos viñetas encima y se ve igual que Créditos
+        bool hasVignette = _settingsScreen.transform.Find("BackgroundVignette") != null;
+        _settingsScreen.transform.Find("Background").gameObject.SetActive(backScreen != _pauseScreen && !hasVignette);
         Show(_settingsScreen);
     }
 
@@ -291,6 +301,7 @@ public class MenuFlow : MonoBehaviour
 
     private void StartGame()
     {
+        if (_backdrop != null) _backdrop.End();
         Show(null);
         _playing = true;
         _paused = false;
@@ -344,7 +355,9 @@ public class MenuFlow : MonoBehaviour
         _playing = false;
         _paused = false;
 
-        int bonus = result.BonusPoints + _fishBonus.Points;
+        // los puntos extra son solo por los peces león atrapados en el nivel
+        int bonus = _fishBonus != null ? _fishBonus.Points : 0;
+        float healthPercent = (1f - result.HealthMissingNormalized) * 100f;
         _totalTrash += result.TrashCollected;
         _totalTrashSpawned += result.TotalTrash;
         _totalPoints += bonus;
@@ -352,7 +365,8 @@ public class MenuFlow : MonoBehaviour
         if (LevelProgress.CurrentLevelIndex >= _totalLevels)
         {
             _totalTrashText.text = _totalTrash + "/" + _totalTrashSpawned;
-            _totalHealthText.text = Mathf.RoundToInt(result.HealthRemaining) + "%";
+            // vida del arrecife: cómo quedó al terminar el último nivel
+            _totalHealthText.text = Mathf.RoundToInt(healthPercent) + "%";
             _totalPointsText.text = _totalPoints.ToString();
             Show(_gameCompleteScreen);
         }
