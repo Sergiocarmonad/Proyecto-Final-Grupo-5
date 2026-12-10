@@ -4,21 +4,25 @@ public class AudioManager : MonoBehaviour
 {
     [SerializeField] private GameObject gameplayAudio;
     [SerializeField] private GameObject menuAudio;
+    [SerializeField] private GameObject gameplayMusic;
     public static AudioManager Instance { get; private set; }
 
     private void Awake()
     {
         Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     public void StartGameplayAudio()
     {
+        StopMenuMusic();
         gameplayAudio.SetActive(true);
         menuAudio.SetActive(false);
     }
 
     public void StartMenuAudio()
     {
+        StopGameplayMusic();
         gameplayAudio.SetActive(false);
         menuAudio.SetActive(true);
     }

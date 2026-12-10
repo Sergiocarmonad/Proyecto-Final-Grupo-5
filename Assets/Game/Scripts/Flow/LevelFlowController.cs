@@ -241,6 +241,7 @@ namespace Game.Flow
 
         private void ReloadGameplayScene()
         {
+            audioManager.StopGameplayMusic();
             if (!string.IsNullOrWhiteSpace(_gameplaySceneName) && Application.CanStreamedLevelBeLoaded(_gameplaySceneName))
             {
                 TryLoadSceneByName(_gameplaySceneName);
