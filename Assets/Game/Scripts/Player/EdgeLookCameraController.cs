@@ -90,7 +90,7 @@ namespace Game.Player
 
         private void Update()
         {
-            if (!_rotationEnabled || !Application.isFocused)
+            if (!_rotationEnabled || !Application.isFocused || Time.timeScale <= 0f)
             {
                 UpdateEdgeInputEvent(Vector2.zero);
                 return;

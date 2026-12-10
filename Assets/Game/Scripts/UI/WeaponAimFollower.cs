@@ -42,7 +42,7 @@ namespace Game.UI
 
         private void LateUpdate()
         {
-            if (_socket == null)
+            if (_socket == null || Time.timeScale <= 0f)
             {
                 return;
             }

@@ -33,6 +33,8 @@ public static class UIBuilder
         PrepareAssets();
         BuildHud();
         BuildMenus();
+        BuildTutorial();
+        BuildLevelIntro();
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
         EditorSceneManager.SaveOpenScenes();
         Debug.Log("[UI] Listo: HUD y pantallas montadas.");
@@ -57,6 +59,151 @@ public static class UIBuilder
             PrefabUtility.UnloadPrefabContents(root);
         }
         Debug.Log("[UI] Listo: fila de idioma en Screen_Settings.");
+    }
+
+    // Arma el pop-up del tutorial (nivel cero) como prefab en UI/Resources; MenuFlow lo pone en el HUD al jugar
+    [MenuItem("Tools/UI/Crear tutorial (nivel cero)")]
+    public static void CreateTutorial()
+    {
+        PrepareAssets();
+        BuildTutorial();
+        AssetDatabase.SaveAssets();
+        Debug.Log("[UI] Listo: tutorial en " + TutorialPrefab);
+    }
+
+    // Cómo jugar en el orden de los niveles (basura, petróleo, pez, pulpo, y cómo limpiar la tinta) y botón "How to Play" en la pausa,
+    // sin volver a montar todo
+    [MenuItem("Tools/UI/Actualizar Cómo jugar y Pausa")]
+    public static void UpdateHowToPlayAndPause()
+    {
+        PrepareAssets();
+        EditPrefab("Screen_HowToPlay", s =>
+        {
+            AddVignetteUnderBackground(s);
+            SetRowText(s, "Row_1", "Catch the trash", "Don't let falling trash hit the reef");
+            SetRowText(s, "Row_2", "Clean the coral", "Spray the oil off the corals");
+            SetRowText(s, "Row_4", "Face the octopus", "Watch out for its ink! Spray to clean it");
+        });
+        EditPrefab("Screen_Pause", s =>
+        {
+            bool firstTime = s.Find("Button_HowToPlay") == null;
+            foreach (var n in new[] { "Icon_HowToPlay", "Button_HowToPlay" })
+            {
+                var old = s.Find(n);
+                if (old != null) Object.DestroyImmediate(old.gameObject);
+            }
+            Place((RectTransform)s.Find("Panel"), SCREEN, F(608, 419, 704, 487), C, C);
+            // las filas de Ajustes y Menú principal bajan una fila (solo la primera vez)
+            if (firstTime)
+            {
+                foreach (var n in new[] { "Icon_Settings", "Button_Settings", "Icon_Menu", "Button_MainMenu" })
+                {
+                    var rt = (RectTransform)s.Find(n);
+                    if (rt != null) rt.anchoredPosition -= new Vector2(0, 82);
+                }
+            }
+            var icon = RoundButton(s, "Icon_HowToPlay", "icon_help", F(715, 600, 66, 60));
+            var button = BubbleButton(s, "Button_HowToPlay", 3, "How to Play", F(795, 607, 410, 46), 26);
+            int at = s.Find("Button_Resume").GetSiblingIndex() + 1;
+            icon.transform.SetSiblingIndex(at);
+            button.transform.SetSiblingIndex(at + 1);
+        });
+        Debug.Log("[UI] Listo: Cómo jugar y Pausa actualizados.");
+    }
+
+    // Pantalla de título como en Figma: placa más ancha, "CORAL RESCUE" en Matcha, estrella más grande
+    // y coral asomado detrás de la placa, sin volver a montar todo
+    [MenuItem("Tools/UI/Actualizar pantalla de título")]
+    public static void UpdateTitle()
+    {
+        PrepareAssets();
+        EditPrefab("Screen_Title", TitleArt);
+        Debug.Log("[UI] Listo: pantalla de título actualizada.");
+    }
+
+    static void TitleArt(Transform s)
+    {
+        foreach (var n in new[] { "Coral_Clip", "Title_CoralRescue" })
+        {
+            var old = s.Find(n);
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+        }
+        var plate = (RectTransform)s.Find("TitlePlate");
+        Place(plate, SCREEN, F(243, 143, 1435, 242.4f), C, C);
+
+        // el coral asoma por encima de la placa; la máscara corta la parte que se vería a través del vidrio
+        var clipF = F(708, 41, 520, 110);
+        var clip = NewRT("Coral_Clip", s); Place(clip, SCREEN, clipF, C, C);
+        clip.gameObject.AddComponent<RectMask2D>();
+        Img("Coral", clip, clipF, F(708, 41, 520, 206), "pause_coral", C, C);
+        clip.SetSiblingIndex(plate.GetSiblingIndex());
+
+        // el nombre va como imagen porque la fuente Matcha no está como fuente de texto en Unity
+        foreach (var n in new[] { "Text_GameName", "J_Stroke_Text_GameName" })
+        {
+            var t = s.Find(n);
+            if (t != null) t.gameObject.SetActive(false);
+        }
+        var title = Pic(s, "Title_CoralRescue", "title_coral_rescue", F(353, 180, 1217, 206));
+        title.transform.SetSiblingIndex(plate.GetSiblingIndex() + 1);
+
+        var star = s.Find("Starfish").GetComponent<Image>();
+        star.sprite = S("title_starfish_big");
+        Place((RectTransform)star.transform, SCREEN, F(169, 87, 225, 215), C, C);
+    }
+
+    // Viñeta debajo del azul: si la pantalla se abre desde la pausa, MenuFlow apaga el azul
+    // y se ve el juego congelado oscurecido (igual que Ajustes)
+    static void AddVignetteUnderBackground(Transform s)
+    {
+        if (s.Find("BackgroundVignette") != null) return;
+        var vig = NewRT("BackgroundVignette", s); Stretch(vig); vig.SetSiblingIndex(0);
+        var vigImg = vig.gameObject.AddComponent<Image>(); vigImg.sprite = S("menu_vignette"); vigImg.raycastTarget = true;
+    }
+
+    static void EditPrefab(string name, System.Action<Transform> edit)
+    {
+        string path = $"{PrefabDir}/{name}.prefab";
+        GameObject root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            edit(root.transform);
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    static void SetRowText(Transform screen, string row, string title, string description)
+    {
+        var r = screen.Find(row);
+        if (r == null) { Debug.LogWarning("[UI] No encontré " + row); return; }
+        foreach (var t in r.GetComponentsInChildren<TMP_Text>(true))
+        {
+            // el texto de adelante y su copia del borde
+            if (t.name == "Title" || t.name == "J_Stroke_Title") t.text = title;
+            if (t.name == "Description" || t.name == "J_Stroke_Description") t.text = description;
+        }
+    }
+
+    // Pantalla de inicio de nivel (LEVEL N + qué hay de nuevo + Let's go!) como prefab en UI/Resources
+    [MenuItem("Tools/UI/Crear inicio de nivel")]
+    public static void CreateLevelIntro()
+    {
+        PrepareAssets();
+        BuildLevelIntro();
+        AssetDatabase.SaveAssets();
+        Debug.Log("[UI] Listo: inicio de nivel en " + LevelIntroPrefab);
+    }
+
+    // El tutorial y el aviso de la tinta salen solo la primera vez; esto los deja como si nunca se hubieran visto
+    [MenuItem("Tools/UI/Volver a mostrar el tutorial")]
+    public static void ResetTutorial()
+    {
+        TutorialFlow.ResetDone();
+        Debug.Log("[UI] El tutorial vuelve a salir la próxima vez que se juegue.");
     }
 
     [MenuItem("Tools/UI/Solo actualizar estilo de textos")]
@@ -630,10 +777,13 @@ public static class UIBuilder
     }
 
     // Botón de burbuja de Eli: el dibujo trae 18px de margen para el brillo del hover
-    static Button BubbleButton(Transform p, string name, int shape, string label, Rect f, float fontSize)
+    static Button BubbleButton(Transform p, string name, int shape, string label, Rect f, float fontSize) =>
+        BubbleButton(p, SCREEN, C, name, shape, label, f, fontSize);
+
+    static Button BubbleButton(Transform p, Rect parentF, Vector2 anchor, string name, int shape, string label, Rect f, float fontSize)
     {
         float k = f.width / 720f, pad = 18f * k;
-        var holder = NewRT(name, p); Place(holder, SCREEN, f, C, C);
+        var holder = NewRT(name, p); Place(holder, parentF, f, anchor, anchor);
         var img = Img("Bubble", holder, f, F(f.x - pad, f.y - pad, f.width + 2 * pad, f.height + 2 * pad), $"btn_bubble_{shape}_default", C, C);
         img.raycastTarget = true;
         var b = holder.gameObject.AddComponent<Button>();
@@ -649,14 +799,14 @@ public static class UIBuilder
     static GameObject BuildTitle(Transform parent)
     {
         var s = NewScreen("J_Screen_Title", parent).transform;
-        Pic(s, "TitlePlate", "title_plate_bg", F(440, 110, 1040, 242.4f));
-        Txt("Text_GameName", s, SCREEN, F(589, 170, 743, 119), "[Game Name]", titan, matBlue, 104, TextAlignmentOptions.Center, C, C);
+        Pic(s, "TitlePlate", "title_plate_bg", F(243, 143, 1435, 242.4f));
         BubbleButton(s, "Button_Play", 3, "Play", F(600, 420, 720, 81), 46);
         BubbleButton(s, "Button_Settings", 1, "Settings", F(600, 529, 720, 84), 46);
         BubbleButton(s, "Button_Credits", 2, "Credits", F(600, 641, 720, 80), 46);
         BubbleButton(s, "Button_Quit", 3, "Quit", F(600, 750, 720, 81), 46);
-        Pic(s, "Starfish", "title_starfish", F(380, 60, 150, 143.24f));
+        Pic(s, "Starfish", "title_starfish_big", F(169, 87, 225, 215));
         Txt("Text_Footer", s, SCREEN, F(806, 987, 310, 34), "Generation Final Project", fredoka, matFredoka, 28, TextAlignmentOptions.Center, C, C);
+        TitleArt(s);
         return s.gameObject;
     }
 
@@ -742,6 +892,7 @@ public static class UIBuilder
     static GameObject BuildHowToPlay(Transform parent)
     {
         var s = NewScreen("J_Screen_HowToPlay", parent).transform;
+        AddVignetteUnderBackground(s);
         Pic(s, "Coral", "htp_coral", F(720, 35, 480, 219.04f));
         Pic(s, "Panel", "htp_panel", F(333, 273, 1255, 688));
         Pic(s, "Plate_HowToPlay", "htp_plate", F(673.41f, 206.35f, 573.18f, 143.78f));
@@ -749,8 +900,8 @@ public static class UIBuilder
         Txt("Header_Controls", s, SCREEN, F(986.2f, 365, 250, 35), "CONTROLS", titan, matBlue, 31, TextAlignmentOptions.MidlineLeft, C, C);
         var rows = new (string t, string d)[]
         {
-            ("Clean the reef", "Remove the trash stuck on the coral"), ("Catch the trash", "Don't let falling trash hit the reef"),
-            ("Stop the lionfish", "Catch them before they attack the coral"), ("Face the octopus", "Watch out for its ink!"),
+            ("Catch the trash", "Don't let falling trash hit the reef"), ("Clean the coral", "Spray the oil off the corals"),
+            ("Stop the lionfish", "Catch them before they attack the coral"), ("Face the octopus", "Watch out for its ink! Spray to clean it"),
             ("Change tool", "Hold TAB, point at a tool and let go"), ("Use tool", "Aim with the mouse and left click"),
             ("Reload", "Press R or right click"), ("Look around", "Move the mouse to the screen edges")
         };
@@ -766,6 +917,192 @@ public static class UIBuilder
         RoundButton(s, "Icon_Play", "icon_play", F(715, 985, 66, 60));
         BubbleButton(s, "Button_Start", 1, "Start", F(795, 991.1f, 410, 47.8f), 26);
         return s.gameObject;
+    }
+
+    // ---------------------------------------------------------------- Tutorial (nivel cero)
+    const string TutorialPrefab = Root + "/UI/Resources/TutorialPanel.prefab";
+    const string TutorialLevel = Root + "/Data/Level_00_Tutorial.asset";
+
+    static void BuildTutorial()
+    {
+        // Nivel cero: sin amenazas automáticas y con tiempo de sobra (el tutorial pone cada cosa cuando toca)
+        var level = AssetDatabase.LoadAssetAtPath<Game.Flow.LevelConfig>(TutorialLevel);
+        if (level == null)
+        {
+            if (!AssetDatabase.IsValidFolder(Root + "/Data")) AssetDatabase.CreateFolder(Root, "Data");
+            level = ScriptableObject.CreateInstance<Game.Flow.LevelConfig>();
+            AssetDatabase.CreateAsset(level, TutorialLevel);
+        }
+        SetFloat(level, "_durationSeconds", 99999f);
+        SetFloat(level, "_maxHealth", 100f);
+        foreach (var f in new[] { "_trashEnabled", "_cleaningEnabled", "_oilSpillsEnabled", "_fishEnabled", "_octopusEnabled" })
+            SetField(level, f, p => p.boolValue = false);
+        EditorUtility.SetDirty(level);
+
+        var root = new GameObject("TutorialPanel", typeof(RectTransform));
+        root.layer = LayerMask.NameToLayer("UI");
+        try
+        {
+            Stretch((RectTransform)root.transform);
+            var TC = new Vector2(0.5f, 1);
+
+            // Pop-up arriba al centro (el tiempo se oculta mientras dura el tutorial).
+            // Todo va anclado arriba a la izquierda: TutorialFlow ajusta el alto del panel al texto.
+            var TL = new Vector2(0, 1);
+
+            // Viñeta oscura (la misma de la pausa) para la bienvenida y el final
+            var dim = NewRT("J_Dim", root.transform); Stretch(dim);
+            var dimImg = dim.gameObject.AddComponent<Image>(); dimImg.sprite = S("menu_vignette"); dimImg.raycastTarget = false;
+            var dimGroup = dim.gameObject.AddComponent<CanvasGroup>();
+            dimGroup.alpha = 0f; dimGroup.blocksRaycasts = false; dimGroup.interactable = false;
+
+            var fP = F(455, 150, 965, 288);
+            var popup = NewRT("J_Popup", root.transform); Place(popup, SCREEN, fP, TC, C);
+            var group = popup.gameObject.AddComponent<CanvasGroup>();
+
+            var bg = Img("J_Bg", popup, fP, F(500, 150, 920, 120), "tut_panel", TL, TL);
+            bg.type = Image.Type.Sliced; // el sprite trae bordes para estirarse sin deformar las esquinas
+
+            // Salvavidas con el icono del paso (como el de la herramienta activa), centrado en el alto del panel
+            var badge = NewRT("J_Badge", popup);
+            badge.anchorMin = badge.anchorMax = TL; badge.pivot = C;
+            badge.sizeDelta = new Vector2(160, 160); badge.anchoredPosition = new Vector2(95, -60);
+            var fB = new Rect(0, 0, 160, 160);
+            Img("J_Lifebuoy", badge, fB, F(0, 0, 160, 160), "hud_lifebuoy", C, C);
+            Img("J_Disc", badge, fB, F(44, 44, 72, 72), "hud_wheel_disc", C, C).color = new Color(0.88f, 0.95f, 1f, 1f);
+            var icon = Img("Icon", badge, fB, F(55, 55, 50, 50), "icon_trashbag", C, C);
+            icon.preserveAspect = true;
+            // Tecla del paso (TAB, R, MOUSE) en azul sobre el disco
+            var keyRt = NewRT("Key", badge); Place(keyRt, fB, F(45, 63, 70, 34), C, C);
+            var key = keyRt.gameObject.AddComponent<TextMeshProUGUI>();
+            key.font = titan; key.fontSharedMaterial = titan.material; key.color = Hex("0B5E9C");
+            key.text = "TAB"; key.alignment = TextAlignmentOptions.Center; key.raycastTarget = false;
+            key.enableAutoSizing = true; key.fontSizeMin = 12; key.fontSizeMax = 24;
+            key.textWrappingMode = TextWrappingModes.NoWrap;
+
+            var title = Txt("Title", popup, fP, F(660, 166, 620, 46), "Collect the trash", titan, matBlue, 38, TextAlignmentOptions.MidlineLeft, TL, TL);
+            var counter = Txt("Counter", popup, fP, F(1300, 168, 90, 40), "2/7", titan, matBlue, 26, TextAlignmentOptions.MidlineRight, TL, TL);
+            var body = Txt("Body", popup, fP, F(660, 212, 730, 34), "Trash is falling! Point at it and click to pick it up.", fredoka, matFredoka, 26, TextAlignmentOptions.TopLeft, TL, TL);
+            var hint = Txt("Hint", popup, fP, F(660, 252, 730, 30), "Can't find it? Check the radar.", fredoka, matFredoka, 22, TextAlignmentOptions.TopLeft, TL, TL);
+            hint.color = Hex("FFE27A");
+            // Cuerpo y pista bajan de línea (la copia del borde también)
+            foreach (var t in new[] { body, hint })
+            {
+                t.textWrappingMode = TextWrappingModes.Normal;
+                var stroke = popup.Find("J_Stroke_" + t.name);
+                if (stroke != null) stroke.GetComponent<TextMeshProUGUI>().textWrappingMode = TextWrappingModes.Normal;
+            }
+            var skip = BubbleButton(popup, fP, TL, "Button_Skip", 2, "Skip tutorial", F(1170, 280, 250, 44), 22);
+            ((RectTransform)skip.transform).pivot = TL;
+            ((RectTransform)skip.transform).anchoredPosition = new Vector2(715, -130);
+
+            var flow = root.AddComponent<TutorialFlow>();
+            SetRef(flow, "_tutorialLevel", level);
+            SetRef(flow, "_trashFrom", AssetDatabase.LoadAssetAtPath<Game.Flow.LevelConfig>("Assets/Game/Data/Level_01.asset"));
+            SetRef(flow, "_fishFrom", AssetDatabase.LoadAssetAtPath<Game.Flow.LevelConfig>("Assets/Game/Data/Level_03.asset"));
+            SetRef(flow, "_popup", popup);
+            SetRef(flow, "_group", group);
+            SetRef(flow, "_panelBg", bg.rectTransform);
+            SetRef(flow, "_badge", badge);
+            SetRef(flow, "_dim", dimGroup);
+            SetRef(flow, "_title", title);
+            SetRef(flow, "_body", body);
+            SetRef(flow, "_hint", hint);
+            SetRef(flow, "_counter", counter);
+            SetRef(flow, "_key", key);
+            SetRef(flow, "_icon", icon);
+            SetRef(flow, "_skipButton", skip);
+            SetRef(flow, "_iconStar", S("title_starfish"));
+            SetRef(flow, "_iconTrash", S("icon_trashbag"));
+            SetRef(flow, "_iconSpray", S("icon_waterdrops"));
+            SetRef(flow, "_iconFish", S("icon_lionfish"));
+
+            PrefabUtility.SaveAsPrefabAsset(root, TutorialPrefab);
+        }
+        finally
+        {
+            Object.DestroyImmediate(root);
+        }
+    }
+
+    // ---------------------------------------------------------------- Inicio de nivel
+    const string LevelIntroPrefab = Root + "/UI/Resources/LevelIntroScreen.prefab";
+
+    static void BuildLevelIntro()
+    {
+        var root = new GameObject("LevelIntroScreen", typeof(RectTransform));
+        root.layer = LayerMask.NameToLayer("UI");
+        try
+        {
+            var s = (RectTransform)root.transform; Stretch(s);
+            var TL = new Vector2(0, 1);
+
+            // De fondo el juego quieto con la viñeta de la pausa
+            var bg = NewRT("Background", s); Stretch(bg);
+            var bgImg = bg.gameObject.AddComponent<Image>(); bgImg.sprite = S("menu_vignette"); bgImg.raycastTarget = true;
+
+            // Placa "LEVEL N" (Matcha, como las demás placas)
+            var plateGroup = Group("J_PlateGroup", s);
+            var plate = Pic(plateGroup, "Plate_Level", "level_plate_1", F(640, 210, 640, 160.6f));
+            plate.preserveAspect = true;
+
+            // Tarjeta: salvavidas con el icono, qué pasa, qué hacer y cuánto dura
+            var cardGroup = Group("J_CardGroup", s);
+            var panel = Pic(cardGroup, "Panel", "tut_panel", F(500, 400, 920, 360));
+            panel.type = Image.Type.Sliced;
+            Pic(cardGroup, "J_Lifebuoy", "hud_lifebuoy", F(550, 460, 240, 240));
+            Pic(cardGroup, "J_Disc", "hud_wheel_disc", F(616, 526, 108, 108)).color = new Color(0.88f, 0.95f, 1f, 1f);
+            var icon = Pic(cardGroup, "Icon", "icon_waterdrops", F(622, 532, 96, 96));
+            icon.preserveAspect = true;
+            var headline = Txt("Headline", cardGroup, SCREEN, F(830, 470, 540, 58), "Oil is falling on the corals!", titan, matBlue, 44, TextAlignmentOptions.TopLeft, TL, TL);
+            var description = Txt("Description", cardGroup, SCREEN, F(830, 540, 540, 40), "Clean them with the Spray before they get too dirty.", fredoka, matFredoka, 30, TextAlignmentOptions.TopLeft, TL, TL);
+            foreach (var t in new[] { headline, description })
+            {
+                t.textWrappingMode = TextWrappingModes.Normal;
+                var stroke = cardGroup.Find("J_Stroke_" + t.name);
+                if (stroke != null) stroke.GetComponent<TextMeshProUGUI>().textWrappingMode = TextWrappingModes.Normal;
+            }
+            var clock = Img("Clock", cardGroup, SCREEN, F(830, 640, 44, 44), "icon_clock", TL, TL);
+            clock.preserveAspect = true;
+            var time = Txt("Time", cardGroup, SCREEN, F(886, 640, 480, 44), "Protect the reef for 1:00", titan, matBlue, 30, TextAlignmentOptions.MidlineLeft, TL, TL);
+            time.color = Hex("FFE27A");
+
+            // Botón para empezar
+            var goGroup = Group("J_GoGroup", s);
+            var goIcon = RoundButton(goGroup, "Icon_Play", "icon_play", F(682, 830, 72, 65.5f));
+            var goButton = BubbleButton(goGroup, "Button_Go", 1, "Let's go!", F(768, 835.3f, 470, 54.8f), 30);
+
+            var intro = root.AddComponent<LevelIntro>();
+            SetRefArray(intro, "_icons", new Object[] { S("icon_trashbag"), S("icon_waterdrops"), S("icon_lionfish"), S("icon_alert") });
+            SetRefArray(intro, "_platesEnglish", new Object[] { S("level_plate_1"), S("level_plate_2"), S("level_plate_3"), S("level_plate_4") });
+            SetRefArray(intro, "_platesSpanish", new Object[] { S("nivel_plate_1"), S("nivel_plate_2"), S("nivel_plate_3"), S("nivel_plate_4") });
+            SetRef(intro, "_plateGroup", plateGroup);
+            SetRef(intro, "_cardGroup", cardGroup);
+            SetRef(intro, "_goGroup", goGroup);
+            SetRef(intro, "_plate", plate);
+            SetRef(intro, "_icon", icon);
+            SetRef(intro, "_headline", headline);
+            SetRef(intro, "_description", description);
+            SetRef(intro, "_clock", clock.rectTransform);
+            SetRef(intro, "_time", time);
+            SetRef(intro, "_goButton", goButton);
+            SetRef(intro, "_goIcon", goIcon);
+
+            PrefabUtility.SaveAsPrefabAsset(root, LevelIntroPrefab);
+        }
+        finally
+        {
+            Object.DestroyImmediate(root);
+        }
+    }
+
+    // Contenedor a pantalla completa con CanvasGroup (para animarlo entero)
+    static RectTransform Group(string name, Transform parent)
+    {
+        var rt = NewRT(name, parent); Stretch(rt);
+        var cg = rt.gameObject.AddComponent<CanvasGroup>();
+        cg.blocksRaycasts = true;
+        return rt;
     }
 
     static GameObject BuildGameOver(Transform parent)
@@ -857,14 +1194,16 @@ public static class UIBuilder
         var s = NewScreen("J_Screen_Pause", parent).transform;
         VignetteBackground(s);
         Pic(s, "Coral", "pause_coral", F(680, 241, 560, 221.9f));
-        Pic(s, "Panel", "pause_panel", F(608, 419, 704, 405));
+        Pic(s, "Panel", "pause_panel", F(608, 419, 704, 487));
         Pic(s, "Plate_Pause", "pause_plate", F(718.29f, 362.32f, 483.43f, 123.03f));
         RoundButton(s, "Icon_Play", "icon_play", F(715, 518, 66, 60));
         BubbleButton(s, "Button_Resume", 1, "Resume", F(795, 524, 410, 48), 26);
-        RoundButton(s, "Icon_Settings", "icon_settings", F(715, 600, 66, 60));
-        BubbleButton(s, "Button_Settings", 2, "Settings", F(795, 607, 410, 46), 26);
-        RoundButton(s, "Icon_Menu", "icon_menu", F(715, 682, 66, 60));
-        BubbleButton(s, "Button_MainMenu", 3, "Main Menu", F(795, 689, 410, 46), 26);
+        RoundButton(s, "Icon_HowToPlay", "icon_help", F(715, 600, 66, 60));
+        BubbleButton(s, "Button_HowToPlay", 3, "How to Play", F(795, 607, 410, 46), 26);
+        RoundButton(s, "Icon_Settings", "icon_settings", F(715, 682, 66, 60));
+        BubbleButton(s, "Button_Settings", 2, "Settings", F(795, 689, 410, 46), 26);
+        RoundButton(s, "Icon_Menu", "icon_menu", F(715, 764, 66, 60));
+        BubbleButton(s, "Button_MainMenu", 3, "Main Menu", F(795, 771, 410, 46), 26);
         RoundButton(s, "Button_Close", "btn_close", F(1240, 437, 86, 78));
         return s.gameObject;
     }

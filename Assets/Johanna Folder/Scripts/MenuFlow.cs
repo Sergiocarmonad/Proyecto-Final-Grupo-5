@@ -50,6 +50,10 @@ public class MenuFlow : MonoBehaviour
     private static int _totalPoints;
 
     private GameObject _settingsBackScreen;
+    private TutorialFlow _tutorial;
+    private LevelIntro _levelIntro;
+    private bool _introOpen;
+    private bool _howToFromPause;
     private bool _playing;
     private bool _paused;
 
@@ -60,8 +64,8 @@ public class MenuFlow : MonoBehaviour
         AddClick(_titleScreen, "Button_Credits", ShowCredits);
         AddClick(_titleScreen, "Button_Quit", QuitGame);
 
-        AddClick(_howToPlayScreen, "Button_Start", StartGame);
-        AddClick(_howToPlayScreen, "Icon_Play", StartGame);
+        AddClick(_howToPlayScreen, "Button_Start", HowToPlayButton);
+        AddClick(_howToPlayScreen, "Icon_Play", HowToPlayButton);
 
         AddClick(_creditsScreen, "Button_Close", ShowTitle);
         AddClick(_settingsScreen, "Button_Close", CloseSettings);
@@ -69,6 +73,8 @@ public class MenuFlow : MonoBehaviour
         AddClick(_pauseScreen, "Button_Resume", Resume);
         AddClick(_pauseScreen, "Icon_Play", Resume);
         AddClick(_pauseScreen, "Button_Close", Resume);
+        AddClick(_pauseScreen, "Button_HowToPlay", ShowHowToPlayFromPause);
+        AddClick(_pauseScreen, "Icon_HowToPlay", ShowHowToPlayFromPause);
         AddClick(_pauseScreen, "Button_Settings", OpenSettingsFromPause);
         AddClick(_pauseScreen, "Icon_Settings", OpenSettingsFromPause);
         AddClick(_pauseScreen, "Button_MainMenu", GoToMainMenu);
@@ -89,6 +95,22 @@ public class MenuFlow : MonoBehaviour
 
         SetupVolume("Row_Music", "music_volume", 80f);
         SetupVolume("Row_SoundEffects", "sfx_volume", 80f);
+
+        // tutorial (nivel cero): el pop-up va dentro del HUD
+        TutorialFlow tutorialPrefab = Resources.Load<TutorialFlow>("TutorialPanel");
+        if (tutorialPrefab != null)
+        {
+            Transform hud = _hudCanvas.transform.Find("HUD");
+            _tutorial = Instantiate(tutorialPrefab, hud != null ? hud : _hudCanvas.transform, false);
+        }
+
+        // pantalla de inicio de nivel: va con las demás pantallas
+        LevelIntro introPrefab = Resources.Load<LevelIntro>("LevelIntroScreen");
+        if (introPrefab != null)
+        {
+            _levelIntro = Instantiate(introPrefab, transform, false);
+            _levelIntro.gameObject.SetActive(false);
+        }
     }
 
     private void OnEnable()
@@ -119,8 +141,10 @@ public class MenuFlow : MonoBehaviour
     private void Update()
     {
         if (!Keyboard.current.escapeKey.wasPressedThisFrame) return;
+        if (_introOpen) return; // en la pantalla de inicio de nivel no se pausa
 
         if (_paused && _settingsScreen.activeSelf) CloseSettings();
+        else if (_paused && _howToPlayScreen.activeSelf) HowToPlayButton();
         else if (_paused) Resume();
         else if (_playing) Pause();
     }
@@ -135,6 +159,7 @@ public class MenuFlow : MonoBehaviour
         _gameOverScreen.SetActive(screen == _gameOverScreen);
         _levelCompleteScreen.SetActive(screen == _levelCompleteScreen);
         _gameCompleteScreen.SetActive(screen == _gameCompleteScreen);
+        if (_levelIntro != null) _levelIntro.gameObject.SetActive(screen == _levelIntro.gameObject);
 
         bool menuOpen = screen != null;
         _hudCanvas.enabled = !menuOpen;
@@ -170,7 +195,45 @@ public class MenuFlow : MonoBehaviour
 
     private void ShowHowToPlay()
     {
+        _howToFromPause = false;
+        SetHowToPlayButton("Start");
+        SetHowToPlayBackground(true);
         Show(_howToPlayScreen);
+    }
+
+    // desde la pausa se puede volver a ver cómo jugar; el botón de abajo regresa a la pausa
+    private void ShowHowToPlayFromPause()
+    {
+        _howToFromPause = true;
+        SetHowToPlayButton("Back");
+        SetHowToPlayBackground(false);
+        Show(_howToPlayScreen);
+    }
+
+    private void HowToPlayButton()
+    {
+        if (_howToFromPause)
+        {
+            _howToFromPause = false;
+            Show(_pauseScreen);
+        }
+        else
+        {
+            StartGame();
+        }
+    }
+
+    // desde la pausa se ve el juego detrás con la viñeta, como en Ajustes
+    private void SetHowToPlayBackground(bool solid)
+    {
+        Transform background = _howToPlayScreen.transform.Find("Background");
+        if (background != null) background.gameObject.SetActive(solid);
+    }
+
+    private void SetHowToPlayButton(string text)
+    {
+        Transform label = _howToPlayScreen.transform.Find("Button_Start/Label");
+        if (label != null) label.GetComponent<TMP_Text>().text = text;
     }
 
     private void ShowCredits()
@@ -207,9 +270,28 @@ public class MenuFlow : MonoBehaviour
         Show(null);
         _playing = true;
         _paused = false;
-        _levelFlowController.StartLevel();
+
+        // la primera vez se juega el tutorial y al terminar arranca el nivel 1
+        if (_tutorial != null && _tutorial.ShouldRun) _tutorial.Begin(BeginLevel);
+        else BeginLevel();
+
         audioManager.StopMenuMusic();
         audioManager.StartGameplayAudio();
+    }
+
+    // arranca el nivel y lo deja quieto mientras se muestra la pantalla de inicio de nivel
+    private void BeginLevel()
+    {
+        _levelFlowController.StartLevel();
+        if (_levelIntro == null) return;
+
+        _introOpen = true;
+        Show(_levelIntro.gameObject);
+        _levelIntro.Play(LevelProgress.CurrentLevelIndex, _levelFlowController.Duration, () =>
+        {
+            _introOpen = false;
+            Show(null);
+        });
     }
 
     private void Pause()

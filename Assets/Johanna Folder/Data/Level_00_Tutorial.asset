@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 662c48ea2c5f89840aa54fc97bfb1a8e, type: 3}
+  m_Name: Level_00_Tutorial
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Flow.LevelConfig
+  _durationSeconds: 99999
+  _maxHealth: 100
+  _trashEnabled: 0
+  _cleaningEnabled: 0
+  _oilSpillsEnabled: 0
+  _fishEnabled: 0
+  _octopusEnabled: 0
+  _trashTypes: []
+  _initialTrashDelay: 1.5
+  _trashSpawnIntervalStart: 4
+  _trashSpawnIntervalEnd: 2
+  _maxActiveTrash: 0
+  _initialOilSpillDelay: 3
+  _oilSpillIntervalStart: 12
+  _oilSpillIntervalEnd: 6
+  _oilSpillIntensity: 0.25
+  _fishTypes: []
+  _initialFishDelay: 4
+  _fishSpawnIntervalStart: 10
+  _fishSpawnIntervalEnd: 5
+  _maxActiveFish: 3
+  _initialOctopusDelay: 20
+  _octopusPauseDuration: 25
+  _octopusMaxHits: 3
+  _inkSpawnInterval: 4
+  _inkBallSpeed: 8
+  _octopusLaughDelay: 1.5
+  _bonusPointsPerHealth: 10
+  _bonusPointsPerTrash: 50

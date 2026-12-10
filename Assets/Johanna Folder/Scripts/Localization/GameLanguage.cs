@@ -238,6 +238,8 @@ public static class GameLanguage
         { "Main Menu", "Menú principal" },
         { "Resume", "Continuar" },
         { "Next Level", "Siguiente nivel" },
+        { "How to Play", "Cómo jugar" },
+        { "Back", "Volver" },
         { "Generation Final Project", "Proyecto final de Generation" },
 
         // Creditos
@@ -256,8 +258,8 @@ public static class GameLanguage
         // Como jugar
         { "GOAL", "OBJETIVO" },
         { "CONTROLS", "CONTROLES" },
-        { "Clean the reef", "Limpia el arrecife" },
-        { "Remove the trash stuck on the coral", "Quita la basura pegada al coral" },
+        { "Clean the coral", "Limpia el coral" },
+        { "Spray the oil off the corals", "Quita el petróleo de los corales con el spray" },
         { "Catch the trash", "Atrapa la basura" },
         { "Don't let falling trash hit the reef", "No dejes que la basura caiga al arrecife" },
         { "Stop the lionfish", "Detén al pez león" },
@@ -295,6 +297,41 @@ public static class GameLanguage
         { "{0} coral zone(s) getting dirty!", "¡{0} zona(s) de coral ensuciándose!" },
         { "Unknown Zone", "Zona desconocida" },
         { "An enemy is approaching!", "¡Se acerca un enemigo!" },
-        { "Un enemigo se aproxima", "¡Se acerca un enemigo!" }
+        { "Un enemigo se aproxima", "¡Se acerca un enemigo!" },
+
+        // Tutorial (nivel cero)
+        { "Skip tutorial", "Saltar tutorial" },
+        { "Welcome, diver!", "¡Bienvenido, buzo!" },
+        { "The reef needs your help. Let's learn the basics.", "El arrecife necesita tu ayuda. Aprendamos lo básico." },
+        { "Move the mouse to the edges of the screen to turn.", "Lleva el mouse a los bordes de la pantalla para girar." },
+        { "Collect the trash", "Recoge la basura" },
+        { "Trash is falling! Point at it and click to pick it up.", "¡Está cayendo basura! Apúntale y haz clic para recogerla." },
+        { "Change tools", "Cambia de herramienta" },
+        { "Hold TAB, move the mouse to Spray and let go of TAB.", "Mantén TAB, lleva el mouse a Limpiar y suelta TAB." },
+        { "Oil hit a coral! Hold click on it until it's clean.", "¡Le cayó petróleo a un coral! Mantén el clic sobre él hasta que quede limpio." },
+        { "Grab the harpoon", "Toma el arpón" },
+        { "Hold TAB again and choose Hunt.", "Mantén TAB otra vez y elige Cazar." },
+        { "A lionfish is hurting the reef. Aim at it and click.", "Un pez león está dañando el arrecife. Apúntale y haz clic." },
+        { "Press R or right click to reload.", "Presiona R o clic derecho para recargar." },
+        { "All set!", "¡Todo listo!" },
+        { "Protect the reef until time runs out. Good luck!", "Protege el arrecife hasta que se acabe el tiempo. ¡Suerte!" },
+        { "Nice!", "¡Muy bien!" },
+        { "Can't find it? Check the radar.", "¿No lo encuentras? Mira el radar." },
+        { "Out of ammo! Press R to reload.", "¡Sin munición! Presiona R para recargar." },
+        { "Ink!", "¡Tinta!" },
+        { "Switch to Spray and spray anywhere on the screen to clean it.", "Cambia a Limpiar y rocía cualquier parte de la pantalla para quitarla." },
+        { "Watch out for its ink! Spray to clean it", "¡Cuidado con su tinta! Límpiala con el spray" },
+
+        // Inicio de nivel
+        { "Trash is falling!", "¡Está cayendo basura!" },
+        { "Collect it before it hits the reef.", "Recógela antes de que toque el arrecife." },
+        { "Oil is falling on the corals!", "¡Está cayendo petróleo sobre los corales!" },
+        { "Clean them with the Spray before they get too dirty.", "Límpialos con el spray antes de que se ensucien demasiado." },
+        { "Lionfish are coming!", "¡Llegan los peces león!" },
+        { "They hurt the coral. Catch them with the Harpoon.", "Dañan el coral. Atrápalos con el arpón." },
+        { "The octopus is coming!", "¡Se acerca el pulpo!" },
+        { "Hit it 3 times with the Harpoon and spray away its ink.", "Dale 3 veces con el arpón y quita su tinta con el spray." },
+        { "Protect the reef for {0}", "Protege el arrecife durante {0}" },
+        { "Let's go!", "¡Vamos!" }
     };
 }
