@@ -111,6 +111,8 @@ namespace Game.Reef
 
         protected override bool RespectsGlobalDamagePause => false;
 
+        private AudioManager audioManager => AudioManager.Instance;
+
         private void Awake()
         {
             EnsureInkPoolInitialized();
@@ -234,6 +236,7 @@ namespace Game.Reef
             }
             AkUnitySoundEngine.PostEvent("Octopus_In_Out", gameObject);
             AkUnitySoundEngine.PostEvent("Octopus_Alarm", gameObject);
+            audioManager.PlayOctopusMusicLoop();
 
             TrackableStateChanged?.Invoke(this);
             OctopusAppeared?.Invoke();
@@ -286,6 +289,7 @@ namespace Game.Reef
                 return;
             }
 
+            audioManager.SetNormalMusicState();
             AkUnitySoundEngine.PostEvent("Octopus_In_Out", gameObject);
             ReturnAllActiveInkBallsToPool();
             ResetObligationState();

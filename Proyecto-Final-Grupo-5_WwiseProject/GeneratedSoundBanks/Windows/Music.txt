@@ -1,8 +1,24 @@
 Event	ID	Name			Wwise Object Path	Notes
+	1231987938	Play_Gameplay_Music			\Default Work Unit\Music\Play_Gameplay_Music	
 	3399698792	Main_Menu_Music			\Default Work Unit\Music\Main_Menu_Music	
+	3536547992	Stop_Gameplay_Music			\Default Work Unit\Music\Stop_Gameplay_Music	
 	3945748993	Stop_Menu_Music			\Default Work Unit\Music\Stop_Menu_Music	
 
+State Group	ID	Name			Wwise Object Path	Notes
+	3826569560	Music_State			\Default Work Unit\Music_State	
+
+State	ID	Name	State Group			Notes
+	2652555424	Octopus_Music	Music_State			
+	3206373516	Normal_Music	Music_State			
+
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	406739129	CoralNeeds_110bpm_Melody	.cache\F6\{F64E49F1-53AD-4BB4-899F-0064EA4C2D7B}.wem		\Containers\Default Work Unit\Music_Gameplay\Normal_Music_Loop\CoralNeeds_110bpm_Melody\CoralNeeds_110bpm_Melody		3848872
+	409569089	CoralNeeds_110bpm_Bridge	.cache\80\{80354754-E383-1EBD-5289-17BA801B1B65}.wem		\Containers\Default Work Unit\Music_Gameplay\Normal_Music_Loop\CoralNeeds_110bpm_Bridge\CoralNeeds_110bpm_Bridge		3848872
+	448309907	CoralNeeds_110bpm_Octopus	.cache\6E\{6EA0EA31-FC9C-94E7-7E00-D83DECE4F50C}.wem		\Containers\Default Work Unit\Music_Gameplay\Octopus_Loop\CoralNeeds_110bpm_Octopus\CoralNeeds_110bpm_Octopus		6927852
+	475436475	CoralNeeds_110bpm_Hook_2	.cache\C6\{C6DFC557-87D5-DFE8-DBEB-9189254B7DB8}.wem		\Containers\Default Work Unit\Music_Gameplay\Normal_Music_Loop\CoralNeeds_110bpm_Hook_2\CoralNeeds_110bpm_Hook_2		3848872
+	529622334	CoralNeeds_110bpm_Intro	.cache\4F\{4FDE6B1D-6B5F-5233-FD8A-3F7E32A3F33A}.wem		\Containers\Default Work Unit\Music_Gameplay\Normal_Music_Loop\CoralNeeds_110bpm_Intro\CoralNeeds_110bpm_Intro		2309380
+	677961960	CoralNeeds_110bpm_Hook_1	.cache\2D\{2D7D837F-EC6B-2276-4AF7-6265163979A8}.wem		\Containers\Default Work Unit\Music_Gameplay\Normal_Music_Loop\CoralNeeds_110bpm_Hook_1\CoralNeeds_110bpm_Hook_1		3848872
+	689244199	CoralNeeds_110bpm_Soundscape	.cache\FC\{FC6A265D-140C-FA10-C35B-92E792088D89}.wem		\Containers\Default Work Unit\Music_Gameplay\Normal_Music_Loop\CoralNeeds_110bpm_Soundscape\CoralNeeds_110bpm_Soundscape		6927852
 	941445480	Caribbean_Arcade_95BPM_CMaj_Loop	.cache\FB\{FB43F487-1BF9-F211-1244-64EEAC31F4E2}.wem		\Containers\Default Work Unit\Main_Menu_Loop\Caribbean_Arcade_95BPM_CMaj_Loop\Caribbean_Arcade_95BPM_CMaj_Loop		17825828
 	949084109	Caribbean_Arcade_95BPM_CMaj_Intro	.cache\16\{164C131E-524F-1EB2-4C98-B756E4E2F3C9}.wem		\Containers\Default Work Unit\Main_Menu_Loop\Caribbean_Arcade_95BPM_CMaj_Intro\Caribbean_Arcade_95BPM_CMaj_Intro		1782712
 

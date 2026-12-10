@@ -31,6 +31,8 @@
 				<SoundBank Name="Music" ID="{45267A05-4468-4CBE-A57F-50830DE7D709}">
 					<ObjectInclusionList>
 						<ObjectRef Name="Main_Menu_Loop" ID="{A5E7F352-E905-47DE-B8FE-2C5E77FA674B}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Gameplay_Music" ID="{76157571-0C5E-4B8F-BF45-984FD1D7023F}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Stop_Gameplay_Music" ID="{A0B0D08A-90AA-4C6A-93BC-EE34322E6677}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Stop_Menu_Music" ID="{AC8C5C35-1812-4FD7-8DD8-606E18ED59A9}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>
 					<ObjectExclusionList/>

@@ -227,10 +227,38 @@
 										<Property Name="ActionType" Type="int16" Value="2"/>
 										<Property Name="FadeOutCurve" Type="int16" Value="1"/>
 										<Property Name="FadeTime" Type="Real64" Value="1"/>
+										<Property Name="Scope" Type="int16" Value="1"/>
 									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Target">
 											<ObjectRef Name="Main_Menu_Loop" ID="{A5E7F352-E905-47DE-B8FE-2C5E77FA674B}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Stop_Gameplay_Music" ID="{A0B0D08A-90AA-4C6A-93BC-EE34322E6677}">
+							<ChildrenList>
+								<Action Name="" ID="{A932FD39-B1AE-4F1D-A6B5-ABEF93BDC190}" ShortID="595690388">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="2"/>
+										<Property Name="FadeTime" Type="Real64" Value="1"/>
+										<Property Name="Scope" Type="int16" Value="1"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Music_Gameplay" ID="{965F4BF0-94D4-41A5-A3AC-D80C366FDDEE}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_Gameplay_Music" ID="{76157571-0C5E-4B8F-BF45-984FD1D7023F}">
+							<ChildrenList>
+								<Action Name="" ID="{1DB59BF0-B4C3-4A47-90C6-FB5862595ECD}" ShortID="594581625">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Music_Gameplay" ID="{965F4BF0-94D4-41A5-A3AC-D80C366FDDEE}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>

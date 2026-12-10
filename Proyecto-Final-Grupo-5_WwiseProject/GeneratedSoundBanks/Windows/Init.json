@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{5894BC14-540A-1A36-0A38-72B77B7164AA}",
+    "Hash": "{DB7787D7-E058-8F1D-0D56-C5FF878D1611}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -76,9 +76,31 @@
       "Max": "100",
       "DefaultValue": "85"
      }
+    ],
+    "StateGroups": [
+     {
+      "Id": "3826569560",
+      "Name": "Music_State",
+      "ObjectPath": "\\States\\Default Work Unit\\Music_State",
+      "GUID": "{9C0B8DD6-34D4-4085-9962-58DB489F6F7E}",
+      "States": [
+       {
+        "Id": "2652555424",
+        "Name": "Octopus_Music",
+        "ObjectPath": "\\States\\Default Work Unit\\Music_State\\Octopus_Music",
+        "GUID": "{0EAC944C-350E-405D-9F47-0829440DA77B}"
+       },
+       {
+        "Id": "3206373516",
+        "Name": "Normal_Music",
+        "ObjectPath": "\\States\\Default Work Unit\\Music_State\\Normal_Music",
+        "GUID": "{33D598C0-6F0E-4DF3-9771-95CC4B8C90BB}"
+       }
+      ]
+     }
     ]
    }
   ],
-  "FileHash": "{52FFBD56-144D-9B0F-10B5-3801C676939E}"
+  "FileHash": "{10F877C9-871E-2044-FCC5-2C484467E648}"
  }
 }

@@ -104,6 +104,8 @@ namespace Game.Flow
         private int _lastAnnouncedWholeSecond = -1;
         private bool _isTransitioning;
 
+        private AudioManager audioManager => AudioManager.Instance;
+
         private void Start()
         {
             if (_autoStartOnStart)
@@ -156,6 +158,8 @@ namespace Game.Flow
             }
 
             _reefHealth.Depleted -= HandleReefDepleted;
+            audioManager.PlayGameplayMusic();
+            audioManager.SetNormalMusicState();
 
             CurrentLevel = targetConfig;
             Duration = targetConfig.DurationSeconds;

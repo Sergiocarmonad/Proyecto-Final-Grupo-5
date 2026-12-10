@@ -10,11 +10,67 @@
     "Type": "User",
     "GUID": "{45267A05-4468-4CBE-A57F-50830DE7D709}",
     "Language": "SFX",
-    "Hash": "{7CC1E100-DB29-E9FD-5C1D-556051A9AC36}",
+    "Hash": "{67FC373C-C708-33DC-A111-93B10F9CE096}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Music",
     "ShortName": "Music",
     "Path": "Music.bnk",
     "Media": [
+     {
+      "Id": "406739129",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "CoralNeeds_110bpm_Melody.wav",
+      "CachePath": "F6/{F64E49F1-53AD-4BB4-899F-0064EA4C2D7B}.wem"
+     },
+     {
+      "Id": "409569089",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "CoralNeeds_110bpm_Bridge.wav",
+      "CachePath": "80/{80354754-E383-1EBD-5289-17BA801B1B65}.wem"
+     },
+     {
+      "Id": "448309907",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "CoralNeeds_110bpm_Octopus.wav",
+      "CachePath": "6E/{6EA0EA31-FC9C-94E7-7E00-D83DECE4F50C}.wem"
+     },
+     {
+      "Id": "475436475",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "CoralNeeds_110bpm_Hook_2.wav",
+      "CachePath": "C6/{C6DFC557-87D5-DFE8-DBEB-9189254B7DB8}.wem"
+     },
+     {
+      "Id": "529622334",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "CoralNeeds_110bpm_Intro.wav",
+      "CachePath": "4F/{4FDE6B1D-6B5F-5233-FD8A-3F7E32A3F33A}.wem"
+     },
+     {
+      "Id": "677961960",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "CoralNeeds_110bpm_Hook_1.wav",
+      "CachePath": "2D/{2D7D837F-EC6B-2276-4AF7-6265163979A8}.wem"
+     },
+     {
+      "Id": "689244199",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "CoralNeeds_110bpm_Soundscape.wav",
+      "CachePath": "FC/{FC6A265D-140C-FA10-C35B-92E792088D89}.wem"
+     },
      {
       "Id": "941445480",
       "Language": "SFX",
@@ -50,6 +106,68 @@
       ]
      },
      {
+      "Id": "1231987938",
+      "Name": "Play_Gameplay_Music",
+      "ObjectPath": "\\Events\\Default Work Unit\\Music\\Play_Gameplay_Music",
+      "GUID": "{76157571-0C5E-4B8F-BF45-984FD1D7023F}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "Infinite",
+      "SwitchContainers": [
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "3826569560",
+         "Id": "3206373516",
+         "GUID": "{33D598C0-6F0E-4DF3-9771-95CC4B8C90BB}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "406739129"
+         },
+         {
+          "Id": "409569089"
+         },
+         {
+          "Id": "475436475"
+         },
+         {
+          "Id": "529622334"
+         },
+         {
+          "Id": "677961960"
+         },
+         {
+          "Id": "689244199"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "3826569560",
+         "Id": "2652555424",
+         "GUID": "{0EAC944C-350E-405D-9F47-0829440DA77B}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "448309907"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "Id": "3536547992",
+      "Name": "Stop_Gameplay_Music",
+      "ObjectPath": "\\Events\\Default Work Unit\\Music\\Stop_Gameplay_Music",
+      "GUID": "{A0B0D08A-90AA-4C6A-93BC-EE34322E6677}",
+      "MaxAttenuation": "0",
+      "MaxAttenuationType": "Finite",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0"
+     },
+     {
       "Id": "3945748993",
       "Name": "Stop_Menu_Music",
       "ObjectPath": "\\Events\\Default Work Unit\\Music\\Stop_Menu_Music",
@@ -68,9 +186,31 @@
        }
       ]
      }
+    ],
+    "StateGroups": [
+     {
+      "Id": "3826569560",
+      "Name": "Music_State",
+      "ObjectPath": "\\States\\Default Work Unit\\Music_State",
+      "GUID": "{9C0B8DD6-34D4-4085-9962-58DB489F6F7E}",
+      "States": [
+       {
+        "Id": "2652555424",
+        "Name": "Octopus_Music",
+        "ObjectPath": "\\States\\Default Work Unit\\Music_State\\Octopus_Music",
+        "GUID": "{0EAC944C-350E-405D-9F47-0829440DA77B}"
+       },
+       {
+        "Id": "3206373516",
+        "Name": "Normal_Music",
+        "ObjectPath": "\\States\\Default Work Unit\\Music_State\\Normal_Music",
+        "GUID": "{33D598C0-6F0E-4DF3-9771-95CC4B8C90BB}"
+       }
+      ]
+     }
     ]
    }
   ],
-  "FileHash": "{686B48F7-CED4-8B93-C610-CD19CD5BE0BC}"
+  "FileHash": "{B7985C97-3160-5337-3DC2-3ECBE3AF28B9}"
  }
 }
