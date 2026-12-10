@@ -1661,6 +1661,54 @@ Transform:
   - {fileID: 1799925912}
   m_Father: {fileID: 1399574266}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &55806059
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 55806060}
+  - component: {fileID: 55806061}
+  m_Layer: 0
+  m_Name: Oil Spill VFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &55806060
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55806059}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -4.76681, y: 0, z: 2.9038}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 539802803}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &55806061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55806059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75b5359bc6228ea4aad4713d8001443b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Reef.OilSpillDropVfx
+  _spawner: {fileID: 931001865}
+  _dropPrefab: {fileID: 4113455496519274619, guid: d31c171ce85e3be43a6e9fbc0d8b0f67, type: 3}
+  _heightAboveZone: 4
+  _emitSeconds: 1.5
 --- !u!1001 &55989216
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3920,6 +3968,8 @@ MonoBehaviour:
   - {fileID: 1023890913}
   _duration: 0.5
   _shake: 14
+  _splatDarkness: 0.95
+  _fullInkAt: 0.35
 --- !u!114 &137505122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19428,6 +19478,7 @@ Transform:
   - {fileID: 1567815640}
   - {fileID: 2016234183}
   - {fileID: 41885778}
+  - {fileID: 55806060}
   - {fileID: 597927769}
   - {fileID: 1021251159}
   - {fileID: 1078049232}
@@ -62986,7 +63037,7 @@ MonoBehaviour:
   _autoStartOnStart: 0
   _gameplaySceneName: gameplay
   _menuSceneName: menu
-  _debugStartLevel: 4
+  _debugStartLevel: 3
 --- !u!1 &1784065139
 GameObject:
   m_ObjectHideFlags: 0
