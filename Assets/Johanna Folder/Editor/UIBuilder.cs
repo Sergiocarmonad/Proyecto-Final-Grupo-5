@@ -526,7 +526,8 @@ public static class UIBuilder
         // Burbuja del corazón separada del texto para alinearla con las burbujas de basura y tiempo (centro en y = 81.5)
         Img("J_Heart", health, fHealth, F(1330, 44, 83, 75), "hud_health_heart", TL, TL);
         Img("J_Label", health, fHealth, F(1432, 41, 156, 30), "hud_health_label", TL, TL);
-        var fill = Img("J_Fill", health, fHealth, F(1430, 94, 262, 17.2f), "hud_health_fill", TL, TL);
+        // el relleno ocupa todo el vidrio por dentro (6 px de margen a cada lado) para llegar al borde en 100
+        var fill = Img("J_Fill", health, fHealth, F(1430, 94, 328, 17.2f), "hud_health_fill", TL, TL);
         fill.type = Image.Type.Filled; fill.fillMethod = Image.FillMethod.Horizontal; fill.fillOrigin = 0; fill.fillAmount = 0.8f;
         fill.color = new Color(0.25f, 0.85f, 0.45f, 1f);
         Img("J_Glass", health, fHealth, F(1424, 89, 340, 27.2f), "hud_health_glass", TL, TL);

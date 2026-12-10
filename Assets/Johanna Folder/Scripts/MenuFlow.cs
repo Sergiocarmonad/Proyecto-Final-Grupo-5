@@ -140,6 +140,10 @@ public class MenuFlow : MonoBehaviour
 
     private void Update()
     {
+        // en el editor de Unity la tecla Escape suelta el mouse; si se volvio al juego se encierra otra vez
+        if (Keyboard.current.escapeKey.wasReleasedThisFrame && _playing && !_paused && !_introOpen)
+            StartCoroutine(ConfineCursor());
+
         if (!Keyboard.current.escapeKey.wasPressedThisFrame) return;
         if (_introOpen) return; // en la pantalla de inicio de nivel no se pausa
 
@@ -178,6 +182,25 @@ public class MenuFlow : MonoBehaviour
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+        }
+        else
+        {
+            // al volver al juego el mouse se encierra otra vez en la ventana; si queda suelto se sale
+            // por el borde y la camara gira lento o se detiene
+            Cursor.lockState = CursorLockMode.Confined;
+            Cursor.visible = true;
+        }
+    }
+
+    // se repite unos frames porque el editor suelta el mouse justo despues de la tecla
+    private IEnumerator ConfineCursor()
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            if (!_playing || _paused) yield break;
+            Cursor.lockState = CursorLockMode.Confined;
+            Cursor.visible = true;
+            yield return null;
         }
     }
 
