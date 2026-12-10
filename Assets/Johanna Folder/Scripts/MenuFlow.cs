@@ -160,6 +160,7 @@ public class MenuFlow : MonoBehaviour
     private void ShowTitle()
     {
         Show(_titleScreen);
+        audioManager.StopGameplayMusic();
         audioManager.StartMenuAudio();
         if (_isPlaying == false)
         {

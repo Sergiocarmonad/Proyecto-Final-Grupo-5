@@ -85,12 +85,6 @@
       "GUID": "{9C0B8DD6-34D4-4085-9962-58DB489F6F7E}",
       "States": [
        {
-        "Id": "748895195",
-        "Name": "None",
-        "ObjectPath": "\\States\\Default Work Unit\\Music_State\\None",
-        "GUID": "{4E00D257-30E1-433C-90CC-FD34733F2D82}"
-       },
-       {
         "Id": "2652555424",
         "Name": "Octopus_Music",
         "ObjectPath": "\\States\\Default Work Unit\\Music_State\\Octopus_Music",
@@ -107,6 +101,6 @@
     ]
    }
   ],
-  "FileHash": "{540AE453-75C8-4A95-BCAB-2AA4B3DAD60A}"
+  "FileHash": "{10F877C9-871E-2044-FCC5-2C484467E648}"
  }
 }

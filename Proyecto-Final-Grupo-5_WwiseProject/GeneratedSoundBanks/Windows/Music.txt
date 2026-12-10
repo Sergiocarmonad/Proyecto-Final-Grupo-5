@@ -8,7 +8,6 @@ State Group	ID	Name			Wwise Object Path	Notes
 	3826569560	Music_State			\Default Work Unit\Music_State	
 
 State	ID	Name	State Group			Notes
-	748895195	None	Music_State			
 	2652555424	Octopus_Music	Music_State			
 	3206373516	Normal_Music	Music_State			
 

@@ -1214,6 +1214,11 @@
 				<MusicPlaylistContainer Name="Main_Menu_Loop" ID="{A5E7F352-E905-47DE-B8FE-2C5E77FA674B}" ShortID="251114495">
 					<PropertyList>
 						<Property Name="Tempo" Type="Real64" Value="95"/>
+						<Property Name="Volume" Type="Real64">
+							<ValueList>
+								<Value>-3</Value>
+							</ValueList>
+						</Property>
 					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">
@@ -1412,6 +1417,11 @@
 				<MusicSwitchContainer Name="Music_Gameplay" ID="{965F4BF0-94D4-41A5-A3AC-D80C366FDDEE}" ShortID="464518320">
 					<PropertyList>
 						<Property Name="Tempo" Type="Real64" Value="110"/>
+						<Property Name="Volume" Type="Real64">
+							<ValueList>
+								<Value>-3</Value>
+							</ValueList>
+						</Property>
 					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">

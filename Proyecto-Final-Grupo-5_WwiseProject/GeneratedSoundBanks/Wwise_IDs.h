@@ -43,7 +43,6 @@ namespace AK
 
             namespace STATE
             {
-                static const AkUniqueID NONE = 748895195U;
                 static const AkUniqueID NORMAL_MUSIC = 3206373516U;
                 static const AkUniqueID OCTOPUS_MUSIC = 2652555424U;
             } // namespace STATE
