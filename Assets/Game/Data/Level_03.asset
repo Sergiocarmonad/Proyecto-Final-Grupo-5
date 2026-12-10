@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 662c48ea2c5f89840aa54fc97bfb1a8e, type: 3}
   m_Name: Level_03
   m_EditorClassIdentifier: Assembly-CSharp::Game.Flow.LevelConfig
-  _durationSeconds: 60
+  _durationSeconds: 75
   _maxHealth: 100
   _trashEnabled: 1
   _cleaningEnabled: 1
@@ -31,25 +31,25 @@ MonoBehaviour:
   - _trashType: {fileID: 11400000, guid: b3eec712e3020774b86a299166e0eb9b, type: 2}
     _weight: 1
   _initialTrashDelay: 2
-  _trashSpawnIntervalStart: 6
-  _trashSpawnIntervalEnd: 3
-  _maxActiveTrash: 5
-  _initialOilSpillDelay: 3
-  _oilSpillIntervalStart: 8
-  _oilSpillIntervalEnd: 5
-  _oilSpillIntensity: 1
+  _trashSpawnIntervalStart: 7
+  _trashSpawnIntervalEnd: 5
+  _maxActiveTrash: 6
+  _initialOilSpillDelay: 8
+  _oilSpillIntervalStart: 10
+  _oilSpillIntervalEnd: 6
+  _oilSpillIntensity: 0.75
   _fishTypes:
   - _fishConfig: {fileID: 11400000, guid: 66950df623b546943bc41e947868b207, type: 2}
     _weight: 1
-  _initialFishDelay: 5
-  _fishSpawnIntervalStart: 12
-  _fishSpawnIntervalEnd: 8
-  _maxActiveFish: 3
-  _initialOctopusDelay: 20
-  _octopusPauseDuration: 25
-  _octopusMaxHits: 3
-  _inkSpawnInterval: 4
-  _inkBallSpeed: 8
-  _octopusLaughDelay: 1.5
+  _initialFishDelay: 8
+  _fishSpawnIntervalStart: 14
+  _fishSpawnIntervalEnd: 10
+  _maxActiveFish: 2
+  _initialOctopusDelay: 0
+  _octopusPauseDuration: 0
+  _octopusMaxHits: 1
+  _inkSpawnInterval: 0.1
+  _inkBallSpeed: 0.1
+  _octopusLaughDelay: 0
   _bonusPointsPerHealth: 10
   _bonusPointsPerTrash: 50
