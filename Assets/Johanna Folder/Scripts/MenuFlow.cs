@@ -273,11 +273,11 @@ public class MenuFlow : MonoBehaviour
         _paused = false;
 
         // la primera vez se juega el tutorial y al terminar arranca el nivel 1
+        audioManager.StopMenuMusic();
+        audioManager.StartGameplayAudio();
         if (_tutorial != null && _tutorial.ShouldRun) _tutorial.Begin(BeginLevel);
         else BeginLevel();
 
-        audioManager.StopMenuMusic();
-        audioManager.StartGameplayAudio();
     }
 
     // arranca el nivel y lo deja quieto mientras se muestra la pantalla de inicio de nivel
@@ -389,6 +389,8 @@ public class MenuFlow : MonoBehaviour
 
     private void ReloadScene()
     {
+        audioManager.StopGameplayMusic();
+        audioManager.StopMenuMusic();
         Time.timeScale = 1f;
         Scene scene = SceneManager.GetActiveScene();
 
