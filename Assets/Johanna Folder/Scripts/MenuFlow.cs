@@ -269,7 +269,6 @@ public class MenuFlow : MonoBehaviour
         _blurImage.texture = UIBlur.Make(photo, _blurSteps);
         _blurImage.enabled = true;
         Destroy(photo);
-
         Show(_levelCompleteScreen);
     }
 

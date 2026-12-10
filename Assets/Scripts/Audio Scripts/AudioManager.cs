@@ -57,4 +57,9 @@ public class AudioManager : MonoBehaviour
     {
         AkUnitySoundEngine.SetRTPCValue("SFXVolume", value);
     }
+
+    public void StopSpraySFX()
+    {
+        AkUnitySoundEngine.PostEvent("Stop_Spray", gameObject);
+    }
 }

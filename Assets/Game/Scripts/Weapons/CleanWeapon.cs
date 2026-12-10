@@ -96,6 +96,12 @@ namespace Game.Weapons
             {
                 StopSpraySound();
             }
+
+            if (Time.timeScale == 0 && _isSpraySoundPlaying)
+            {
+                StopSpraySound();
+            }
+
         }
     }
 }
