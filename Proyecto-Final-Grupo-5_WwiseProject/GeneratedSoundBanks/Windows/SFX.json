@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{3129DA5E-B8DE-4455-9A5E-3F5A3D602E05}",
     "Language": "SFX",
-    "Hash": "{BF191A17-E8F2-472D-839F-AEACD10E6CFC}",
+    "Hash": "{E170D9A4-83CC-B42D-0BBB-62C81AAEA6CA}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SFX",
     "ShortName": "SFX",
     "Path": "SFX.bnk",
@@ -21,7 +21,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Trash Grab 1.wav",
-      "CachePath": "11/{110F2E24-B4AD-4BE1-2B4D-1BEDA4DF8B83}.wem"
+      "CachePath": "80/{80B263A8-927C-C7C0-F4B4-11648F4E4801}.wem"
      },
      {
       "Id": "62975605",
@@ -48,12 +48,20 @@
       "CachePath": "A6/{A6066B80-4EC4-A59F-163F-443A1F621E79}.wem"
      },
      {
+      "Id": "132803802",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Trident Movement #4.wav",
+      "CachePath": "28/{28541B82-429B-4B63-F56C-CA4E4554044A}.wem"
+     },
+     {
       "Id": "167190662",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Trash Grab 2.wav",
-      "CachePath": "89/{89C254A8-E8B7-93F4-388C-F9FA5AFDD218}.wem"
+      "CachePath": "EC/{ECB13A10-705A-E866-E157-44A690F175C3}.wem"
      },
      {
       "Id": "167211544",
@@ -78,6 +86,14 @@
       "Location": "Memory",
       "ShortName": "Movement Long 1.wav",
       "CachePath": "1C/{1C876E89-0AF4-75F9-E824-1B604E8BA43C}.wem"
+     },
+     {
+      "Id": "218328921",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Trident Movement #2.wav",
+      "CachePath": "1A/{1AB7C477-E4B0-32C6-3BC8-933FC74B778D}.wem"
      },
      {
       "Id": "231206556",
@@ -152,6 +168,14 @@
       "CachePath": "F6/{F67F5176-8D73-6327-6D90-9570199ED943}.wem"
      },
      {
+      "Id": "523428195",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Trident Movement #5.wav",
+      "CachePath": "3F/{3FE4C8F2-9A1D-02EF-9B17-F0816AAB033D}.wem"
+     },
+     {
       "Id": "689545168",
       "Language": "SFX",
       "Streaming": "false",
@@ -176,6 +200,22 @@
       "CachePath": "37/{37B085EC-5B19-696A-546D-98256773C67B}.wem"
      },
      {
+      "Id": "785011758",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Trident Movement.wav",
+      "CachePath": "82/{82B77A38-4C3E-3BE1-AA22-2360D4117C84}.wem"
+     },
+     {
+      "Id": "836716972",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Trident Movement #3.wav",
+      "CachePath": "61/{61156A4E-E857-592E-35A4-88E785EA343E}.wem"
+     },
+     {
       "Id": "847241619",
       "Language": "SFX",
       "Streaming": "false",
@@ -189,7 +229,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Trash Grab 3.wav",
-      "CachePath": "70/{705D0255-3A1A-FC9B-EB0A-8A3DB5F2FE36}.wem"
+      "CachePath": "1B/{1BB0B37A-7105-5967-4457-8FC44EB89CEA}.wem"
      },
      {
       "Id": "898473691",
@@ -353,8 +393,8 @@
       "GUID": "{F7C0043B-D801-4D29-9000-BF0E90E6B4B7}",
       "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
-      "DurationMin": "0.33805665",
-      "DurationMax": "0.7260645",
+      "DurationMin": "0.43805665",
+      "DurationMax": "0.8260645",
       "MediaRefs": [
        {
         "Id": "14775823"
@@ -606,6 +646,33 @@
       ]
      },
      {
+      "Id": "1100536326",
+      "Name": "Play_Trident_Movement",
+      "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Play_Trident_Movement",
+      "GUID": "{1A625D67-6DFC-4BE5-AC7E-BC5AD1BC3223}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "OneShot",
+      "DurationMin": "0.5477895",
+      "DurationMax": "0.96920127",
+      "MediaRefs": [
+       {
+        "Id": "132803802"
+       },
+       {
+        "Id": "218328921"
+       },
+       {
+        "Id": "523428195"
+       },
+       {
+        "Id": "785011758"
+       },
+       {
+        "Id": "836716972"
+       }
+      ]
+     },
+     {
       "Id": "462333423",
       "Name": "Start_Sound",
       "ObjectPath": "\\Events\\Default Work Unit\\UI SFX\\Start_Sound",
@@ -638,6 +705,6 @@
     ]
    }
   ],
-  "FileHash": "{57C0B6F7-0281-B867-8D08-DC166CB06681}"
+  "FileHash": "{DCE24204-C4CE-B7C6-894C-02BC7C7D33EC}"
  }
 }

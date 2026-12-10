@@ -117,6 +117,17 @@
 								</Action>
 							</ChildrenList>
 						</Event>
+						<Event Name="Play_Trident_Movement" ID="{1A625D67-6DFC-4BE5-AC7E-BC5AD1BC3223}">
+							<ChildrenList>
+								<Action Name="" ID="{A70A7131-B37C-42F8-94E0-82E872255D56}" ShortID="705791447">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Trident Movement" ID="{76BCD5B9-A06B-4111-BCE3-65D11B4FD3AC}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 				<Folder Name="UI SFX" ID="{C367B438-BD51-4D48-AEA5-3338598E545B}" ShortID="678618371">

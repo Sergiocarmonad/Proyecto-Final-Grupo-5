@@ -29,6 +29,7 @@ namespace AK
         static const AkUniqueID PLAY_GAMEPLAY_MUSIC = 1231987938U;
         static const AkUniqueID PLAY_SPRAY = 1580464077U;
         static const AkUniqueID PLAY_TESTSOUND = 2752533807U;
+        static const AkUniqueID PLAY_TRIDENT_MOVEMENT = 1100536326U;
         static const AkUniqueID START_SOUND = 462333423U;
         static const AkUniqueID STOP_GAMEPLAY_MUSIC = 3536547992U;
         static const AkUniqueID STOP_MENU_MUSIC = 3945748993U;
@@ -43,6 +44,7 @@ namespace AK
 
             namespace STATE
             {
+                static const AkUniqueID NONE = 748895195U;
                 static const AkUniqueID NORMAL_MUSIC = 3206373516U;
                 static const AkUniqueID OCTOPUS_MUSIC = 2652555424U;
             } // namespace STATE

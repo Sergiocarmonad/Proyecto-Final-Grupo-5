@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{45267A05-4468-4CBE-A57F-50830DE7D709}",
     "Language": "SFX",
-    "Hash": "{67FC373C-C708-33DC-A111-93B10F9CE096}",
+    "Hash": "{24AA6095-0A6D-0CC2-97AA-5CF894C0C897}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Music",
     "ShortName": "Music",
     "Path": "Music.bnk",
@@ -195,6 +195,12 @@
       "GUID": "{9C0B8DD6-34D4-4085-9962-58DB489F6F7E}",
       "States": [
        {
+        "Id": "748895195",
+        "Name": "None",
+        "ObjectPath": "\\States\\Default Work Unit\\Music_State\\None",
+        "GUID": "{6A07C337-85CD-49CF-8417-271F1EAB4847}"
+       },
+       {
         "Id": "2652555424",
         "Name": "Octopus_Music",
         "ObjectPath": "\\States\\Default Work Unit\\Music_State\\Octopus_Music",
@@ -211,6 +217,6 @@
     ]
    }
   ],
-  "FileHash": "{B7985C97-3160-5337-3DC2-3ECBE3AF28B9}"
+  "FileHash": "{8F56411B-7A8E-AD6E-67A4-22BC08960599}"
  }
 }

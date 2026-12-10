@@ -19,6 +19,7 @@
 						<ObjectRef Name="Button_Click" ID="{187FC03E-76DC-496D-BC35-17D98055EBE1}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Octopus_In_Out" ID="{B88568FC-B4D7-4A3E-87BC-8CAC1B38562A}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Octopus Movement" ID="{F0C1E606-3C44-4A6F-AA9D-5059FA98C830}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Trident_Movement" ID="{1A625D67-6DFC-4BE5-AC7E-BC5AD1BC3223}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Octopus_Movement" ID="{D3695157-3302-4CC5-A147-62C4A572AB33}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Octopus In-Out" ID="{800AE717-3310-4D0A-9C07-F8301A55745B}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Collect_Trash" ID="{F7C0043B-D801-4D29-9000-BF0E90E6B4B7}" WorkUnitID="{F54B9188-A3D3-4048-A880-6466812155D8}" Origin="Manual" Filter="7"/>

@@ -694,6 +694,11 @@
 								</RandomSequenceContainer>
 								<RandomSequenceContainer Name="Trash Collect Container" ID="{40C2AB37-41FF-42C3-8820-D20EFA7E199B}" ShortID="105849994">
 									<PropertyList>
+										<Property Name="InitialDelay" Type="Real64">
+											<ValueList>
+												<Value>0.1</Value>
+											</ValueList>
+										</Property>
 										<Property Name="Lowpass" Type="int16">
 											<ModifierList>
 												<ModifierInfo>
@@ -722,7 +727,7 @@
 										</Property>
 										<Property Name="Volume" Type="Real64">
 											<ValueList>
-												<Value>4</Value>
+												<Value>7</Value>
 											</ValueList>
 										</Property>
 									</PropertyList>
@@ -746,6 +751,10 @@
 											</ReferenceList>
 											<ChildrenList>
 												<AudioFileSource Name="Trash Grab 1" ID="{0F760B9A-FE90-448F-918D-D78ABBAE7021}">
+													<PropertyList>
+														<Property Name="FadeInDuration" Type="Real64" Value="0.04277"/>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.06229"/>
+													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>Trash Grab 1.wav</AudioFile>
 													<MediaIDList>
@@ -768,6 +777,10 @@
 											</ReferenceList>
 											<ChildrenList>
 												<AudioFileSource Name="Trash Grab 2" ID="{82D85356-E5E0-4003-AFCA-97DA1BAFBED1}">
+													<PropertyList>
+														<Property Name="FadeInDuration" Type="Real64" Value="0.03877"/>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.05646"/>
+													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>Trash Grab 2.wav</AudioFile>
 													<MediaIDList>
@@ -790,6 +803,10 @@
 											</ReferenceList>
 											<ChildrenList>
 												<AudioFileSource Name="Trash Grab 3" ID="{8F299BB0-8713-4BAA-94CB-8B55AB71A559}">
+													<PropertyList>
+														<Property Name="FadeInDuration" Type="Real64" Value="0.02365"/>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.08202"/>
+													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>Trash Grab 3.wav</AudioFile>
 													<MediaIDList>
@@ -870,6 +887,154 @@
 											</EffectSlot>
 										</ObjectList>
 									</ObjectLists>
+								</RandomSequenceContainer>
+								<RandomSequenceContainer Name="Trident Movement" ID="{76BCD5B9-A06B-4111-BCE3-65D11B4FD3AC}" ShortID="712013855">
+									<PropertyList>
+										<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+										<Property Name="Pitch" Type="int32">
+											<ModifierList>
+												<ModifierInfo>
+													<Modifier Name="" ID="{F4EBF6B2-E24A-4E40-BFEC-3C6197A4AD87}">
+														<PropertyList>
+															<Property Name="Enabled" Type="bool" Value="True"/>
+															<Property Name="Max" Type="Real64" Value="100"/>
+															<Property Name="Min" Type="Real64" Value="-50"/>
+														</PropertyList>
+													</Modifier>
+												</ModifierInfo>
+											</ModifierList>
+										</Property>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-5</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="Trident Movement #2" ID="{9A269A53-1ABF-4D5D-A011-69702184A979}" ShortID="485118042">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Trident Movement #2" ID="{23489280-2E84-4529-A5FF-9B516C2BDA55}">
+													<Language>SFX</Language>
+													<AudioFile>Trident Movement #2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="218328921"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Trident Movement #2" ID="{23489280-2E84-4529-A5FF-9B516C2BDA55}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Trident Movement #3" ID="{16BF9F18-70A7-4E4D-840B-932598E2005F}" ShortID="446440200">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Trident Movement #3" ID="{1A2A8805-FF2D-4FEA-80FB-20428B431510}">
+													<Language>SFX</Language>
+													<AudioFile>Trident Movement #3.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="836716972"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Trident Movement #3" ID="{1A2A8805-FF2D-4FEA-80FB-20428B431510}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Trident Movement #4" ID="{F3152754-08A0-4751-A9BA-0A2368338DA3}" ShortID="801589186">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Trident Movement #4" ID="{A08091AB-41FF-46F3-BC45-70FBCC33838E}">
+													<Language>SFX</Language>
+													<AudioFile>Trident Movement #4.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="132803802"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Trident Movement #4" ID="{A08091AB-41FF-46F3-BC45-70FBCC33838E}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Trident Movement #5" ID="{8F20B7A1-D1C8-4772-BD7A-1CC57A54F73A}" ShortID="747269627">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Trident Movement #5" ID="{A546D649-9A8D-4A88-BAFC-2D28940406B3}">
+													<Language>SFX</Language>
+													<AudioFile>Trident Movement #5.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="523428195"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Trident Movement #5" ID="{A546D649-9A8D-4A88-BAFC-2D28940406B3}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Trident Movement" ID="{C6C9E354-5C1D-41E0-B3E0-39CC992570A8}" ShortID="50073419">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Trident Movement" ID="{9F0D7302-845F-45E8-B28B-AC1D016BF992}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.46098"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.94161"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>Trident Movement.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="785011758"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Trident Movement" ID="{9F0D7302-845F-45E8-B28B-AC1D016BF992}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
 								</RandomSequenceContainer>
 							</ChildrenList>
 						</Folder>
@@ -1436,7 +1601,6 @@
 									<PropertyList>
 										<Property Name="IsFolder" Type="bool" Value="True"/>
 									</PropertyList>
-									<ReferenceList/>
 									<ChildrenList>
 										<Transition Name="Transition" ID="{E8393806-D3CA-47EB-A701-D7E1DB5BE69F}">
 											<PropertyList>
@@ -1495,7 +1659,7 @@
 													<PropertyList>
 														<Property Name="Weight" Type="Real64">
 															<ValueList>
-																<Value>70</Value>
+																<Value>65</Value>
 															</ValueList>
 														</Property>
 													</PropertyList>
@@ -1650,7 +1814,6 @@
 											<PropertyList>
 												<Property Name="IsFolder" Type="bool" Value="True"/>
 											</PropertyList>
-											<ReferenceList/>
 											<ChildrenList>
 												<Transition Name="Transition" ID="{0D781B21-F667-4B3F-B88B-9F389A72C8A6}">
 													<PropertyList>
@@ -1687,7 +1850,6 @@
 															<PropertyList>
 																<Property Name="IsFolder" Type="bool" Value="True"/>
 															</PropertyList>
-															<ReferenceList/>
 														</Transition>
 													</Custom>
 												</Reference>
@@ -1757,7 +1919,6 @@
 															<PropertyList>
 																<Property Name="IsFolder" Type="bool" Value="True"/>
 															</PropertyList>
-															<ReferenceList/>
 														</Transition>
 													</Custom>
 												</Reference>
@@ -1827,7 +1988,6 @@
 															<PropertyList>
 																<Property Name="IsFolder" Type="bool" Value="True"/>
 															</PropertyList>
-															<ReferenceList/>
 														</Transition>
 													</Custom>
 												</Reference>
@@ -1897,7 +2057,6 @@
 															<PropertyList>
 																<Property Name="IsFolder" Type="bool" Value="True"/>
 															</PropertyList>
-															<ReferenceList/>
 														</Transition>
 													</Custom>
 												</Reference>
@@ -1967,7 +2126,6 @@
 															<PropertyList>
 																<Property Name="IsFolder" Type="bool" Value="True"/>
 															</PropertyList>
-															<ReferenceList/>
 														</Transition>
 													</Custom>
 												</Reference>
@@ -2037,7 +2195,6 @@
 															<PropertyList>
 																<Property Name="IsFolder" Type="bool" Value="True"/>
 															</PropertyList>
-															<ReferenceList/>
 														</Transition>
 													</Custom>
 												</Reference>
@@ -2118,7 +2275,6 @@
 											<PropertyList>
 												<Property Name="IsFolder" Type="bool" Value="True"/>
 											</PropertyList>
-											<ReferenceList/>
 											<ChildrenList>
 												<Transition Name="Transition" ID="{053A09E6-0C3B-498A-B0FC-0C4ADFAD38E8}"/>
 											</ChildrenList>
@@ -2152,7 +2308,6 @@
 															<PropertyList>
 																<Property Name="IsFolder" Type="bool" Value="True"/>
 															</PropertyList>
-															<ReferenceList/>
 														</Transition>
 													</Custom>
 												</Reference>
