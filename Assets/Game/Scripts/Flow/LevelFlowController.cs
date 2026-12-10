@@ -156,6 +156,8 @@ namespace Game.Flow
             }
 
             _reefHealth.Depleted -= HandleReefDepleted;
+            AkUnitySoundEngine.PostEvent("Play_Gameplay_Music", gameObject);
+            AkUnitySoundEngine.SetState("Music_State", "Normal_Music");
 
             CurrentLevel = targetConfig;
             Duration = targetConfig.DurationSeconds;

@@ -1211,16 +1211,6 @@
 						</Sound>
 					</ChildrenList>
 				</PropertyContainer>
-				<PropertyContainer Name="Music" ID="{BF12AF8B-F30C-4E23-A5B5-6564492FF968}" ShortID="674617205">
-					<ReferenceList>
-						<Reference Name="Conversion">
-							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
-						</Reference>
-						<Reference Name="OutputBus">
-							<ObjectRef Name="Music Audio Bus" ID="{EF5527AA-0361-443C-9E95-9F0746B23648}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
-						</Reference>
-					</ReferenceList>
-				</PropertyContainer>
 				<MusicPlaylistContainer Name="Main_Menu_Loop" ID="{A5E7F352-E905-47DE-B8FE-2C5E77FA674B}" ShortID="251114495">
 					<PropertyList>
 						<Property Name="Tempo" Type="Real64" Value="95"/>
@@ -1270,7 +1260,6 @@
 									<PropertyList>
 										<Property Name="IsFolder" Type="bool" Value="True"/>
 									</PropertyList>
-									<ReferenceList/>
 									<ChildrenList>
 										<Transition Name="Transition" ID="{A474F622-8938-4624-8E06-CFB34CB41D6C}"/>
 									</ChildrenList>
@@ -1303,7 +1292,6 @@
 													<PropertyList>
 														<Property Name="IsFolder" Type="bool" Value="True"/>
 													</PropertyList>
-													<ReferenceList/>
 												</Transition>
 											</Custom>
 										</Reference>
@@ -1374,7 +1362,6 @@
 													<PropertyList>
 														<Property Name="IsFolder" Type="bool" Value="True"/>
 													</PropertyList>
-													<ReferenceList/>
 												</Transition>
 											</Custom>
 										</Reference>
@@ -1422,6 +1409,838 @@
 						</Segment>
 					</ChildrenList>
 				</MusicPlaylistContainer>
+				<MusicSwitchContainer Name="Music_Gameplay" ID="{965F4BF0-94D4-41A5-A3AC-D80C366FDDEE}" ShortID="464518320">
+					<PropertyList>
+						<Property Name="Tempo" Type="Real64" Value="110"/>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Music Audio Bus" ID="{EF5527AA-0361-443C-9E95-9F0746B23648}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+						</Reference>
+						<Reference Name="TransitionRoot">
+							<Custom>
+								<Transition Name="Root" ID="{8BCBDF74-519F-4C08-9C1C-3705326DD5D4}">
+									<PropertyList>
+										<Property Name="IsFolder" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList/>
+									<ChildrenList>
+										<Transition Name="Transition" ID="{E8393806-D3CA-47EB-A701-D7E1DB5BE69F}">
+											<PropertyList>
+												<Property Name="DestinationJumpPositionPreset" Type="int16" Value="1"/>
+												<Property Name="DestinationPlaylistJumpTo" Type="int16" Value="2"/>
+												<Property Name="EnableDestinationFadeIn" Type="bool" Value="True"/>
+												<Property Name="EnableSourceFadeOut" Type="bool" Value="True"/>
+												<Property Name="ExitSourceAt" Type="int16" Value="2"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="DestinationFadeIn">
+													<Custom>
+														<Fade Name="Destination Fade-in" ID="{901F1B77-F812-47BB-8D7E-EAACB2FE65B1}">
+															<PropertyList>
+																<Property Name="FadeTime" Type="Real64" Value="1"/>
+															</PropertyList>
+														</Fade>
+													</Custom>
+												</Reference>
+												<Reference Name="SourceFadeOut">
+													<Custom>
+														<Fade Name="Source Fade-out" ID="{32CDE615-CA6A-47FE-BDCF-2D2538AEE336}">
+															<PropertyList>
+																<Property Name="FadeOffset" Type="Real64" Value="1"/>
+																<Property Name="FadeTime" Type="Real64" Value="1"/>
+																<Property Name="FadeType" Type="int16" Value="1"/>
+															</PropertyList>
+														</Fade>
+													</Custom>
+												</Reference>
+											</ReferenceList>
+										</Transition>
+									</ChildrenList>
+								</Transition>
+							</Custom>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<MusicPlaylistContainer Name="Normal_Music_Loop" ID="{554520AA-55C2-45C2-AE8A-987C328A25FB}" ShortID="989265809">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+								</Reference>
+								<Reference Name="PlaylistRoot">
+									<Custom>
+										<MusicPlaylistItem Name="" ID="{88A15379-1916-405B-9E52-97109B3E9B86}" ShortID="301002639">
+											<PropertyList>
+												<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+												<Property Name="PlayMode" Type="int16" Value="2"/>
+											</PropertyList>
+											<ChildrenList>
+												<MusicPlaylistItem Name="" ID="{C09BE75D-C1E8-443D-8833-31C6EF3B7A41}" ShortID="333744959">
+													<PropertyList>
+														<Property Name="Weight" Type="Real64">
+															<ValueList>
+																<Value>70</Value>
+															</ValueList>
+														</Property>
+													</PropertyList>
+													<ChildrenList>
+														<MusicPlaylistItem Name="" ID="{CCB2355F-1350-4BDB-B6FE-23DE037BAC0F}" ShortID="405484949">
+															<PropertyList>
+																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Segment">
+																	<ObjectRef Name="CoralNeeds_110bpm_Soundscape" ID="{BC7A42C7-D477-473C-B012-828AC567BBAE}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+																</Reference>
+															</ReferenceList>
+														</MusicPlaylistItem>
+														<MusicPlaylistItem Name="" ID="{3B52F20E-F145-4021-9C30-33EFEE44A6A5}" ShortID="1070481235">
+															<PropertyList>
+																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Segment">
+																	<ObjectRef Name="CoralNeeds_110bpm_Hook_1" ID="{E6541873-01A7-4AD6-AA1E-267C031F3B9C}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+																</Reference>
+															</ReferenceList>
+														</MusicPlaylistItem>
+														<MusicPlaylistItem Name="" ID="{BA6FD8E7-667C-4FAE-A1E4-DA75EAB240BB}" ShortID="517881315">
+															<PropertyList>
+																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Segment">
+																	<ObjectRef Name="CoralNeeds_110bpm_Bridge" ID="{E225E27A-C771-480E-9CB1-C93DF7B64C9D}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+																</Reference>
+															</ReferenceList>
+														</MusicPlaylistItem>
+														<MusicPlaylistItem Name="" ID="{1AFA0696-B04A-4188-B265-9D73FB1C7082}" ShortID="990506896">
+															<PropertyList>
+																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Segment">
+																	<ObjectRef Name="CoralNeeds_110bpm_Hook_2" ID="{37E73551-C05F-4E96-B91C-FA899AFB7AA4}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+																</Reference>
+															</ReferenceList>
+														</MusicPlaylistItem>
+													</ChildrenList>
+												</MusicPlaylistItem>
+												<MusicPlaylistItem Name="" ID="{74510F95-28B4-432C-8347-2570F8C0D8E9}" ShortID="597975722">
+													<ChildrenList>
+														<MusicPlaylistItem Name="" ID="{A27A08A6-2030-4DE7-9E9C-C7BAFA747E83}" ShortID="330742387">
+															<PropertyList>
+																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Segment">
+																	<ObjectRef Name="CoralNeeds_110bpm_Melody" ID="{3AB8F30D-C3C3-4A29-B2F0-A0F54E12633B}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+																</Reference>
+															</ReferenceList>
+														</MusicPlaylistItem>
+														<MusicPlaylistItem Name="" ID="{E385A578-7BDB-419F-BEEE-EC45FE2D195C}" ShortID="205145454">
+															<PropertyList>
+																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Segment">
+																	<ObjectRef Name="CoralNeeds_110bpm_Hook_1" ID="{E6541873-01A7-4AD6-AA1E-267C031F3B9C}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+																</Reference>
+															</ReferenceList>
+														</MusicPlaylistItem>
+														<MusicPlaylistItem Name="" ID="{208D553F-C47D-41DE-A676-602CA79270ED}" ShortID="954072160">
+															<PropertyList>
+																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Segment">
+																	<ObjectRef Name="CoralNeeds_110bpm_Bridge" ID="{E225E27A-C771-480E-9CB1-C93DF7B64C9D}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+																</Reference>
+															</ReferenceList>
+														</MusicPlaylistItem>
+														<MusicPlaylistItem Name="" ID="{ADEF848B-432C-47A2-A411-97BB848AA46B}" ShortID="29474599">
+															<PropertyList>
+																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Segment">
+																	<ObjectRef Name="CoralNeeds_110bpm_Hook_2" ID="{37E73551-C05F-4E96-B91C-FA899AFB7AA4}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+																</Reference>
+															</ReferenceList>
+														</MusicPlaylistItem>
+													</ChildrenList>
+												</MusicPlaylistItem>
+												<MusicPlaylistItem Name="" ID="{F11FDA28-7FE5-45DE-B72B-A0E3BA667F86}" ShortID="883711325">
+													<ChildrenList>
+														<MusicPlaylistItem Name="" ID="{98E9468E-649E-4A5D-9FE8-E778C8397002}" ShortID="511924946">
+															<PropertyList>
+																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Segment">
+																	<ObjectRef Name="CoralNeeds_110bpm_Intro" ID="{8DBE1020-8A5A-4916-B4DE-F3CA64D32A48}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+																</Reference>
+															</ReferenceList>
+														</MusicPlaylistItem>
+														<MusicPlaylistItem Name="" ID="{C35B6560-82F8-4E0E-B60E-536113690775}" ShortID="210690571">
+															<PropertyList>
+																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Segment">
+																	<ObjectRef Name="CoralNeeds_110bpm_Soundscape" ID="{BC7A42C7-D477-473C-B012-828AC567BBAE}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+																</Reference>
+															</ReferenceList>
+														</MusicPlaylistItem>
+														<MusicPlaylistItem Name="" ID="{B8AD0F92-6DFD-4A7D-8F37-FAEF651A3D9A}" ShortID="82366400">
+															<PropertyList>
+																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Segment">
+																	<ObjectRef Name="CoralNeeds_110bpm_Hook_2" ID="{37E73551-C05F-4E96-B91C-FA899AFB7AA4}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+																</Reference>
+															</ReferenceList>
+														</MusicPlaylistItem>
+														<MusicPlaylistItem Name="" ID="{E81497C3-B35A-4E08-A1B8-8B669EF8EFAF}" ShortID="258682892">
+															<PropertyList>
+																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Segment">
+																	<ObjectRef Name="CoralNeeds_110bpm_Hook_1" ID="{E6541873-01A7-4AD6-AA1E-267C031F3B9C}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+																</Reference>
+															</ReferenceList>
+														</MusicPlaylistItem>
+														<MusicPlaylistItem Name="" ID="{9AD9E0F4-B5C0-4288-9B9F-D21FC61505C3}" ShortID="187183628">
+															<PropertyList>
+																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Segment">
+																	<ObjectRef Name="CoralNeeds_110bpm_Bridge" ID="{E225E27A-C771-480E-9CB1-C93DF7B64C9D}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+																</Reference>
+															</ReferenceList>
+														</MusicPlaylistItem>
+													</ChildrenList>
+												</MusicPlaylistItem>
+											</ChildrenList>
+										</MusicPlaylistItem>
+									</Custom>
+								</Reference>
+								<Reference Name="TransitionRoot">
+									<Custom>
+										<Transition Name="Root" ID="{864A2F9E-26B2-4597-9148-CA582ABDEFF9}">
+											<PropertyList>
+												<Property Name="IsFolder" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList/>
+											<ChildrenList>
+												<Transition Name="Transition" ID="{0D781B21-F667-4B3F-B88B-9F389A72C8A6}">
+													<PropertyList>
+														<Property Name="DestinationPlaylistJumpTo" Type="int16" Value="3"/>
+													</PropertyList>
+												</Transition>
+											</ChildrenList>
+										</Transition>
+									</Custom>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Segment Name="CoralNeeds_110bpm_Soundscape" ID="{BC7A42C7-D477-473C-B012-828AC567BBAE}" ShortID="159052209">
+									<PropertyList>
+										<Property Name="EndPosition" Type="Real64" Value="39272.7272727273"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Track Name="CoralNeeds_110bpm_Soundscape" ID="{C2941F77-859F-4709-A77F-3697E44BB159}" ShortID="986905000">
+											<ReferenceList>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+												<Reference Name="TransitionRoot">
+													<Custom>
+														<Transition Name="Root" ID="{B5A7A3D1-D2DF-4141-BFD1-0F8377469FD7}">
+															<PropertyList>
+																<Property Name="IsFolder" Type="bool" Value="True"/>
+															</PropertyList>
+															<ReferenceList/>
+														</Transition>
+													</Custom>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="CoralNeeds_110bpm_Soundscape" ID="{F87BB7FD-F16D-4306-9602-000709EEBD14}">
+													<Language>SFX</Language>
+													<AudioFile>CoralNeeds_110bpm_Soundscape.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="689244199"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ObjectLists>
+												<ObjectList Name="Sequences">
+													<TrackSequence Name="" ID="{F7BBA39E-AD32-46BF-8174-112905FB14D2}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<AudioClip Name="CoralNeeds_110bpm_Soundscape" ID="{8CBE11D2-D0ED-4D12-88BC-C95CD457EF14}">
+																	<PropertyList>
+																		<Property Name="EndTrimOffset" Type="Real64" Value="39272.7210884354"/>
+																		<Property Name="FadeInMode" Type="int16" Value="0"/>
+																		<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																	</PropertyList>
+																	<AudioSourceRef Name="CoralNeeds_110bpm_Soundscape" ID="{F87BB7FD-F16D-4306-9602-000709EEBD14}"/>
+																</AudioClip>
+															</ObjectList>
+														</ObjectLists>
+													</TrackSequence>
+												</ObjectList>
+											</ObjectLists>
+										</Track>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Cues">
+											<Cue Name="Entry Cue" ID="{81EE7974-81B7-4642-AD3E-341872BFD7D4}"/>
+											<Cue Name="Exit Cue" ID="{7EF63B7A-40E5-49D4-8FB8-48839E64C619}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="34909.0909090909"/>
+												</PropertyList>
+											</Cue>
+										</ObjectList>
+									</ObjectLists>
+								</Segment>
+								<Segment Name="CoralNeeds_110bpm_Intro" ID="{8DBE1020-8A5A-4916-B4DE-F3CA64D32A48}" ShortID="897717883">
+									<PropertyList>
+										<Property Name="EndPosition" Type="Real64" Value="13090.9090909091"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Track Name="CoralNeeds_110bpm_Intro" ID="{8CE90219-3ED2-4234-9F08-1781F8681E94}" ShortID="828853938">
+											<ReferenceList>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+												<Reference Name="TransitionRoot">
+													<Custom>
+														<Transition Name="Root" ID="{D37B2FAC-3384-4274-AA7C-C8E3C210F4E1}">
+															<PropertyList>
+																<Property Name="IsFolder" Type="bool" Value="True"/>
+															</PropertyList>
+															<ReferenceList/>
+														</Transition>
+													</Custom>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="CoralNeeds_110bpm_Intro" ID="{0F11F5B6-0189-400A-B7A0-88272B76CC4D}">
+													<Language>SFX</Language>
+													<AudioFile>CoralNeeds_110bpm_Intro.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="529622334"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ObjectLists>
+												<ObjectList Name="Sequences">
+													<TrackSequence Name="" ID="{9273270A-EAB5-49F7-B129-9B108DB929DE}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<AudioClip Name="CoralNeeds_110bpm_Intro" ID="{E4AB6162-7A51-4A06-8AB1-FA54E18D6483}">
+																	<PropertyList>
+																		<Property Name="EndTrimOffset" Type="Real64" Value="13090.9070294785"/>
+																		<Property Name="FadeInMode" Type="int16" Value="0"/>
+																		<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																	</PropertyList>
+																	<AudioSourceRef Name="CoralNeeds_110bpm_Intro" ID="{0F11F5B6-0189-400A-B7A0-88272B76CC4D}"/>
+																</AudioClip>
+															</ObjectList>
+														</ObjectLists>
+													</TrackSequence>
+												</ObjectList>
+											</ObjectLists>
+										</Track>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Cues">
+											<Cue Name="Entry Cue" ID="{9E5BD3F0-8D40-4C9B-91A5-DF76FEAB4196}"/>
+											<Cue Name="Exit Cue" ID="{29D4DB25-8CE9-4F30-81CB-8010C37A4932}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="8727.27272727273"/>
+												</PropertyList>
+											</Cue>
+										</ObjectList>
+									</ObjectLists>
+								</Segment>
+								<Segment Name="CoralNeeds_110bpm_Melody" ID="{3AB8F30D-C3C3-4A29-B2F0-A0F54E12633B}" ShortID="783752773">
+									<PropertyList>
+										<Property Name="EndPosition" Type="Real64" Value="21818.1859410431"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Track Name="CoralNeeds_110bpm_Melody" ID="{50ED92B4-A9E6-40ED-8F22-9863D4AEFC98}" ShortID="693980891">
+											<ReferenceList>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+												<Reference Name="TransitionRoot">
+													<Custom>
+														<Transition Name="Root" ID="{E98873AE-D9D2-4BE2-9EC5-D69EB074CF98}">
+															<PropertyList>
+																<Property Name="IsFolder" Type="bool" Value="True"/>
+															</PropertyList>
+															<ReferenceList/>
+														</Transition>
+													</Custom>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="CoralNeeds_110bpm_Melody" ID="{76D72922-B31A-463C-8964-27B3F21566F0}">
+													<Language>SFX</Language>
+													<AudioFile>CoralNeeds_110bpm_Melody.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="406739129"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ObjectLists>
+												<ObjectList Name="Sequences">
+													<TrackSequence Name="" ID="{DE742C0A-8AA8-4613-B193-03D33F51F9FB}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<AudioClip Name="CoralNeeds_110bpm_Melody" ID="{7C276996-DCB3-4B01-BF42-E1CEA5A20495}">
+																	<PropertyList>
+																		<Property Name="EndTrimOffset" Type="Real64" Value="21818.1859410431"/>
+																		<Property Name="FadeInMode" Type="int16" Value="0"/>
+																		<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																	</PropertyList>
+																	<AudioSourceRef Name="CoralNeeds_110bpm_Melody" ID="{76D72922-B31A-463C-8964-27B3F21566F0}"/>
+																</AudioClip>
+															</ObjectList>
+														</ObjectLists>
+													</TrackSequence>
+												</ObjectList>
+											</ObjectLists>
+										</Track>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Cues">
+											<Cue Name="Entry Cue" ID="{A83FB274-8BBD-48F3-BA58-C06A6E9F815F}"/>
+											<Cue Name="Exit Cue" ID="{4CC2D4F0-0210-4289-9E5D-628DBED4246D}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="17454.5454545455"/>
+												</PropertyList>
+											</Cue>
+										</ObjectList>
+									</ObjectLists>
+								</Segment>
+								<Segment Name="CoralNeeds_110bpm_Hook_1" ID="{E6541873-01A7-4AD6-AA1E-267C031F3B9C}" ShortID="162155932">
+									<PropertyList>
+										<Property Name="EndPosition" Type="Real64" Value="21818.1859410431"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Track Name="CoralNeeds_110bpm_Hook_1" ID="{5332E766-51C2-4302-87BE-8D896E788D37}" ShortID="192340007">
+											<ReferenceList>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+												<Reference Name="TransitionRoot">
+													<Custom>
+														<Transition Name="Root" ID="{9D653C37-3868-40ED-87A2-320EC4233333}">
+															<PropertyList>
+																<Property Name="IsFolder" Type="bool" Value="True"/>
+															</PropertyList>
+															<ReferenceList/>
+														</Transition>
+													</Custom>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="CoralNeeds_110bpm_Hook_1" ID="{0C5BDF70-3156-4BA7-8273-E3317F33BBB2}">
+													<Language>SFX</Language>
+													<AudioFile>CoralNeeds_110bpm_Hook_1.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="677961960"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ObjectLists>
+												<ObjectList Name="Sequences">
+													<TrackSequence Name="" ID="{DD749120-028F-4852-90D0-DC822992D06E}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<AudioClip Name="CoralNeeds_110bpm_Hook_1" ID="{F0D5DB21-6EA5-49B1-BB7E-CB5A4FD41B37}">
+																	<PropertyList>
+																		<Property Name="EndTrimOffset" Type="Real64" Value="21818.1859410431"/>
+																		<Property Name="FadeInMode" Type="int16" Value="0"/>
+																		<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																	</PropertyList>
+																	<AudioSourceRef Name="CoralNeeds_110bpm_Hook_1" ID="{0C5BDF70-3156-4BA7-8273-E3317F33BBB2}"/>
+																</AudioClip>
+															</ObjectList>
+														</ObjectLists>
+													</TrackSequence>
+												</ObjectList>
+											</ObjectLists>
+										</Track>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Cues">
+											<Cue Name="Entry Cue" ID="{23D24B63-75E6-4DDA-8341-1C29E466F743}"/>
+											<Cue Name="Exit Cue" ID="{022E9C3C-230A-4A58-A5FF-46E9BE5C0415}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="17454.5454545455"/>
+												</PropertyList>
+											</Cue>
+										</ObjectList>
+									</ObjectLists>
+								</Segment>
+								<Segment Name="CoralNeeds_110bpm_Hook_2" ID="{37E73551-C05F-4E96-B91C-FA899AFB7AA4}" ShortID="933508780">
+									<PropertyList>
+										<Property Name="EndPosition" Type="Real64" Value="21818.1859410431"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Track Name="CoralNeeds_110bpm_Hook_2" ID="{E4D40D2A-419C-47CD-BC2F-DAA3B7E9AE46}" ShortID="820746870">
+											<ReferenceList>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+												<Reference Name="TransitionRoot">
+													<Custom>
+														<Transition Name="Root" ID="{F9AF52ED-86CC-4AF5-90ED-8A6F5A3086FF}">
+															<PropertyList>
+																<Property Name="IsFolder" Type="bool" Value="True"/>
+															</PropertyList>
+															<ReferenceList/>
+														</Transition>
+													</Custom>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="CoralNeeds_110bpm_Hook_2" ID="{8380E240-B93E-4BA9-B9A9-30208F15021E}">
+													<Language>SFX</Language>
+													<AudioFile>CoralNeeds_110bpm_Hook_2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="475436475"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ObjectLists>
+												<ObjectList Name="Sequences">
+													<TrackSequence Name="" ID="{CE4AE117-737A-4F49-B648-DC7D4C4F794C}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<AudioClip Name="CoralNeeds_110bpm_Hook_2" ID="{D96DED82-AB75-478C-B388-9845A12F1D2B}">
+																	<PropertyList>
+																		<Property Name="EndTrimOffset" Type="Real64" Value="21818.1859410431"/>
+																		<Property Name="FadeInMode" Type="int16" Value="0"/>
+																		<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																	</PropertyList>
+																	<AudioSourceRef Name="CoralNeeds_110bpm_Hook_2" ID="{8380E240-B93E-4BA9-B9A9-30208F15021E}"/>
+																</AudioClip>
+															</ObjectList>
+														</ObjectLists>
+													</TrackSequence>
+												</ObjectList>
+											</ObjectLists>
+										</Track>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Cues">
+											<Cue Name="Entry Cue" ID="{07B2050B-8F1D-415F-86FA-5EB2EB421216}"/>
+											<Cue Name="Exit Cue" ID="{FA14E609-E495-4754-BCF6-9069ADF51398}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="17454.5454545455"/>
+												</PropertyList>
+											</Cue>
+										</ObjectList>
+									</ObjectLists>
+								</Segment>
+								<Segment Name="CoralNeeds_110bpm_Bridge" ID="{E225E27A-C771-480E-9CB1-C93DF7B64C9D}" ShortID="857133961">
+									<PropertyList>
+										<Property Name="EndPosition" Type="Real64" Value="21818.1859410431"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Track Name="CoralNeeds_110bpm_Bridge" ID="{FA9245AA-3313-4838-9ED9-B3FBB6EE0B6B}" ShortID="443786575">
+											<ReferenceList>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+												<Reference Name="TransitionRoot">
+													<Custom>
+														<Transition Name="Root" ID="{B6308F0C-F5B0-41B9-94E9-5674DCD1E5ED}">
+															<PropertyList>
+																<Property Name="IsFolder" Type="bool" Value="True"/>
+															</PropertyList>
+															<ReferenceList/>
+														</Transition>
+													</Custom>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="CoralNeeds_110bpm_Bridge" ID="{EC46C953-E504-4CE4-8724-55255668C9AC}">
+													<Language>SFX</Language>
+													<AudioFile>CoralNeeds_110bpm_Bridge.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="409569089"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ObjectLists>
+												<ObjectList Name="Sequences">
+													<TrackSequence Name="" ID="{C85DCD07-5C7C-4C04-8C97-13509D416B6C}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<AudioClip Name="CoralNeeds_110bpm_Bridge" ID="{C6A747D5-680D-4F28-A916-AC73B9D7E276}">
+																	<PropertyList>
+																		<Property Name="EndTrimOffset" Type="Real64" Value="21818.1859410431"/>
+																		<Property Name="FadeInMode" Type="int16" Value="0"/>
+																		<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																	</PropertyList>
+																	<AudioSourceRef Name="CoralNeeds_110bpm_Bridge" ID="{EC46C953-E504-4CE4-8724-55255668C9AC}"/>
+																</AudioClip>
+															</ObjectList>
+														</ObjectLists>
+													</TrackSequence>
+												</ObjectList>
+											</ObjectLists>
+										</Track>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Cues">
+											<Cue Name="Entry Cue" ID="{F5C8DCFF-26CD-4A37-8783-BC8732FF1581}"/>
+											<Cue Name="Exit Cue" ID="{0E72886B-B74F-4162-9933-526FCBF4A2FA}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="17454.5454545455"/>
+												</PropertyList>
+											</Cue>
+										</ObjectList>
+									</ObjectLists>
+								</Segment>
+							</ChildrenList>
+						</MusicPlaylistContainer>
+						<MusicPlaylistContainer Name="Octopus_Loop" ID="{0DC3975F-C111-4F75-B781-815CA3400B04}" ShortID="808292618">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+								</Reference>
+								<Reference Name="PlaylistRoot">
+									<Custom>
+										<MusicPlaylistItem Name="" ID="{BA3DBB7F-D89C-4F6C-82DA-2C23254064C1}" ShortID="327447976">
+											<ChildrenList>
+												<MusicPlaylistItem Name="" ID="{6B1922A4-58D3-4409-AD67-71B22FC7445C}" ShortID="913192988">
+													<PropertyList>
+														<Property Name="LoopCount" Type="int16" Value="0"/>
+														<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="Segment">
+															<ObjectRef Name="CoralNeeds_110bpm_Octopus" ID="{AED5A3D5-32B3-4CBD-89A8-FFC0D59DCDDA}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+														</Reference>
+													</ReferenceList>
+												</MusicPlaylistItem>
+											</ChildrenList>
+										</MusicPlaylistItem>
+									</Custom>
+								</Reference>
+								<Reference Name="TransitionRoot">
+									<Custom>
+										<Transition Name="Root" ID="{3DEC5A1C-A66B-4205-9EDC-4866C3DDCEFB}">
+											<PropertyList>
+												<Property Name="IsFolder" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList/>
+											<ChildrenList>
+												<Transition Name="Transition" ID="{053A09E6-0C3B-498A-B0FC-0C4ADFAD38E8}"/>
+											</ChildrenList>
+										</Transition>
+									</Custom>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Segment Name="CoralNeeds_110bpm_Octopus" ID="{AED5A3D5-32B3-4CBD-89A8-FFC0D59DCDDA}" ShortID="927806779">
+									<PropertyList>
+										<Property Name="EndPosition" Type="Real64" Value="39272.7210884354"/>
+										<Property Name="Tempo" Type="Real64" Value="110"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Track Name="CoralNeeds_110bpm_Octopus" ID="{63F07271-4FD6-462A-9AAB-32A85B9909EE}" ShortID="670303462">
+											<ReferenceList>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+												</Reference>
+												<Reference Name="TransitionRoot">
+													<Custom>
+														<Transition Name="Root" ID="{51131CBC-94BE-466B-9F2E-15942246860D}">
+															<PropertyList>
+																<Property Name="IsFolder" Type="bool" Value="True"/>
+															</PropertyList>
+															<ReferenceList/>
+														</Transition>
+													</Custom>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="CoralNeeds_110bpm_Octopus" ID="{81E49FBB-36A5-46A1-B370-8B09ED3A0601}">
+													<Language>SFX</Language>
+													<AudioFile>CoralNeeds_110bpm_Octopus.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="448309907"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ObjectLists>
+												<ObjectList Name="Sequences">
+													<TrackSequence Name="" ID="{3D638690-27EF-415F-A61B-8CE54A03F83A}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<AudioClip Name="CoralNeeds_110bpm_Octopus" ID="{F6BB0C33-B8C5-417E-BA13-AC311507DB8F}">
+																	<PropertyList>
+																		<Property Name="EndTrimOffset" Type="Real64" Value="39272.7210884354"/>
+																		<Property Name="FadeInMode" Type="int16" Value="0"/>
+																		<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																	</PropertyList>
+																	<AudioSourceRef Name="CoralNeeds_110bpm_Octopus" ID="{81E49FBB-36A5-46A1-B370-8B09ED3A0601}"/>
+																</AudioClip>
+															</ObjectList>
+														</ObjectLists>
+													</TrackSequence>
+												</ObjectList>
+											</ObjectLists>
+										</Track>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Cues">
+											<Cue Name="Entry Cue" ID="{B0883931-91AD-4CBA-AE21-93ABFF8C5961}"/>
+											<Cue Name="Exit Cue" ID="{702344FE-D358-4AFB-8D9C-FAA04D5C27FA}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="34909.0909090909"/>
+												</PropertyList>
+											</Cue>
+										</ObjectList>
+									</ObjectLists>
+								</Segment>
+							</ChildrenList>
+						</MusicPlaylistContainer>
+					</ChildrenList>
+					<ObjectLists>
+						<ObjectList Name="Arguments">
+							<PluginInnerObject Name="" ID="{1FB44D1F-3956-4A69-8045-49E136A586F4}" PluginName="MusicArgumentsSlot" CompanyID="0" PluginID="89">
+								<ReferenceList>
+									<Reference Name="Argument">
+										<ObjectRef Name="Music_State" ID="{9C0B8DD6-34D4-4085-9962-58DB489F6F7E}" WorkUnitID="{82786770-41F9-478E-9B76-BEC63286AE92}"/>
+									</Reference>
+								</ReferenceList>
+							</PluginInnerObject>
+						</ObjectList>
+						<ObjectList Name="Entries">
+							<MultiSwitchEntry Name="" ID="{DF4F44A0-360D-4928-B468-64B981B7D925}">
+								<ReferenceList>
+									<Reference Name="AudioNode">
+										<ObjectRef Name="Normal_Music_Loop" ID="{554520AA-55C2-45C2-AE8A-987C328A25FB}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+									</Reference>
+								</ReferenceList>
+								<ObjectLists>
+									<ObjectList Name="EntryPath">
+										<PluginInnerObject Name="" ID="{C20902B9-4009-4F7A-A033-77F8BA3C57F5}" PluginName="EntryPathSlot" CompanyID="0" PluginID="88">
+											<ReferenceList>
+												<Reference Name="EntryPathObject">
+													<ObjectRef Name="Normal_Music" ID="{33D598C0-6F0E-4DF3-9771-95CC4B8C90BB}" WorkUnitID="{82786770-41F9-478E-9B76-BEC63286AE92}"/>
+												</Reference>
+											</ReferenceList>
+										</PluginInnerObject>
+									</ObjectList>
+								</ObjectLists>
+							</MultiSwitchEntry>
+							<MultiSwitchEntry Name="" ID="{30795E18-0CED-49C1-BFFC-F456F9605AA1}">
+								<ReferenceList>
+									<Reference Name="AudioNode">
+										<ObjectRef Name="Octopus_Loop" ID="{0DC3975F-C111-4F75-B781-815CA3400B04}" WorkUnitID="{2F73FBD2-1C73-41C3-9C77-7FC79BE2B567}"/>
+									</Reference>
+								</ReferenceList>
+								<ObjectLists>
+									<ObjectList Name="EntryPath">
+										<PluginInnerObject Name="" ID="{2008B6C7-E6F2-4E6A-BE03-95AA63D3F8CB}" PluginName="EntryPathSlot" CompanyID="0" PluginID="88">
+											<ReferenceList>
+												<Reference Name="EntryPathObject">
+													<ObjectRef Name="Octopus_Music" ID="{0EAC944C-350E-405D-9F47-0829440DA77B}" WorkUnitID="{82786770-41F9-478E-9B76-BEC63286AE92}"/>
+												</Reference>
+											</ReferenceList>
+										</PluginInnerObject>
+									</ObjectList>
+								</ObjectLists>
+							</MultiSwitchEntry>
+						</ObjectList>
+					</ObjectLists>
+				</MusicSwitchContainer>
 			</ChildrenList>
 		</WorkUnit>
 	</Containers>

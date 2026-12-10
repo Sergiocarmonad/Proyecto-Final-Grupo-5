@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{82786770-41F9-478E-9B76-BEC63286AE92}" SchemaVersion="139">
 	<States>
-		<WorkUnit Name="Default Work Unit" ID="{82786770-41F9-478E-9B76-BEC63286AE92}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{82786770-41F9-478E-9B76-BEC63286AE92}" PersistMode="Standalone">
+			<ChildrenList>
+				<StateGroup Name="Music_State" ID="{9C0B8DD6-34D4-4085-9962-58DB489F6F7E}">
+					<ChildrenList>
+						<State Name="None" ID="{4E00D257-30E1-433C-90CC-FD34733F2D82}"/>
+						<State Name="Normal_Music" ID="{33D598C0-6F0E-4DF3-9771-95CC4B8C90BB}"/>
+						<State Name="Octopus_Music" ID="{0EAC944C-350E-405D-9F47-0829440DA77B}"/>
+					</ChildrenList>
+				</StateGroup>
+			</ChildrenList>
+		</WorkUnit>
 	</States>
 </WwiseDocument>

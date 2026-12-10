@@ -62,4 +62,19 @@ public class AudioManager : MonoBehaviour
     {
         AkUnitySoundEngine.PostEvent("Stop_Spray", gameObject);
     }
+
+    public void PlayGameplayMusic()
+    {
+        AkUnitySoundEngine.PostEvent("Music_Gameplay", gameObject);
+    }
+
+    public void PlayNormalMusicLoop()
+    {
+        AkUnitySoundEngine.SetState("Music_State", "Normal_Music");
+    }
+
+    public void PlayOctopusMusicLoop()
+    {
+        AkUnitySoundEngine.SetState("Music_State", "Octopus_Music");
+    }
 }
