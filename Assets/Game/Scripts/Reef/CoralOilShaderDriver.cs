@@ -4,6 +4,7 @@ namespace Game.Reef
 {
     /// <summary>
     /// Feeds CoralZone dirtiness and combined vertical bounds into all child coral renderers via MaterialPropertyBlock.
+    /// The visible oil amount is delayed and smoothed so it syncs with falling oil particles.
     /// </summary>
     public sealed class CoralOilShaderDriver : MonoBehaviour
     {
@@ -16,12 +17,20 @@ namespace Game.Reef
         [SerializeField] private string _boundsMinYProperty = "_CoralBoundsMinY";
         [SerializeField] private string _boundsMaxYProperty = "_CoralBoundsMaxY";
 
+        [Header("Visual Timing")]
+        [SerializeField, Min(0f)] private float _revealDelay = 0.7f;
+        [SerializeField, Min(0.01f)] private float _riseSpeed = 0.6f;
+
         private MaterialPropertyBlock _propertyBlock;
         private int _oilAmountId;
         private int _boundsMinYId;
         private int _boundsMaxYId;
         private float _boundsMinY;
         private float _boundsMaxY;
+
+        private float _targetAmount;
+        private float _shownAmount;
+        private float _delayTimer;
 
         private void Awake()
         {
@@ -48,9 +57,13 @@ namespace Game.Reef
             }
 
             _coralZone.DirtinessChanged += HandleDirtinessChanged;
-            _coralZone.CoralDirtyingStarted += HandleZoneStateEvent;
-            _coralZone.Cleaned += HandleZoneStateEvent;
-            ApplyOilAmount(_coralZone.IsClean ? 0f : _coralZone.Dirtiness);
+            _coralZone.CoralDirtyingStarted += HandleDirtyingStarted;
+            _coralZone.Cleaned += HandleCleaned;
+
+            _targetAmount = _coralZone.IsClean ? 0f : Mathf.Clamp01(_coralZone.Dirtiness);
+            _shownAmount = _targetAmount;
+            _delayTimer = 0f;
+            ApplyOilAmount(_shownAmount);
         }
 
         private void OnDisable()
@@ -61,23 +74,54 @@ namespace Game.Reef
             }
 
             _coralZone.DirtinessChanged -= HandleDirtinessChanged;
-            _coralZone.CoralDirtyingStarted -= HandleZoneStateEvent;
-            _coralZone.Cleaned -= HandleZoneStateEvent;
+            _coralZone.CoralDirtyingStarted -= HandleDirtyingStarted;
+            _coralZone.Cleaned -= HandleCleaned;
         }
 
-        private void HandleDirtinessChanged(float dirtiness)
+        private void Update()
         {
-            ApplyOilAmount(_coralZone != null && _coralZone.IsClean ? 0f : dirtiness);
-        }
-
-        private void HandleZoneStateEvent(CoralZone _)
-        {
-            if (_coralZone == null)
+            if (Mathf.Approximately(_shownAmount, _targetAmount))
             {
                 return;
             }
 
-            ApplyOilAmount(_coralZone.IsClean ? 0f : _coralZone.Dirtiness);
+            if (_targetAmount < _shownAmount)
+            {
+                // Cleaning: remove the oil immediately, no smoothing.
+                _shownAmount = _targetAmount;
+                ApplyOilAmount(_shownAmount);
+                return;
+            }
+
+            if (_delayTimer > 0f)
+            {
+                _delayTimer -= Time.deltaTime;
+                return;
+            }
+
+            _shownAmount = Mathf.MoveTowards(_shownAmount, _targetAmount, _riseSpeed * Time.deltaTime);
+            ApplyOilAmount(_shownAmount);
+        }
+
+        private void HandleDirtinessChanged(float dirtiness)
+        {
+            _targetAmount = _coralZone != null && _coralZone.IsClean ? 0f : Mathf.Clamp01(dirtiness);
+        }
+
+        private void HandleDirtyingStarted(CoralZone _)
+        {
+            // Wait for the drops to arrive before the coral starts getting dark.
+            _delayTimer = _revealDelay;
+            _targetAmount = _coralZone != null ? Mathf.Clamp01(_coralZone.Dirtiness) : 0f;
+        }
+
+        private void HandleCleaned(CoralZone _)
+        {
+            // When cleaned, the oil disappears immediately.
+            _targetAmount = 0f;
+            _shownAmount = 0f;
+            _delayTimer = 0f;
+            ApplyOilAmount(0f);
         }
 
         private void ApplyOilAmount(float normalizedAmount)
