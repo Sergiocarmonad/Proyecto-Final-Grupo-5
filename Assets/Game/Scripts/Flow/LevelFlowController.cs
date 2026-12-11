@@ -160,7 +160,8 @@ namespace Game.Flow
             _reefHealth.Depleted -= HandleReefDepleted;
             audioManager.PlayGameplayMusic();
             audioManager.SetNormalMusicState();
-
+            audioManager.PlayHeartbeat();
+            AudioManager.Instance.RefreshHealthReference();
             CurrentLevel = targetConfig;
             Duration = targetConfig.DurationSeconds;
             RemainingTime = Duration;
@@ -241,6 +242,8 @@ namespace Game.Flow
 
         private void ReloadGameplayScene()
         {
+            AudioManager.Instance.RefreshHealthReference();
+            audioManager.StopHeartbeat();
             audioManager.StopGameplayMusic();
             if (!string.IsNullOrWhiteSpace(_gameplaySceneName) && Application.CanStreamedLevelBeLoaded(_gameplaySceneName))
             {
@@ -316,12 +319,14 @@ namespace Game.Flow
 
             if (outcome == LevelOutcome.Won)
             {
+                audioManager.StopHeartbeat();
                 LevelResult result = BuildLevelResult();
                 LevelWon?.Invoke(CurrentLevel);
                 VictorySequenceStarted?.Invoke(result);
             }
             else if (outcome == LevelOutcome.Lost)
             {
+                audioManager.StopHeartbeat();
                 LevelLost?.Invoke(CurrentLevel);
             }
         }

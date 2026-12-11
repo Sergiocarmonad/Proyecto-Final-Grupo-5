@@ -2466,6 +2466,49 @@
 								</ObjectLists>
 							</MultiSwitchEntry>
 						</ObjectList>
+						<ObjectList Name="RTPC">
+							<RTPC Name="" ID="{8FC9AE6A-E245-474B-8E5D-4E78A0DAC733}" ShortID="180026345">
+								<PropertyList>
+									<Property Name="PropertyName" Type="string" Value="Highpass"/>
+								</PropertyList>
+								<ReferenceList>
+									<Reference Name="ControlInput">
+										<ObjectRef Name="HealthPercentage" ID="{D3753DCA-E345-45E2-B4E2-1777FEB90676}" WorkUnitID="{A3A50CF7-267D-4D3E-A64E-630706389C99}"/>
+									</Reference>
+									<Reference Name="Curve">
+										<Custom>
+											<Curve Name="" ID="{C2D607C4-AD94-43D5-A41C-D61149C96545}">
+												<PropertyList>
+													<Property Name="Flags" Type="int32" Value="65537"/>
+												</PropertyList>
+												<PointList>
+													<Point>
+														<XPos>0</XPos>
+														<YPos>50</YPos>
+														<Flags>5</Flags>
+													</Point>
+													<Point>
+														<XPos>45</XPos>
+														<YPos>30</YPos>
+														<Flags>0</Flags>
+													</Point>
+													<Point>
+														<XPos>59.9164926931106</XPos>
+														<YPos>0</YPos>
+														<Flags>0</Flags>
+													</Point>
+													<Point>
+														<XPos>100</XPos>
+														<YPos>0</YPos>
+														<Flags>37</Flags>
+													</Point>
+												</PointList>
+											</Curve>
+										</Custom>
+									</Reference>
+								</ReferenceList>
+							</RTPC>
+						</ObjectList>
 					</ObjectLists>
 				</MusicSwitchContainer>
 				<Sound Name="Heartbeat 70bpm" ID="{46199FFE-8756-4EA2-9F94-C929C93365F7}" ShortID="139538812">
@@ -2477,7 +2520,7 @@
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{CD3EB1A5-79F1-4964-9CAD-B6CB7A08C1B5}"/>
 						</Reference>
 						<Reference Name="OutputBus">
-							<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
+							<ObjectRef Name="SFX Audio Bus" ID="{B7503890-1E05-49A6-9B7E-E9766971B93F}" WorkUnitID="{D3406D2D-5282-4F9F-90A0-D3008B7F5B2F}"/>
 						</Reference>
 					</ReferenceList>
 					<ChildrenList>

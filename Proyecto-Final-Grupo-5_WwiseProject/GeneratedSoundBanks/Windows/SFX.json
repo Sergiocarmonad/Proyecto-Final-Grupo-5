@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{3129DA5E-B8DE-4455-9A5E-3F5A3D602E05}",
     "Language": "SFX",
-    "Hash": "{19DD5EDC-65BE-17DD-F2AB-3E21EB1C99AE}",
+    "Hash": "{9B5971DA-3742-B5CE-4DAC-337C30B4A82D}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SFX",
     "ShortName": "SFX",
     "Path": "SFX.bnk",
@@ -174,6 +174,14 @@
       "Location": "Memory",
       "ShortName": "Trident Movement #5.wav",
       "CachePath": "3F/{3FE4C8F2-9A1D-02EF-9B17-F0816AAB033D}.wem"
+     },
+     {
+      "Id": "531373857",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Heartbeat 70bpm.wav",
+      "CachePath": "BF/{BFD4B1A5-EB28-4B19-8E01-C713A90368E8}.wem"
      },
      {
       "Id": "689545168",
@@ -660,6 +668,19 @@
       }
      },
      {
+      "Id": "3765695918",
+      "Name": "Play_Heartbeat",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Heartbeat",
+      "GUID": "{D6B73D8A-EE12-448D-9220-9F6174A3C4ED}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "531373857"
+       }
+      ]
+     },
+     {
       "Id": "1580464077",
       "Name": "Play_Spray",
       "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Play_Spray",
@@ -745,6 +766,17 @@
       ]
      },
      {
+      "Id": "3319673256",
+      "Name": "Stop_HeartBeat",
+      "ObjectPath": "\\Events\\Default Work Unit\\Stop_HeartBeat",
+      "GUID": "{D6E1346F-866B-40B7-89C2-7B9118B71094}",
+      "MaxAttenuation": "0",
+      "MaxAttenuationType": "Finite",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0"
+     },
+     {
       "Id": "3285640383",
       "Name": "Stop_Spray",
       "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Stop_Spray",
@@ -775,11 +807,11 @@
       "GUID": "{D3753DCA-E345-45E2-B4E2-1777FEB90676}",
       "Min": "0",
       "Max": "100",
-      "DefaultValue": "0"
+      "DefaultValue": "100"
      }
     ]
    }
   ],
-  "FileHash": "{6BC8B569-8F0E-B88E-9E7C-0E503F2FA232}"
+  "FileHash": "{6D8E0A64-B3B4-D5A2-B017-91CD38980A02}"
  }
 }

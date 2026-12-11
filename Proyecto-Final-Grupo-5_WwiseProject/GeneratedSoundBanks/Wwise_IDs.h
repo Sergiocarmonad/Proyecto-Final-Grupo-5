@@ -27,11 +27,13 @@ namespace AK
         static const AkUniqueID OCTOPUS_IN_OUT = 4224949179U;
         static const AkUniqueID OCTOPUS_MOVEMENT = 3156731860U;
         static const AkUniqueID PLAY_GAMEPLAY_MUSIC = 1231987938U;
+        static const AkUniqueID PLAY_HEARTBEAT = 3765695918U;
         static const AkUniqueID PLAY_SPRAY = 1580464077U;
         static const AkUniqueID PLAY_TESTSOUND = 2752533807U;
         static const AkUniqueID PLAY_TRIDENT_MOVEMENT = 1100536326U;
         static const AkUniqueID START_SOUND = 462333423U;
         static const AkUniqueID STOP_GAMEPLAY_MUSIC = 3536547992U;
+        static const AkUniqueID STOP_HEARTBEAT = 3319673256U;
         static const AkUniqueID STOP_MENU_MUSIC = 3945748993U;
         static const AkUniqueID STOP_SPRAY = 3285640383U;
     } // namespace EVENTS

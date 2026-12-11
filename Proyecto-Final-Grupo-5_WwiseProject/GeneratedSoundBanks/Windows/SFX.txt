@@ -14,7 +14,9 @@ Event	ID	Name			Wwise Object Path	Notes
 	3156731860	Octopus_Movement			\Default Work Unit\Octopus_Movement	
 	3262784140	Fish_Impact			\Default Work Unit\Player SFX\Fish_Impact	
 	3285640383	Stop_Spray			\Default Work Unit\Player SFX\Stop_Spray	
+	3319673256	Stop_HeartBeat			\Default Work Unit\Stop_HeartBeat	
 	3739684725	Fish_Movement			\Default Work Unit\Fish_Movement	
+	3765695918	Play_Heartbeat			\Default Work Unit\Play_Heartbeat	
 	4224949179	Octopus_In_Out			\Default Work Unit\Octopus_In_Out	
 
 Game Parameter	ID	Name			Wwise Object Path	Notes
@@ -55,6 +57,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	460355871	Ocean Ambience Loop	.cache\74\{744620AC-10C8-4152-8E96-EAAA3DDA4A54}.wem		\Containers\Default Work Unit\SFX\Ocean Ambience Loop		20563344
 	472012393	No Ammo	.cache\F6\{F67F5176-8D73-6327-6D90-9570199ED943}.wem		\Containers\Default Work Unit\SFX\Player SFX\No Ammo		84408
 	523428195	Trident Movement #5	.cache\3F\{3FE4C8F2-9A1D-02EF-9B17-F0816AAB033D}.wem		\Containers\Default Work Unit\SFX\Player SFX\Trident Movement\Trident Movement #5		63932
+	531373857	Heartbeat 70bpm	.cache\BF\{BFD4B1A5-EB28-4B19-8E01-C713A90368E8}.wem		\Containers\Default Work Unit\Heartbeat 70bpm		302544
 	689545168	Fish Movement_02	.cache\E1\{E1E813EE-350E-356B-EFBC-2EB6ED874E92}.wem		\Containers\Default Work Unit\SFX\Fish Movement Container\Fish Movement_02		86162
 	709647341	Movement Long 2	.cache\7F\{7FAF0DD7-A621-5543-252F-A5BE9085B0F7}.wem		\Containers\Default Work Unit\SFX\Octopus In-Out\Movement Long 2		886928
 	738823725	Spray Loop	.cache\37\{37B085EC-5B19-696A-546D-98256773C67B}.wem		\Containers\Default Work Unit\SFX\Player SFX\Spray Sequence\Spray Loop		869952

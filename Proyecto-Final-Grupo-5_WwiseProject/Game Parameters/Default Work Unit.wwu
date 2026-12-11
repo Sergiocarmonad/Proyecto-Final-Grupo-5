@@ -15,7 +15,7 @@
 				</GameParameter>
 				<GameParameter Name="HealthPercentage" ID="{D3753DCA-E345-45E2-B4E2-1777FEB90676}">
 					<PropertyList>
-						<Property Name="InitialValue" Type="Real64" Value="0"/>
+						<Property Name="InitialValue" Type="Real64" Value="100"/>
 					</PropertyList>
 				</GameParameter>
 			</ChildrenList>
