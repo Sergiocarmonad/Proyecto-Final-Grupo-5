@@ -244,7 +244,7 @@ public static class GameLanguage
 
         // Creditos
         { "Narrative & UI Art", "Narrativa y arte de UI" },
-        { "UI Programming & GDD", "Programación de UI y GDD" },
+        { "UI Design & Programming, GDD", "Diseño y programación de UI y GDD" },
         { "Programming & VFX", "Programación y VFX" },
         { "Level Design", "Diseño de niveles" },
         { "Sound, PM & DevOps", "Sonido, PM y DevOps" },

@@ -63157,7 +63157,7 @@ MonoBehaviour:
   _autoStartOnStart: 0
   _gameplaySceneName: gameplay
   _menuSceneName: menu
-  _debugStartLevel: 3
+  _debugStartLevel: 0
 --- !u!1 &1784065139
 GameObject:
   m_ObjectHideFlags: 0

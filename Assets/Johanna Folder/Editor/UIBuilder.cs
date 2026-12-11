@@ -887,15 +887,15 @@ public static class UIBuilder
         Pic(s, "Panel", "credits_panel", F(400, 231, 1120, 700.28f));
         var rows = new (string name, string role, float y)[]
         {
-            ("Eli", "Narrative & UI Art", 337), ("Johanna", "UI Programming & GDD", 428.2f), ("Julian", "Programming & VFX", 519.4f),
+            ("Eli", "Narrative & UI Art", 337), ("Johanna", "UI Design & Programming, GDD", 428.2f), ("Julian", "Programming & VFX", 519.4f),
             ("Luis", "Level Design", 610.6f), ("Sergio", "Sound, PM & DevOps", 701.8f)
         };
         foreach (var r in rows)
         {
             var row = NewRT("Row_" + r.name, s); var fr = F(490, r.y, 940, 75.2f); Place(row, SCREEN, fr, C, C);
             Img("Bar", row, fr, fr, "credits_row", C, C);
-            Txt("Name", row, fr, F(600, r.y + 12, 300, 50), r.name, titan, matBlue, 44, TextAlignmentOptions.MidlineLeft, C, C);
-            Txt("Role", row, fr, F(865, r.y + 17, 400, 39), r.role, fredoka, matFredoka, 32, TextAlignmentOptions.MidlineRight, C, C);
+            Txt("Name", row, fr, F(583, r.y + 12, 300, 50), r.name, titan, matBlue, 44, TextAlignmentOptions.MidlineLeft, C, C);
+            Txt("Role", row, fr, F(777, r.y + 17, 500, 39), r.role, fredoka, matFredoka, 30, TextAlignmentOptions.MidlineRight, C, C);
         }
         Pic(s, "Plate_Credits", "credits_plate", F(713.14f, 173.29f, 493.71f, 125.3f));
         RoundButton(s, "Button_Close", "btn_close", F(1438, 249, 96, 87.27f));
