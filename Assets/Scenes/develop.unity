@@ -38384,6 +38384,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7690943958711803520, guid: b170f21a12ceacd4d8524cb31aedcf0b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 60.05005
+      objectReference: {fileID: 0}
     - target: {fileID: 7767198958364035902, guid: b170f21a12ceacd4d8524cb31aedcf0b, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -63153,7 +63157,7 @@ MonoBehaviour:
   _autoStartOnStart: 0
   _gameplaySceneName: gameplay
   _menuSceneName: menu
-  _debugStartLevel: 3
+  _debugStartLevel: 0
 --- !u!1 &1784065139
 GameObject:
   m_ObjectHideFlags: 0
