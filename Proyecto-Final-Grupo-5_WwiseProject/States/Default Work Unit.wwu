@@ -5,6 +5,7 @@
 			<ChildrenList>
 				<StateGroup Name="Music_State" ID="{9C0B8DD6-34D4-4085-9962-58DB489F6F7E}">
 					<ChildrenList>
+						<State Name="None" ID="{6A07C337-85CD-49CF-8417-271F1EAB4847}"/>
 						<State Name="Normal_Music" ID="{33D598C0-6F0E-4DF3-9771-95CC4B8C90BB}"/>
 						<State Name="Octopus_Music" ID="{0EAC944C-350E-405D-9F47-0829440DA77B}"/>
 					</ChildrenList>

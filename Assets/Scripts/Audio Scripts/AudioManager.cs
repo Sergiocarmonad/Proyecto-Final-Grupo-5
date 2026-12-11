@@ -1,3 +1,4 @@
+using Game.Reef;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -5,7 +6,9 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private GameObject gameplayAudio;
     [SerializeField] private GameObject menuAudio;
     [SerializeField] private GameObject gameplayMusic;
+    private ReefHealth reefHealth;
     public static AudioManager Instance { get; private set; }
+
 
     private void Awake()
     {
@@ -86,4 +89,41 @@ public class AudioManager : MonoBehaviour
     {
         AkUnitySoundEngine.PostEvent("Stop_Gameplay_Music", gameObject);
     }
+
+    public void RefreshHealthReference()
+    {
+        reefHealth = FindFirstObjectByType<ReefHealth>();
+
+        if (reefHealth != null)
+        {
+            reefHealth.HealthChanged -= UpdateHealthAudio;
+            reefHealth.HealthChanged += UpdateHealthAudio;
+
+            UpdateHealthAudio(
+                reefHealth.CurrentHealth,
+                reefHealth.MaxHealth
+            );
+        }
+    }
+
+    private void UpdateHealthAudio(float currentHealth, float maxHealth)
+    {
+        float healthPercentage = maxHealth > 0f
+            ? (currentHealth / maxHealth) * 100f
+            : 0f;
+
+        AkUnitySoundEngine.SetRTPCValue("HealthPercentage", healthPercentage);
+    }
+
+    public void PlayHeartbeat()
+    {
+        AkUnitySoundEngine.PostEvent("Play_Heartbeat", gameObject);
+    }
+
+    public void StopHeartbeat()
+    {
+        AkUnitySoundEngine.PostEvent("Stop_Heartbeat", gameObject);
+    }
+
+
 }

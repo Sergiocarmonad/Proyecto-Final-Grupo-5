@@ -20,6 +20,7 @@ namespace Game.Weapons
 
         protected override void ExecuteUse(Ray aimRay)
         {
+            AkUnitySoundEngine.PostEvent("Play_Trident_Movement", gameObject);
             if (!TryCastForTarget(aimRay, out RaycastHit hit))
             {
                 CollectMissed?.Invoke(aimRay);

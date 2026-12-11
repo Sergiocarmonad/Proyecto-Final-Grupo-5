@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{3129DA5E-B8DE-4455-9A5E-3F5A3D602E05}",
     "Language": "SFX",
-    "Hash": "{BF191A17-E8F2-472D-839F-AEACD10E6CFC}",
+    "Hash": "{9B5971DA-3742-B5CE-4DAC-337C30B4A82D}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SFX",
     "ShortName": "SFX",
     "Path": "SFX.bnk",
@@ -21,7 +21,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Trash Grab 1.wav",
-      "CachePath": "11/{110F2E24-B4AD-4BE1-2B4D-1BEDA4DF8B83}.wem"
+      "CachePath": "80/{80B263A8-927C-C7C0-F4B4-11648F4E4801}.wem"
      },
      {
       "Id": "62975605",
@@ -48,12 +48,20 @@
       "CachePath": "A6/{A6066B80-4EC4-A59F-163F-443A1F621E79}.wem"
      },
      {
+      "Id": "132803802",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Trident Movement #4.wav",
+      "CachePath": "28/{28541B82-429B-4B63-F56C-CA4E4554044A}.wem"
+     },
+     {
       "Id": "167190662",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Trash Grab 2.wav",
-      "CachePath": "89/{89C254A8-E8B7-93F4-388C-F9FA5AFDD218}.wem"
+      "CachePath": "EC/{ECB13A10-705A-E866-E157-44A690F175C3}.wem"
      },
      {
       "Id": "167211544",
@@ -78,6 +86,14 @@
       "Location": "Memory",
       "ShortName": "Movement Long 1.wav",
       "CachePath": "1C/{1C876E89-0AF4-75F9-E824-1B604E8BA43C}.wem"
+     },
+     {
+      "Id": "218328921",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Trident Movement #2.wav",
+      "CachePath": "1A/{1AB7C477-E4B0-32C6-3BC8-933FC74B778D}.wem"
      },
      {
       "Id": "231206556",
@@ -152,6 +168,22 @@
       "CachePath": "F6/{F67F5176-8D73-6327-6D90-9570199ED943}.wem"
      },
      {
+      "Id": "523428195",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Trident Movement #5.wav",
+      "CachePath": "3F/{3FE4C8F2-9A1D-02EF-9B17-F0816AAB033D}.wem"
+     },
+     {
+      "Id": "531373857",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Heartbeat 70bpm.wav",
+      "CachePath": "BF/{BFD4B1A5-EB28-4B19-8E01-C713A90368E8}.wem"
+     },
+     {
       "Id": "689545168",
       "Language": "SFX",
       "Streaming": "false",
@@ -176,6 +208,22 @@
       "CachePath": "37/{37B085EC-5B19-696A-546D-98256773C67B}.wem"
      },
      {
+      "Id": "785011758",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Trident Movement.wav",
+      "CachePath": "82/{82B77A38-4C3E-3BE1-AA22-2360D4117C84}.wem"
+     },
+     {
+      "Id": "836716972",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Trident Movement #3.wav",
+      "CachePath": "61/{61156A4E-E857-592E-35A4-88E785EA343E}.wem"
+     },
+     {
       "Id": "847241619",
       "Language": "SFX",
       "Streaming": "false",
@@ -189,7 +237,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Trash Grab 3.wav",
-      "CachePath": "70/{705D0255-3A1A-FC9B-EB0A-8A3DB5F2FE36}.wem"
+      "CachePath": "1B/{1BB0B37A-7105-5967-4457-8FC44EB89CEA}.wem"
      },
      {
       "Id": "898473691",
@@ -217,6 +265,14 @@
        "GUID": "{5E0DD70C-41E3-48DE-95CD-2D14C3E60200}",
        "LibName": "Wwise Flanger",
        "LibId": "8192003"
+      },
+      {
+       "Id": "108115775",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\[0 - Parametric EQ]\\Parametric EQ (Custom)",
+       "GUID": "{D209AFC0-D7BC-4D92-A3DD-F2DCAEADD6F6}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
       },
       {
        "Id": "271044012",
@@ -314,7 +370,14 @@
        {
         "Id": "460355871"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "814543256",
@@ -329,7 +392,14 @@
        {
         "Id": "370211403"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "1701177942",
@@ -344,7 +414,14 @@
        {
         "Id": "377521995"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "1318898418",
@@ -353,8 +430,8 @@
       "GUID": "{F7C0043B-D801-4D29-9000-BF0E90E6B4B7}",
       "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
-      "DurationMin": "0.33805665",
-      "DurationMax": "0.7260645",
+      "DurationMin": "0.43805665",
+      "DurationMax": "0.8260645",
       "MediaRefs": [
        {
         "Id": "14775823"
@@ -423,7 +500,14 @@
        {
         "Id": "103291130"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "3739684725",
@@ -490,7 +574,14 @@
        {
         "Id": "898473691"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "1749331595",
@@ -577,6 +668,19 @@
       }
      },
      {
+      "Id": "3765695918",
+      "Name": "Play_Heartbeat",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Heartbeat",
+      "GUID": "{D6B73D8A-EE12-448D-9220-9F6174A3C4ED}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "531373857"
+       }
+      ]
+     },
+     {
       "Id": "1580464077",
       "Name": "Play_Spray",
       "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Play_Spray",
@@ -590,7 +694,14 @@
        {
         "Id": "738823725"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "2752533807",
@@ -604,6 +715,40 @@
         "Id": "270123054"
        }
       ]
+     },
+     {
+      "Id": "1100536326",
+      "Name": "Play_Trident_Movement",
+      "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Play_Trident_Movement",
+      "GUID": "{1A625D67-6DFC-4BE5-AC7E-BC5AD1BC3223}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "OneShot",
+      "DurationMin": "0.5477895",
+      "DurationMax": "0.96920127",
+      "MediaRefs": [
+       {
+        "Id": "132803802"
+       },
+       {
+        "Id": "218328921"
+       },
+       {
+        "Id": "523428195"
+       },
+       {
+        "Id": "785011758"
+       },
+       {
+        "Id": "836716972"
+       }
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "462333423",
@@ -621,6 +766,17 @@
       ]
      },
      {
+      "Id": "3319673256",
+      "Name": "Stop_HeartBeat",
+      "ObjectPath": "\\Events\\Default Work Unit\\Stop_HeartBeat",
+      "GUID": "{D6E1346F-866B-40B7-89C2-7B9118B71094}",
+      "MaxAttenuation": "0",
+      "MaxAttenuationType": "Finite",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0"
+     },
+     {
       "Id": "3285640383",
       "Name": "Stop_Spray",
       "ObjectPath": "\\Events\\Default Work Unit\\Player SFX\\Stop_Spray",
@@ -633,11 +789,29 @@
        {
         "Id": "62975605"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
+     }
+    ],
+    "GameParameters": [
+     {
+      "Id": "3091748547",
+      "Name": "HealthPercentage",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\HealthPercentage",
+      "GUID": "{D3753DCA-E345-45E2-B4E2-1777FEB90676}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "100"
      }
     ]
    }
   ],
-  "FileHash": "{57C0B6F7-0281-B867-8D08-DC166CB06681}"
+  "FileHash": "{6D8E0A64-B3B4-D5A2-B017-91CD38980A02}"
  }
 }

@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{DB7787D7-E058-8F1D-0D56-C5FF878D1611}",
+    "Hash": "{9C3AF37D-99D0-3FE6-B48B-D86E9CEBA734}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -75,6 +75,15 @@
       "Min": "0",
       "Max": "100",
       "DefaultValue": "85"
+     },
+     {
+      "Id": "3091748547",
+      "Name": "HealthPercentage",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\HealthPercentage",
+      "GUID": "{D3753DCA-E345-45E2-B4E2-1777FEB90676}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "100"
      }
     ],
     "StateGroups": [
@@ -84,6 +93,12 @@
       "ObjectPath": "\\States\\Default Work Unit\\Music_State",
       "GUID": "{9C0B8DD6-34D4-4085-9962-58DB489F6F7E}",
       "States": [
+       {
+        "Id": "748895195",
+        "Name": "None",
+        "ObjectPath": "\\States\\Default Work Unit\\Music_State\\None",
+        "GUID": "{6A07C337-85CD-49CF-8417-271F1EAB4847}"
+       },
        {
         "Id": "2652555424",
         "Name": "Octopus_Music",
@@ -101,6 +116,6 @@
     ]
    }
   ],
-  "FileHash": "{10F877C9-871E-2044-FCC5-2C484467E648}"
+  "FileHash": "{9E571303-3AE6-0DBB-3A04-EE3AA129D7CA}"
  }
 }
