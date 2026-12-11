@@ -255,6 +255,17 @@ public static class UIBuilder
     }
 
     // El tutorial y el aviso de la tinta salen solo la primera vez; esto los deja como si nunca se hubieran visto
+    // Cómic de inicio (las viñetas de Eli antes de How To Play) como prefab en UI/Resources
+    [MenuItem("Tools/UI/Crear cómic de inicio")]
+    public static void CreateComicIntro()
+    {
+        PrepareAssets();
+        PrepareComicSprites();
+        BuildComicIntro();
+        AssetDatabase.SaveAssets();
+        Debug.Log("[UI] Listo: cómic de inicio en " + ComicIntroPrefab);
+    }
+
     [MenuItem("Tools/UI/Volver a mostrar el tutorial")]
     public static void ResetTutorial()
     {
@@ -1113,6 +1124,124 @@ public static class UIBuilder
             SetRef(flow, "_iconFish", S("icon_lionfish"));
 
             PrefabUtility.SaveAsPrefabAsset(root, TutorialPrefab);
+        }
+        finally
+        {
+            Object.DestroyImmediate(root);
+        }
+    }
+
+    // ---------------------------------------------------------------- Cómic de inicio
+    const string ComicDir = Root + "/UI/Comic";
+    const string ComicIntroPrefab = Root + "/UI/Resources/ComicIntroScreen.prefab";
+
+    // Las viñetas son grandes: van comprimidas (las demás sprites de la UI van sin comprimir)
+    static void PrepareComicSprites()
+    {
+        foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { ComicDir }))
+        {
+            var path = AssetDatabase.GUIDToAssetPath(guid);
+            var ti = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (ti == null) continue;
+            ti.textureType = TextureImporterType.Sprite;
+            ti.spriteImportMode = SpriteImportMode.Single;
+            ti.mipmapEnabled = false;
+            ti.alphaIsTransparency = true;
+            ti.wrapMode = TextureWrapMode.Clamp;
+            ti.filterMode = FilterMode.Bilinear;
+            ti.textureCompression = TextureImporterCompression.CompressedHQ;
+            ti.maxTextureSize = 2048;
+            ti.SaveAndReimport();
+        }
+    }
+
+    static Sprite CS(string n)
+    {
+        var s = AssetDatabase.LoadAssetAtPath<Sprite>($"{ComicDir}/{n}.png");
+        if (s == null) Debug.LogWarning("[UI] Falta viñeta " + n);
+        return s;
+    }
+
+    // Medidas de Figma: sección "Cómic de inicio", pantallas 31_Comic_01 a 35_Comic_05
+    static void BuildComicIntro()
+    {
+        var root = new GameObject("ComicIntroScreen", typeof(RectTransform));
+        root.layer = LayerMask.NameToLayer("UI");
+        try
+        {
+            var s = (RectTransform)root.transform; Stretch(s);
+
+            // De fondo el arrecife vivo del título con la viñeta de los menús
+            var bg = NewRT("Background", s); Stretch(bg);
+            var bgImg = bg.gameObject.AddComponent<Image>(); bgImg.sprite = S("menu_vignette"); bgImg.raycastTarget = true;
+
+            // Viñeta con marco azul; los globos van dentro del grupo para moverse con ella
+            var panelGroup = Group("J_PanelGroup", s);
+            var border = Pic(panelGroup, "Comic_Border", "tut_panel", F(310, 40, 1300, 739));
+            border.type = Image.Type.Sliced;
+            var panel = Pic(panelGroup, "Comic_Image", null, F(328, 54, 1264, 711));
+            panel.sprite = CS("comic_1");
+            panel.raycastTarget = true;
+            var panelClick = panel.gameObject.AddComponent<Button>();
+            panelClick.transition = Selectable.Transition.None;
+            var nav = panelClick.navigation; nav.mode = Navigation.Mode.None; panelClick.navigation = nav;
+
+            var bubbles = new GameObject[5];
+            var ring = NewRT("Bubble_Ring", panelGroup); Place(ring, SCREEN, F(725, 72, 420, 320), C, C);
+            var ringImg = Img("Image", ring, F(725, 72, 420, 320), F(725, 72, 420, 320), null, C, C);
+            ringImg.sprite = CS("comic_bubble_ring"); ringImg.preserveAspect = true;
+            Txt("Text", ring, F(725, 72, 420, 320), F(835, 166, 200, 120), "RING!\nRING!", titan, matBlue, 44, TextAlignmentOptions.Center, C, C);
+            bubbles[1] = ring.gameObject;
+
+            var diver = NewRT("Bubble_Diver", panelGroup); Place(diver, SCREEN, F(1074, 241, 389, 268), C, C);
+            var diverImg = Img("Image", diver, F(1074, 241, 389, 268), F(1074, 241, 389, 268), null, C, C);
+            diverImg.sprite = CS("comic_bubble_diver"); diverImg.preserveAspect = true;
+            Txt("Text", diver, F(1074, 241, 389, 268), F(1168, 303, 200, 100), "Time to\ndive in!", titan, matBlue, 40, TextAlignmentOptions.Center, C, C);
+            bubbles[4] = diver.gameObject;
+
+            // Narración en la placa azul
+            var plate = Pic(s, "Caption_Plate", "tut_panel", F(310, 805, 1300, 130));
+            plate.type = Image.Type.Sliced;
+            var caption = Txt("Caption", s, SCREEN, F(360, 815, 1200, 110), "In the Colombian Caribbean lives an old diver who has protected the reef all his life.", fredoka, matFredoka, 36, TextAlignmentOptions.Center, C, C);
+            caption.textWrappingMode = TextWrappingModes.Normal;
+            var capStroke = s.Find("J_Stroke_Caption");
+            if (capStroke != null) capStroke.GetComponent<TextMeshProUGUI>().textWrappingMode = TextWrappingModes.Normal;
+
+            // Saltar (arriba a la derecha, como "Skip tutorial")
+            var skip = NewRT("Button_Skip", s); Place(skip, SCREEN, F(1700, 40, 130, 48), C, C);
+            var skipImg = skip.gameObject.AddComponent<Image>(); skipImg.color = new Color(1, 1, 1, 0); skipImg.raycastTarget = true;
+            var skipBtn = skip.gameObject.AddComponent<Button>(); skipBtn.targetGraphic = skipImg;
+            var skipNav = skipBtn.navigation; skipNav.mode = Navigation.Mode.None; skipBtn.navigation = skipNav;
+            Txt("Label", skip, F(1700, 40, 130, 48), F(1700, 40, 130, 48), "Skip ›", titan, matBlue, 28, TextAlignmentOptions.MidlineRight, C, C);
+
+            // Puntos de avance
+            var knob = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
+            var dots = new Image[5];
+            for (int i = 0; i < 5; i++)
+            {
+                float cx = 960f - 2f * 34f + i * 34f;
+                var d = Pic(s, "Dot_" + (i + 1), null, F(cx - 10f, 975f, 20f, 20f));
+                d.sprite = knob;
+                dots[i] = d;
+            }
+
+            // Siguiente (en la última dice "Let's dive!")
+            var nextIcon = RoundButton(s, "Icon_Play", "icon_play", F(1254, 952.3f, 72, 65.5f));
+            var nextButton = BubbleButton(s, "Button_Next", 1, "Next", F(1340, 957.6f, 470, 54.8f), 30);
+
+            var comic = root.AddComponent<ComicIntro>();
+            SetRefArray(comic, "_panels", new Object[] { CS("comic_1"), CS("comic_2"), CS("comic_3"), CS("comic_4"), CS("comic_5") });
+            SetRefArray(comic, "_bubbles", bubbles);
+            SetRef(comic, "_panelGroup", panelGroup);
+            SetRef(comic, "_panel", panel);
+            SetRef(comic, "_caption", caption);
+            SetRefArray(comic, "_dots", dots);
+            SetRef(comic, "_nextButton", nextButton);
+            SetRef(comic, "_nextIcon", nextIcon);
+            SetRef(comic, "_skipButton", skipBtn);
+            SetRef(comic, "_panelClick", panelClick);
+
+            PrefabUtility.SaveAsPrefabAsset(root, ComicIntroPrefab);
         }
         finally
         {

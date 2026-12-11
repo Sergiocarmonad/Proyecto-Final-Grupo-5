@@ -52,6 +52,7 @@ public class MenuFlow : MonoBehaviour
     private GameObject _settingsBackScreen;
     private TutorialFlow _tutorial;
     private LevelIntro _levelIntro;
+    private ComicIntro _comic;
     private bool _introOpen;
     private bool _howToFromPause;
     private TitleBackdrop _backdrop;
@@ -62,7 +63,7 @@ public class MenuFlow : MonoBehaviour
     {
         _backdrop = GetComponent<TitleBackdrop>();
         if (_backdrop == null) _backdrop = gameObject.AddComponent<TitleBackdrop>();
-        AddClick(_titleScreen, "Button_Play", ShowHowToPlay);
+        AddClick(_titleScreen, "Button_Play", ShowComic);
         AddClick(_titleScreen, "Button_Settings", OpenSettingsFromTitle);
         AddClick(_titleScreen, "Button_Credits", ShowCredits);
         AddClick(_titleScreen, "Button_Quit", QuitGame);
@@ -113,6 +114,14 @@ public class MenuFlow : MonoBehaviour
         {
             _levelIntro = Instantiate(introPrefab, transform, false);
             _levelIntro.gameObject.SetActive(false);
+        }
+
+        // cómic de inicio (la historia): sale al darle Play, antes de How To Play
+        ComicIntro comicPrefab = Resources.Load<ComicIntro>("ComicIntroScreen");
+        if (comicPrefab != null)
+        {
+            _comic = Instantiate(comicPrefab, transform, false);
+            _comic.gameObject.SetActive(false);
         }
     }
 
@@ -167,6 +176,7 @@ public class MenuFlow : MonoBehaviour
         _levelCompleteScreen.SetActive(screen == _levelCompleteScreen);
         _gameCompleteScreen.SetActive(screen == _gameCompleteScreen);
         if (_levelIntro != null) _levelIntro.gameObject.SetActive(screen == _levelIntro.gameObject);
+        if (_comic != null) _comic.gameObject.SetActive(screen == _comic.gameObject);
 
         bool menuOpen = screen != null;
         _hudCanvas.enabled = !menuOpen;
@@ -221,6 +231,18 @@ public class MenuFlow : MonoBehaviour
             _isPlaying = true;
             audioManager.PlayMenuMusic();
         }
+    }
+
+    // Play: primero el cómic con la historia y al terminar (o al saltarlo) How To Play
+    private void ShowComic()
+    {
+        if (_comic == null || _comic.Count == 0)
+        {
+            ShowHowToPlay();
+            return;
+        }
+        Show(_comic.gameObject);
+        _comic.Play(ShowHowToPlay);
     }
 
     private void ShowHowToPlay()

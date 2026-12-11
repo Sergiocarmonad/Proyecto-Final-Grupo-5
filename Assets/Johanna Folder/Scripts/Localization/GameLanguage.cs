@@ -332,6 +332,17 @@ public static class GameLanguage
         { "The octopus is coming!", "¡Se acerca el pulpo!" },
         { "Hit it 3 times with the Harpoon and spray away its ink.", "Dale 3 veces con el arpón y quita su tinta con el spray." },
         { "Protect the reef for {0}", "Protege el arrecife durante {0}" },
-        { "Let's go!", "¡Vamos!" }
+        { "Let's go!", "¡Vamos!" },
+        // Cómic de inicio
+        { "In the Colombian Caribbean lives an old diver who has protected the reef all his life.", "En el Caribe colombiano vive un viejo buzo que ha cuidado el arrecife toda su vida." },
+        { "One morning, the phone rang with bad news.", "Una mañana, el teléfono sonó con malas noticias." },
+        { "The reef is getting sick: trash, oil and invasive lionfish are destroying it.", "El arrecife se está enfermando: la basura, el petróleo y el pez león invasor lo están destruyendo." },
+        { "And the pollution woke up a giant octopus from the deep.", "Y la contaminación despertó a un pulpo gigante de las profundidades." },
+        { "If the reef runs out of life, it will be lost forever.", "Si el arrecife se queda sin vida, se perderá para siempre." },
+        { "RING!\nRING!", "¡RING!\n¡RING!" },
+        { "Time to\ndive in!", "¡A\nbucear!" },
+        { "Next", "Siguiente" },
+        { "Let's dive!", "¡A bucear!" },
+        { "Skip ›", "Saltar ›" }
     };
 }
