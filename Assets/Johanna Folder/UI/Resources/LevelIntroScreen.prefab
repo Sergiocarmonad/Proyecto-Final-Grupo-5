@@ -1276,6 +1276,7 @@ MonoBehaviour:
   _time: {fileID: 1847525972704088243}
   _goButton: {fileID: 3647069032358995406}
   _goIcon: {fileID: 8909934861646955173}
+  _bubble: {fileID: 21300000, guid: 87bc6e96effaf1d4b9dc1d2e952325b5, type: 3}
 --- !u!1 &7195585905886922150
 GameObject:
   m_ObjectHideFlags: 0
