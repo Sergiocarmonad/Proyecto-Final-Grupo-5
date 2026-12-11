@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{3129DA5E-B8DE-4455-9A5E-3F5A3D602E05}",
     "Language": "SFX",
-    "Hash": "{E170D9A4-83CC-B42D-0BBB-62C81AAEA6CA}",
+    "Hash": "{19DD5EDC-65BE-17DD-F2AB-3E21EB1C99AE}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SFX",
     "ShortName": "SFX",
     "Path": "SFX.bnk",
@@ -259,6 +259,14 @@
        "LibId": "8192003"
       },
       {
+       "Id": "108115775",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\[0 - Parametric EQ]\\Parametric EQ (Custom)",
+       "GUID": "{D209AFC0-D7BC-4D92-A3DD-F2DCAEADD6F6}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
        "Id": "271044012",
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Player SFX\\Trash Collect Container\\[2 - Parametric EQ]\\Parametric EQ (Custom)",
@@ -354,7 +362,14 @@
        {
         "Id": "460355871"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "814543256",
@@ -369,7 +384,14 @@
        {
         "Id": "370211403"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "1701177942",
@@ -384,7 +406,14 @@
        {
         "Id": "377521995"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "1318898418",
@@ -463,7 +492,14 @@
        {
         "Id": "103291130"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "3739684725",
@@ -530,7 +566,14 @@
        {
         "Id": "898473691"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "1749331595",
@@ -630,7 +673,14 @@
        {
         "Id": "738823725"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "2752533807",
@@ -670,7 +720,14 @@
        {
         "Id": "836716972"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
      },
      {
       "Id": "462333423",
@@ -700,11 +757,29 @@
        {
         "Id": "62975605"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "108115775"
+        }
+       ]
+      }
+     }
+    ],
+    "GameParameters": [
+     {
+      "Id": "3091748547",
+      "Name": "HealthPercentage",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\HealthPercentage",
+      "GUID": "{D3753DCA-E345-45E2-B4E2-1777FEB90676}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
      }
     ]
    }
   ],
-  "FileHash": "{DCE24204-C4CE-B7C6-894C-02BC7C7D33EC}"
+  "FileHash": "{6BC8B569-8F0E-B88E-9E7C-0E503F2FA232}"
  }
 }

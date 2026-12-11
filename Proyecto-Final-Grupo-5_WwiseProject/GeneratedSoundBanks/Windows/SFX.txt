@@ -17,9 +17,13 @@ Event	ID	Name			Wwise Object Path	Notes
 	3739684725	Fish_Movement			\Default Work Unit\Fish_Movement	
 	4224949179	Octopus_In_Out			\Default Work Unit\Octopus_In_Out	
 
+Game Parameter	ID	Name			Wwise Object Path	Notes
+	3091748547	HealthPercentage			\Default Work Unit\HealthPercentage	
+
 Effect plug-ins	ID	Name	Type				Notes
 	44374560	Flanger (Custom)	Wwise Flanger			
 	48620415	Have_U_Ever_Been_Outside	Wwise RoomVerb			
+	108115775	Parametric EQ (Custom)	Wwise Parametric EQ			
 	271044012	Parametric EQ (Custom)	Wwise Parametric EQ			
 	307421974	Peak Limiter (Custom)	Wwise Peak Limiter			
 	452536929	Flanger (Custom)	Wwise Flanger			

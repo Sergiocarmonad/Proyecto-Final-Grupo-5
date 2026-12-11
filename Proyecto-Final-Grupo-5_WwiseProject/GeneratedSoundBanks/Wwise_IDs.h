@@ -54,6 +54,7 @@ namespace AK
 
     namespace GAME_PARAMETERS
     {
+        static const AkUniqueID HEALTHPERCENTAGE = 3091748547U;
         static const AkUniqueID MUSICVOLUME = 2346531308U;
         static const AkUniqueID SFXVOLUME = 988953028U;
     } // namespace GAME_PARAMETERS
