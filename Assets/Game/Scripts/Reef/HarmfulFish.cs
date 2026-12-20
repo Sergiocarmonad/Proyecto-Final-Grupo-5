@@ -14,7 +14,7 @@ namespace Game.Reef
         [SerializeField] private TrackableRegistry _trackableRegistry;
 
         [Tooltip("Minimum distance kept from the swim center (the diver) so the fish never swims through the camera.")]
-        [SerializeField, Min(0f)] private float _minDistanceFromCenter = 2.5f;
+        [SerializeField, Min(0f)] private float _minDistanceFromCenter = 0.5f;
 
         private Vector3 _swimCenter;
         private float _swimRadiusOverride = -1f;

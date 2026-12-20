@@ -1718,13 +1718,6 @@
 											</PropertyList>
 											<ChildrenList>
 												<MusicPlaylistItem Name="" ID="{C09BE75D-C1E8-443D-8833-31C6EF3B7A41}" ShortID="333744959">
-													<PropertyList>
-														<Property Name="Weight" Type="Real64">
-															<ValueList>
-																<Value>65</Value>
-															</ValueList>
-														</Property>
-													</PropertyList>
 													<ChildrenList>
 														<MusicPlaylistItem Name="" ID="{CCB2355F-1350-4BDB-B6FE-23DE037BAC0F}" ShortID="405484949">
 															<PropertyList>
